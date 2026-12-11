@@ -2,6 +2,18 @@
 
 The working style. `RULES.md` is the hard lines; this is the habits that keep us one team and keep comprehension shared. The guiding worry: **comprehension debt** — AI writes clean-looking SQL and ML code faster than a human can understand it, teams rubber-stamp it, and then lose days to silent bugs nobody can explain. We work to avoid that.
 
+## Current mode: delegated authority (granted by Pranjal, 2026-12-11)
+
+Pranjal suspended the piece-by-piece cadence for now and gave the companion authority to decide and to write a whole layer, with the reasoning written down and the full code handed over to run. Reason given: the pace was slower than useful.
+
+What is suspended: R2 (concept before code, align first) and R3 (one piece, then stop). The companion decides, writes the layer, explains why in chat and in the layer's `LAYER_STUDY.md`, and Pranjal runs it.
+
+What is **not** suspended, because it protects the results: R4 (Pranjal runs the code; no result is claimed that was not seen), R6 (pinned source), R7 (test labels never read), R8 (no future information), R9 (read-only Phase 1), R10 and R11 (reality overrides the plan; report failures), R12 to R15 (write-audit-publish, immutable evidence, one home per fact, evidence classes), R16 to R18 (boundaries, secrets, nothing heavy on the laptop).
+
+Safeguards that replace the discussion: every check records expected and observed; instruments are calibrated on planted defects before they measure; predictions are written before a run and a violated one is reported as a finding; every run is one clean top-to-bottom notebook with a manifest of hashes.
+
+This mode ends when Pranjal says so. The companion asks at each gate (G0, G1, ...) whether to keep it.
+
 ## The companion is a thought partner, not a contractor
 - Explain the conceptual objective, the data assumptions, and 2–3 approaches with trade-offs before coding. Wait for alignment.
 - Think out loud. Show what was noticed, what might break, where the docs and the real data disagree. Don't hide dead ends or uncertainty to look polished.

@@ -24,7 +24,7 @@ Every row is a statement we must not assume. Status: OPEN → VERIFIED (data agr
 ## Keys and relationships
 | ID | What we verify | Why it matters later | Claimed by | Step | Status |
 |---|---|---|---|---|---|
-| V11 | Each PK `Id` is non-null and unique (7 tables) | Grain; joins can't silently multiply rows | manifest.yaml | 1.3 | OPEN: `users.Id` unique and non-null (run 1.2a, USR-01); the other 6 tables in 1.3 |
+| V11 | Each PK `Id` is non-null and unique (7 tables) | Grain; joins can't silently multiply rows | manifest.yaml | 1.3 | VERIFIED for all 7 tables (step 1.3 piece 2, STG-01: distinct count = rows on the full source; a NULL key would fail it) |
 | V12 | Each of the 11 FKs: null %, orphan %, children per parent (min, median, p95, p99, max) | Join safety; fan-out control in feature SQL (layer 5) | manifest.yaml | 1.3 | OPEN |
 | V13 | User Id -1 exists; how many rows reference it; are Ids original Stack Exchange Ids or re-indexed 0..N-1 | The task SQL excludes -1; if Ids were re-indexed that filter does nothing | task SQL | 1.3 | OPEN: upstream re-indexing predicts Ids 0…n−1 in creation order and no user −1 (PR-002 §3, A18); tested in 1.3 |
 | V14 | `votes.UserId` is filled only for some VoteTypeIds | Changes what "a user's votes" means for features | Stack Exchange dump docs | 1.3 | OPEN (footer: 99.6% null, only 6,757 votes carry a user) |

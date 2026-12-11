@@ -15,7 +15,7 @@
       commit: "21d7284d",
       owner: "Pranjal (E-P)",
       updated: "2026-12-11",
-      now: "Phase 1 · run 1.2a valid · PR-002 and the fast-approach plan wait for you"
+      now: "Phase 1 · layer 2 · pieces 1–2 verified · evidence run 1.3a written, waiting for you to run it"
     },
 
     positioning: "users has no behavioural columns, so every signal about returning in 91 days lives in the event tables and their timing. That is why this task shows RelBench's largest gap (raw LightGBM 63.39 vs GNN 90.59 test AUROC). E-P measures how much of that gap disciplined, time-safe SQL recovers, which signals do it, what it costs, and keeps the comparison leakage-safe.",
@@ -155,7 +155,12 @@
       { id: "F20", text: "STATS overlap 97.39% = train ∪ val; train only = 94.774%", status: "done", tag: "1.2" },
       { id: "F21", text: "Repeated measures: 16.3 rows per train user; resample users, split by time", status: "done", tag: "layer 6" },
       { id: "F22", text: "Prevalence shift (train 5.00% vs val 2.81%): calibrate and pick thresholds on val", status: "done", tag: "layer 6" },
-      { id: "F23", text: "Upstream removed every current-state column as 'time leakage' (provenance/stack.py)", status: "done", tag: "upstream" }
+      { id: "F23", text: "Upstream removed every current-state column as 'time leakage' (provenance/stack.py)", status: "done", tag: "upstream" },
+      { id: "F24", text: "The Hugging Face files hold data into 2023: 19.7–25.6% of every table is dated after the 2021-01-01 cutoff (prediction was 2–4%). A loader that skips the cutoff leaks ~2 years of future. Tell E-A.", status: "done", tag: "1.3 piece 2" },
+      { id: "F25", text: "Accounts start 2010-07-19; posts, comments, votes start 2009-02-02: ~17 months of content predate the first account (likely cause of #402 and the 6–10-user early seeds)", status: "open", tag: "run 1.3a FK check" },
+      { id: "F26", text: "Vote times are first and last exactly midnight: dates only", status: "open", tag: "run 1.3a VOT-02" },
+      { id: "F27", text: "Staged structure is 34.3 MB (+1.5 MB task files); raw landing takes 21 s: compute is not the constraint here", status: "done", tag: "1.3 pieces 1–2" },
+      { id: "F28", text: "Staged total 4,247,264 rows = the row count the RelBench paper reports: our cutoff reproduces RelBench's database", status: "done", tag: "1.3 piece 2" }
     ],
 
     anomalies: [
@@ -176,7 +181,7 @@
     register: [
       ["V01", "Pinned commit resolves", "done"], ["V02", "10 parquet hashes", "done"], ["V03", "Manifest hashes", "done"], ["V04", "Licence, site, metric", "done"],
       ["V05", "7 manifest tables", "done"], ["V06", "Declared keys exist", "done"], ["V07", "50 columns", "done"], ["V08", "Exact row counts", "done"],
-      ["V09", "Types & timezone", "done"], ["V10", "Null counts (scan)", "open"], ["V11", "PK unique (users only so far)", "open"], ["V12", "FK orphans & fan-out", "todo"],
+      ["V09", "Types & timezone", "done"], ["V10", "Null counts (scan)", "open"], ["V11", "PK unique and non-null (all 7 tables, piece 2)", "done"], ["V12", "FK orphans & fan-out", "todo"],
       ["V13", "User −1, Id origin", "todo"], ["V14", "votes.UserId by type", "todo"], ["V15", "Code values", "todo"], ["V16", "ParentId on answers", "todo"],
       ["V17", "Time ranges (upstream implies ≥ 2021-04-02)", "open"], ["V18", "Events before account", "todo"], ["V19", "Task columns", "done"], ["V20", "Seeds & spacing", "done"],
       ["V21", "Key uniqueness", "done"], ["V22", "Task users exist", "done"], ["V23", "Split dates", "done"], ["V24", "Label rate train/val", "done"],

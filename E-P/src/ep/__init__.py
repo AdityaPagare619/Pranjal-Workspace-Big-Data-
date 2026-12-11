@@ -43,10 +43,3 @@ def rows(con, query):
     cursor = con.execute(query)
     names = [d[0] for d in cursor.description]
     return [dict(zip(names, values)) for values in cursor.fetchall()]
-
-
-def collect(con, table, queries):
-    """Run queries that return the same columns and stack their rows into one table."""
-    con.execute(f'CREATE OR REPLACE TABLE {table} AS SELECT * FROM (\n{queries[0]}\n)')
-    for query in queries[1:]:
-        con.execute(f'INSERT INTO {table} SELECT * FROM (\n{query}\n)')

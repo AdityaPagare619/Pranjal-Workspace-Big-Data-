@@ -1,0 +1,48 @@
+# Facts already established by earlier runs. Every later run re-asserts them as HARD checks (EXP-*).
+# A mismatch means something underneath us changed (the pin, the engine, our code), so the run stops.
+# Never edit a value to make a run pass. A new fact is added with its source and date.
+
+source_rows:                    # run 1.1b, parquet footers; re-counted by a full scan in run 1.3a
+  users: 333784
+  posts: 415913
+  comments: 794597
+  votes: 1673836
+  badges: 590833
+  postLinks: 103969
+  postHistory: 1486886
+
+landed_bytes: 1047713200        # step 1.3 piece 1, 2026-12-11: 11 files, every SHA-256 equal to the pin
+
+staged_v1_rows:                 # step 1.3 piece 2, 2026-12-11: rows dated up to 2021-01-01 (inclusive)
+  users: 255360
+  posts: 333893
+  comments: 623967
+  votes: 1317876
+  badges: 463463
+  postLinks: 77337
+  postHistory: 1175368
+
+after_cutoff_rows:              # step 1.3 piece 2, 2026-12-11: rows dated after 2021-01-01, not staged
+  users: 78424
+  posts: 82020
+  comments: 170630
+  votes: 355960
+  badges: 127370
+  postLinks: 26632
+  postHistory: 311518
+
+staged_total_rows: 4247264      # sum of staged_v1_rows; equals the row count the RelBench paper reports for rel-stack
+
+task_rows:                      # run 1.1b
+  train: 1360850
+  val: 85838
+  test: 88137
+
+task_positives:                 # run 1.2a; equal to the RelBench paper's task table
+  train: 68020
+  val: 2411
+
+task_rows_before_account:       # run 1.2a (relbench#402); test is 0 by construction
+  train: 1613
+  val: 13
+  test: 0
