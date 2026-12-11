@@ -83,7 +83,7 @@
       <tr><th>Step</th><th>What</th><th>State</th></tr>
       <tr><td>1.1</td><td>Source lock + inventory (7 tables, 50 cols, 5.4 M rows, hashes verified)</td><td><span class="pill p-done">done · PR-001</span></td></tr>
       <tr><td>1.2</td><td>Task facts (46 seeds 91 d apart; positives = paper; population cumulative)</td><td><span class="pill p-now">run valid · PR-002 awaiting approval</span></td></tr>
-      <tr><td>1.3</td><td>Stage to Drive · keys/joins/time integrity · reproduce labels</td><td><span class="pill p-wait">next · concept stage</span></td></tr>
+      <tr><td>1.3</td><td>Stage to Drive · keys/joins/time integrity · reproduce labels</td><td><span class="pill p-now">in progress · piece 1 (raw landing) done</span></td></tr>
       <tr><td>G0</td><td>Phase 1 gate review</td><td><span class="pill p-wait">todo</span></td></tr>
     </table>
     <h3>Key numbers so far</h3>
@@ -110,6 +110,17 @@
 
   <div class="log">
     <div class="when">2026-12-11 · latest</div>
+    <h4>Step 1.3 piece 1: raw landing verified</h4>
+    <ul>
+      <li>11 files landed at the pinned commit and hashed on Colab: 7 tables, train, val, 2 manifests. <b>All pass</b>; total 1,047,713,200 bytes, exactly the pinned value. The test file was not landed (R7).</li>
+      <li><b>Cost (first O3 numbers):</b> download 15 s (~70 MB/s), hashing 6 s (~175 MB/s). Runtime: 2 CPUs, 12.7 GB RAM, 107.6 GB free disk. Raw data is re-landed each session in about 21 s, so it is never stored on Drive.</li>
+      <li><b>Provenance gap closed:</b> until now the 995 MB of table files were trusted by Hugging Face's reported hash. We have now hashed the bytes ourselves.</li>
+      <li><b>Next:</b> piece 2, building the staged snapshot. Concept discussed in chat first.</li>
+    </ul>
+  </div>
+
+  <div class="log">
+    <div class="when">2026-12-11</div>
     <h4>Foundation set up: GitHub, Drive, Colab bootstrap</h4>
     <ul>
       <li><b>GitHub:</b> E-P is public in Aditya's repo <code>Pranjal-Workspace-Big-Data-</code>, isolated under <code>E-P/</code> (76 files, commit <code>2c97aef</code>). His <code>README</code>, <code>LICENSE</code> and <code>SOURCES.MD</code> are untouched. Pre-push scan: no secrets, no parquet, 1.0 MB in total.</li>
