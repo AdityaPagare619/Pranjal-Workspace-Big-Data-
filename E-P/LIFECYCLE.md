@@ -2,7 +2,7 @@
 
 **What this file is:** the engineering map of E-P: what we build, in which order, why, and where we are now. `WORKFLOW.md` says how each step is documented; this file says what the steps build. It changes when a phase plan changes or a step closes.
 
-**You are here:** Phase 1 · lifecycle stage 3 (stage and validate) · the step 1.3 code is written and waits for your read and run.
+**You are here:** the live position, progress and log are in `STATUS.html`. In short: Phase 1 passes on the E-P side (gate G0 proposed), run 1.3a is valid, layer 3 is designed.
 
 ```
  1 Frame ─ 2 Lock & land ─ 3 Stage & validate ─ 4 Analytics ─ 5 Features ─ 6 Model ladder ─ 7 Evaluate ─ 8 Operate & report
@@ -83,8 +83,8 @@ NVIDIA's four signal types that are "lost by flattening" map onto these rungs: m
 ## 4. Phase plans
 
 ### Phase 1 · Lock and stage (layers 1–2) · gate G0
-**Done:** 1.1 source lock and inventory; 1.2 task facts (run 1.2a valid, PR-002 pending).
-**Next: 1.3, one run that closes the phase's open facts.**
+**Done:** 1.1 source lock and inventory; 1.2 task facts; 1.3 land, stage, publish, integrity and label reproduction (run 1.3a valid, 199/199 HARD; step 1.4 folded in). PR-002 and PR-003 await approval.
+**Next: gate G0, then Phase 2 (layer 3).** What each part proved is in `LAYER_STUDY.md` of the layer; the constraints are in `docs/constraints.md`.
 
 | Part | What | Why this way |
 |---|---|---|

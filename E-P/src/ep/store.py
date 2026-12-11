@@ -111,12 +111,22 @@ def register_views(con, stage_dir, raw_dir=None):
         con.execute(f"CREATE OR REPLACE VIEW {v} AS SELECT * FROM read_parquet('{stage_dir}/{v}.parquet')")
 
 
-def load(con, drive_root, version, local_dir='/content/stage'):
-    """Start of every later session: verify the Drive copy, copy it to local disk, register the views."""
+def load(con, drive_root, version, local_dir='/content/stage', expected_md5=None):
+    """Start of every later session: verify the Drive copy, copy it to local disk, register the views.
+
+    expected_md5 ({file name without .parquet: content md5}, from configs/expectations.yaml) anchors the
+    snapshot to a record kept in git, so a Drive folder that was edited together with its own MANIFEST.json
+    still cannot pass as this version.
+    """
     source = os.path.join(drive_root, 'staging', version)
     problems = verify(con, source)
     if problems:
         raise RuntimeError(f'staged snapshot {version} on Drive is damaged: {problems}')
+    if expected_md5:
+        files = _manifest(source)['files']
+        wrong = [k for k, v in expected_md5.items() if files.get(f'{k}.parquet', {}).get('md5') != v]
+        if wrong:
+            raise RuntimeError(f'staged snapshot {version} differs from the digests recorded in git: {wrong}')
     shutil.rmtree(local_dir, ignore_errors=True)
     shutil.copytree(source, local_dir)
     register_views(con, local_dir)

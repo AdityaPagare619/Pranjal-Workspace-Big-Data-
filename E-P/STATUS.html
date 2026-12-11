@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZFRDL / E-P — status</title>
+<!-- Rendered from docs/dashboard/data.js (the single source). Edit that file, not this page. Open from disk; no network. -->
 <style>
   :root { --ink:#1f2933; --soft:#5b6b7b; --line:#e3e8ee; --bg:#f7f9fb; --ep:#1d4f91; --ok:#0d9488; --now:#d97706; --wait:#64748b; }
   * { box-sizing: border-box; }
@@ -13,185 +14,90 @@
   h3 { font-size:14px; margin:16px 0 4px; color:var(--soft); text-transform:uppercase; letter-spacing:.04em; }
   .sub { color:var(--soft); margin:0 0 4px; } .tag { display:inline-block; font-size:12px; color:var(--soft); }
   .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:12px 0; }
-  .grid { display:grid; gap:12px; } .g2 { grid-template-columns:repeat(2,1fr); } .g4 { grid-template-columns:repeat(4,1fr); }
-  @media (max-width:720px){ .g2,.g4 { grid-template-columns:1fr; } }
+  .grid { display:grid; gap:12px; } .g4 { grid-template-columns:repeat(4,1fr); } .g3 { grid-template-columns:repeat(3,1fr); }
+  @media (max-width:720px){ .g4,.g3 { grid-template-columns:1fr; } }
   ul { margin:6px 0; padding-left:20px; } li { margin:3px 0; }
   code { background:#eef2f6; padding:1px 5px; border-radius:4px; font-size:13px; }
-  .bar { background:var(--line); border-radius:6px; height:14px; overflow:hidden; }
-  .bar > i { display:block; height:100%; background:var(--ep); }
+  .bar { background:var(--line); border-radius:6px; height:14px; overflow:hidden; } .bar > i { display:block; height:100%; background:var(--ep); }
   .steps { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
   .steps span { font-size:12px; padding:3px 9px; border-radius:20px; border:1px solid var(--line); background:#fff; color:var(--soft); }
-  .steps .done { background:var(--ok); color:#fff; border-color:var(--ok); }
-  .steps .now  { background:var(--now); color:#fff; border-color:var(--now); }
-  .kpi { text-align:center; } .kpi .v { font-size:20px; font-weight:700; color:var(--ep); } .kpi .k { font-size:12px; color:var(--soft); }
+  .steps .done { background:var(--ok); color:#fff; border-color:var(--ok); } .steps .now { background:var(--now); color:#fff; border-color:var(--now); }
+  .kpi { text-align:center; } .kpi .v { font-size:18px; font-weight:700; color:var(--ep); } .kpi .k { font-size:12px; color:var(--soft); }
   .log { border-left:3px solid var(--ep); padding:4px 0 4px 16px; margin:14px 0; }
   .log .when { font-size:12px; color:var(--soft); } .log h4 { margin:2px 0 6px; font-size:15px; }
-  .pill { font-size:11px; padding:1px 7px; border-radius:20px; color:#fff; }
-  .p-done{background:var(--ok);} .p-now{background:var(--now);} .p-wait{background:var(--wait);}
-  table { border-collapse:collapse; width:100%; font-size:13.5px; } th,td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); } th { color:var(--soft); }
-  .foot { color:var(--soft); font-size:12px; margin-top:30px; }
-  a { color:var(--ep); }
+  .pill { font-size:11px; padding:1px 7px; border-radius:20px; color:#fff; } .p-done{background:var(--ok);} .p-now{background:var(--now);} .p-wait{background:var(--wait);}
+  table { border-collapse:collapse; width:100%; font-size:13.5px; } th,td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--soft); }
+  .foot { color:var(--soft); font-size:12px; margin-top:30px; } a { color:var(--ep); }
+  .err { background:#fff3cd; border:1px solid #f0d78c; padding:12px 14px; border-radius:8px; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="root"></div>
+<script src="docs/dashboard/data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.EP_DATA, root = document.getElementById('root');
+  if (!D) { root.appendChild(el('div', 'err', 'docs/dashboard/data.js did not load. Open this page from the E-P folder.')); return; }
 
-  <h1>ZFRDL · E-P status</h1>
-  <p class="sub">Conventional SQL + tabular-ML route · RelBench v1 <code>rel-stack</code> · task <code>user-engagement</code> (91-day horizon)</p>
-  <p class="tag">Pinned commit <code>21d7284d</code> · owner Pranjal (E-P) · updated 2026-12-11 · hand-maintained (not generated)</p>
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  function add(parent) { for (var i = 1; i < arguments.length; i++) { if (arguments[i]) parent.appendChild(arguments[i]); } return parent; }
+  /* text is only ever set as text: **bold** and `code` become elements, nothing is parsed as HTML */
+  function rich(text, tag) {
+    var out = el(tag || 'span'), parts = String(text).split(/(\*\*[^*]+\*\*|`[^`]+`)/);
+    parts.forEach(function (p) {
+      if (!p) return;
+      if (p.slice(0, 2) === '**') out.appendChild(el('b', null, p.slice(2, -2)));
+      else if (p[0] === '`') out.appendChild(el('code', null, p.slice(1, -1)));
+      else out.appendChild(document.createTextNode(p));
+    });
+    return out;
+  }
+  function section(title) { var s = el('div'); s.appendChild(el('h2', null, title)); return s; }
+  function list(items) { var u = el('ul'); items.forEach(function (i) { u.appendChild(add(el('li'), rich(i))); }); return u; }
+  var PILL = { done: ['Done', 'p-done'], now: ['In progress', 'p-now'], next: ['Next', 'p-wait'], todo: ['Planned', 'p-wait'], open: ['Open', 'p-now'], block: ['Invalid', 'p-wait'] };
+  function pill(status) { var p = PILL[status] || [status, 'p-wait']; return el('span', 'pill ' + p[1], p[0]); }
 
-  <h2>1 · Problem statement</h2>
-  <div class="card">
-    <p style="margin:0">Given a user and a date, predict whether that user will make any post, comment or vote in the next 91 days.
-    The data is a real relational database (Cross Validated: 7 tables, 5.4 M rows). The same task is solved two ways, and compared on identical rows:</p>
-    <ul>
-      <li><b>E-A</b> (Aditya): a graph neural network reading the database directly as linked rows ("zero flattening").</li>
-      <li><b>E-P</b> (this work): the classic route — SQL flattens the tables into one feature table; a tabular model learns from it.</li>
-    </ul>
-  </div>
+  var m = D.meta;
+  add(root, el('h1', null, 'ZFRDL · E-P status'),
+    el('p', 'sub', m.project + ' · ' + m.db + ' · ' + m.task),
+    el('p', 'tag', 'Pinned commit ' + m.commit + ' · owner ' + m.owner + ' · updated ' + m.updated + ' · now: ' + m.now));
 
-  <h2>2 · Core idea &amp; why it matters</h2>
-  <div class="card">
-    <ul>
-      <li>The project claims the graph route captures signal the flat route loses, and saves human effort. Published: GNN <b>90.59</b> vs raw-table LightGBM <b>63.39</b> AUROC — a 27-point gap.</li>
-      <li>But that baseline saw only the <code>users</code> table, which holds <b>no behaviour at all</b>. Nobody has measured what careful SQL recovers on this snapshot.</li>
-      <li><b>Impact:</b> an honest, measured answer to "when is a graph model worth it over good SQL + tabular ML, and what does each cost to build, extend and refresh?"</li>
-      <li>E-P wins by being the strongest <b>honest, leak-free</b> conventional route — not by the top score. A weak or leaky E-P would make the whole comparison a straw man.</li>
-      <li>For Pranjal it is a portfolio of real data &amp; ML engineering: staging, data contracts, point-in-time SQL, evaluation statistics, cost benchmarks.</li>
-    </ul>
-  </div>
+  var s = section('1 · Problem statement'), c = el('div', 'card'); D.brief.problem.forEach(function (t) { c.appendChild(rich(t, 'p')); }); add(root, add(s, c));
+  s = section('2 · Core idea and why it matters'); c = el('div', 'card'); c.appendChild(list(D.brief.idea)); add(root, add(s, c));
 
-  <h2>3 · E-P objectives</h2>
-  <div class="grid g4">
-    <div class="card"><h3>O1 · Frontier</h3><p style="margin:0">How far can SQL go? Report <b>gap closed</b> = share of the raw→GNN distance that EP-OWN recovers.</p></div>
-    <div class="card"><h3>O2 · Mechanism</h3><p style="margin:0">Which signals do it? Add feature families one rung at a time and measure each.</p></div>
-    <div class="card"><h3>O3 · Cost</h3><p style="margin:0">Human hours, lines of code, compute, memory — first task, second task, refresh.</p></div>
-    <div class="card"><h3>O4 · Trust</h3><p style="margin:0">Pinned bytes, no future info, test labels never read, same rows as E-A.</p></div>
-  </div>
+  s = section('3 · E-P objectives'); var g = el('div', 'grid g4');
+  D.objectives.forEach(function (o) { var k = el('div', 'card'), q = el('p', null, o.q); q.style.margin = '0'; add(k, el('h3', null, o.id + ' · ' + o.title), q); g.appendChild(k); });
+  add(root, add(s, g));
 
-  <h2>4 · Progress</h2>
-  <div class="card">
-    <p class="sub" style="margin-bottom:4px">Lifecycle: 8 stages. Stage 1 done, stage 2 in progress.</p>
-    <div class="bar"><i style="width:20%"></i></div>
-    <p class="tag" style="margin-top:6px">~20% by layer count (layer 1 done, layer 2 about 60%: 1.6 of 8 layers) · Phase 1 of 5. Layers 5–8 hold most of the remaining effort, so time left is more than 80% of the effort.</p>
-    <div class="steps">
-      <span class="done">1 Frame</span><span class="done">2 Lock</span><span class="now">3 Stage &amp; validate</span>
-      <span>4 Analytics</span><span>5 Features</span><span>6 Models</span><span>7 Evaluate</span><span>8 Operate</span>
-    </div>
-    <h3>Steps</h3>
-    <table>
-      <tr><th>Step</th><th>What</th><th>State</th></tr>
-      <tr><td>1.1</td><td>Source lock + inventory (7 tables, 50 cols, 5.4 M rows, hashes verified)</td><td><span class="pill p-done">done · PR-001</span></td></tr>
-      <tr><td>1.2</td><td>Task facts (46 seeds 91 d apart; positives = paper; population cumulative)</td><td><span class="pill p-now">run valid · PR-002 awaiting approval</span></td></tr>
-      <tr><td>1.3</td><td>Land · stage · publish to Drive · keys/joins/time integrity · reproduce labels</td><td><span class="pill p-now">pieces 1–2 verified · the full evidence run 1.3a is written, waiting for you to run it</span></td></tr>
-      <tr><td>G0</td><td>Phase 1 gate review</td><td><span class="pill p-wait">todo</span></td></tr>
-    </table>
-    <h3>Key numbers so far</h3>
-    <div class="grid g4" style="margin-top:8px">
-      <div class="kpi"><div class="v">5,399,818</div><div class="k">rows · 7 tables</div></div>
-      <div class="kpi"><div class="v">1.36 M</div><div class="k">train rows · 83,531 users</div></div>
-      <div class="kpi"><div class="v">5.00% / 2.81%</div><div class="k">positives train / val</div></div>
-      <div class="kpi"><div class="v">63.39 → 90.59</div><div class="k">raw → GNN (target to close)</div></div>
-    </div>
-  </div>
+  s = section('4 · Progress'); c = el('div', 'card');
+  var bar = el('div', 'bar'), fill = el('i'); fill.style.width = D.progress.percent + '%'; bar.appendChild(fill);
+  var chips = el('div', 'steps'); D.progress.stages.forEach(function (st) { chips.appendChild(el('span', st[1], st[0])); });
+  add(c, el('p', 'sub', 'Lifecycle: 8 stages. ' + D.progress.percent + '% by layer count.'), bar, el('p', 'tag', D.progress.note), chips, el('h3', null, 'Steps'));
+  var tb = el('table'); add(tb, add(el('tr'), el('th', null, 'Step'), el('th', null, 'What'), el('th', null, 'State')));
+  D.steps.forEach(function (st) { add(tb, add(el('tr'), el('td', null, st.id), el('td', null, st.title), add(el('td'), pill(st.status)))); });
+  c.appendChild(tb); c.appendChild(el('h3', null, 'Key numbers'));
+  var kg = el('div', 'grid g3'); kg.style.marginTop = '8px';
+  D.headlineNumbers.forEach(function (n) { kg.appendChild(add(el('div', 'kpi'), el('div', 'v', n.v), el('div', 'k', n.k))); });
+  add(root, add(s, add(c, kg)));
 
-  <h2>5 · Environment</h2>
-  <div class="card">
-    <ul style="margin:0">
-      <li><b>Laptop</b> — author &amp; review only. Nothing heavy runs here (7.8 GB RAM).</li>
-      <li><b>Colab</b> — the compute environment of record. <b>Kaggle</b> is the fallback for heavy tuning.</li>
-      <li><b>Drive</b> — persistent store for the staged snapshot (~76 MB), feature tables and model files.</li>
-      <li><b>Hugging Face</b> — read-only source, always at the pinned commit.</li>
-    </ul>
-  </div>
+  s = section('5 · Environment'); c = el('div', 'card'); c.appendChild(list(D.env)); add(root, add(s, c));
 
-  <h2>6 · E-P log</h2>
-  <p class="sub">Dense, newest first. Decisions are proposals until Pranjal approves. Full reasoning in <code>docs/companion_log.md</code>.</p>
+  s = section('6 · Open decisions and next actions'); c = el('div', 'card'); tb = el('table');
+  add(tb, add(el('tr'), el('th', null, 'Item'), el('th', null, 'Needs')));
+  D.open.forEach(function (o) { add(tb, add(el('tr'), add(el('td'), rich(o.t)), el('td', null, o.who))); });
+  add(root, add(s, add(c, tb)));
 
-  <div class="log">
-    <div class="when">2026-12-11 · latest</div>
-    <h4>Piece 2 verified (56/56) · one prediction refuted · rest of layer 2 written</h4>
-    <ul>
-      <li><b>Result:</b> staged snapshot equals the source projection, checked by accounting identity, column types and a row digest, 56 checks, all pass. 4,247,264 rows staged, <b>equal to the row count the RelBench paper reports</b>. 34.3 MB, with 1.5 MB of task files.</li>
-      <li><b>My prediction was wrong (F24):</b> I expected 2–4% of rows after the cutoff; it is 19.7–25.6% (users 23.5%). The data runs into 2023, not April 2021. The per-year counts reconcile with the dropped counts exactly. Reading the raw files without the cutoff would leak about two years of the future. This is a shared fact for E-A.</li>
-      <li><b>F25:</b> accounts start 2010-07-19 but content starts 2009-02-02: 17 months of events before the first account. This is the likely mechanism of #402 and of the 6–10-user early seeds (to be measured by the FK check).</li>
-      <li><b>Mode change:</b> Pranjal delegated authority (POLICIES.md "Current mode"). Results-protecting rules stay.</li>
-      <li><b>Written, not yet run:</b> the whole rest of layer 2 as one clean notebook <code>step_1_3_stage_and_integrity.ipynb</code>: land → calibrate instruments → stage → publish <code>v1</code> to Drive → integrity → label reproduction (manifest SQL verbatim at 91 days plus a 730-day negative control) → figures, manifest, zip. The package <code>src/ep</code> was rebuilt (<code>audit, store, integrity, labels, selftest</code>); three unrun drafts were deleted. Code parses; nothing has executed.</li>
-      <li>Reasoning for the layer: <code>phases/…/layer_2_staging_and_first_profile/LAYER_STUDY.md</code>.</li>
-    </ul>
-  </div>
+  s = section('7 · E-P log'); s.appendChild(el('p', 'sub', 'Newest first. Evidence lives in the run logs and PRs; the constraints in docs/constraints.md.'));
+  D.log.forEach(function (e) { var l = el('div', 'log'); add(l, el('div', 'when', e.when), el('h4', null, e.title), list(e.items)); s.appendChild(l); });
+  root.appendChild(s);
 
-  <div class="log">
-    <div class="when">2026-12-11</div>
-    <h4>Step 1.3 piece 1: raw landing verified</h4>
-    <ul>
-      <li>11 files landed at the pinned commit and hashed on Colab: 7 tables, train, val, 2 manifests. <b>All pass</b>; total 1,047,713,200 bytes, exactly the pinned value. The test file was not landed (R7).</li>
-      <li><b>Cost (first O3 numbers):</b> download 15 s (~70 MB/s), hashing 6 s (~175 MB/s). Runtime: 2 CPUs, 12.7 GB RAM, 107.6 GB free disk. Raw data is re-landed each session in about 21 s, so it is never stored on Drive.</li>
-      <li><b>Provenance gap closed:</b> until now the 995 MB of table files were trusted by Hugging Face's reported hash. We have now hashed the bytes ourselves.</li>
-      <li><b>Next:</b> piece 2, building the staged snapshot. Concept discussed in chat first.</li>
-    </ul>
-  </div>
-
-  <div class="log">
-    <div class="when">2026-12-11</div>
-    <h4>Foundation set up: GitHub, Drive, Colab bootstrap</h4>
-    <ul>
-      <li><b>GitHub:</b> E-P is public in Aditya's repo <code>Pranjal-Workspace-Big-Data-</code>, isolated under <code>E-P/</code> (76 files, commit <code>2c97aef</code>). His <code>README</code>, <code>LICENSE</code> and <code>SOURCES.MD</code> are untouched. Pre-push scan: no secrets, no parquet, 1.0 MB in total.</li>
-      <li><b>Drive:</b> <code>MyDrive/zfrdl-ep/{staging, features, models}</code> created by the bootstrap. <b>Token:</b> loaded from Colab Secrets.</li>
-      <li><b>Bootstrap:</b> six cells (pinned DuckDB 1.3.2 and huggingface_hub 1.33.0, clone, mount, token, runtime probe, footer smoke test). Pranjal ran it and reported success. Saved in <code>docs/colab_bootstrap.md</code>. His probe output is not in the log yet.</li>
-      <li><b>Open:</b> commits made from this laptop are authored as "Aditya Pagare", because that is the git identity here. Harmless, but E-P commits can show as Pranjal if he gives a GitHub no-reply email.</li>
-      <li><b>Next:</b> step 1.3 piece 1, landing and hash-verifying the data on Colab. Concept first, in chat.</li>
-    </ul>
-  </div>
-
-  <div class="log">
-    <div class="when">2026-12-11</div>
-    <h4>Partnership reset · governance in place</h4>
-    <ul>
-      <li>Added <code>RULES.md</code> (hard lines), <code>POLICIES.md</code> (how we work), this tracker, and a <code>.kiro</code> steering file so the rules load every session.</li>
-      <li>Agreed working mode: concept before code, one small piece at a time, Pranjal runs it, we read the real numbers together, failures reported honestly. No silent auto-execution.</li>
-      <li><b>Environment decision:</b> Colab = run, Drive = store, laptop = author/review, Kaggle = heavy-tuning fallback. Settled because ML tuning (not data size) is what would crash the laptop.</li>
-      <li><b>Security:</b> a HF token was pasted in chat — treated as compromised. Rotate it; keep the new one only in Colab Secrets. Repo scan found no token in any file except <code>RDL/.env</code>.</li>
-      <li><b>Pending from me last turn (for review, not yet run):</b> drafts of <code>LIFECYCLE.md</code>, <code>src/ep/</code> and <code>sql/</code>. We decide whether to review them piece by piece or rewrite fresh together.</li>
-    </ul>
-  </div>
-
-  <div class="log">
-    <div class="when">2026-12-11 · earlier</div>
-    <h4>Step 1.2 reviewed · files re-filed into phase/layer/step layout</h4>
-    <ul>
-      <li>Run 1.2a is <b>valid</b>: 23/23 HARD checks pass. Every count reconciles (train rows 1,360,850; positives 68,020 and 2,411 = the paper exactly).</li>
-      <li>Findings: population is cumulative (train ⊆ val ⊆ test users); prevalence falls 34.4%→3.0% as a <b>denominator effect</b> (positives flat ~2,400–2,700/seed since 2017); #402 rows 1,613/13/0.</li>
-      <li>One CLAIM mismatch (CLM-17) was <b>my wrong definition</b>: the published 97.39% overlap counts train∪val users; train-only is 94.77%.</li>
-      <li>Logged 6 output-format defects (integer counts written as floats, ambiguous empty cells…) from the DuckDB→pandas→CSV chain — fixed by a written output contract, not by editing the run.</li>
-      <li>Wrote <code>WORKFLOW.md</code> (the repeatable pattern) and <code>PR-002</code>; moved 36 files under <code>phases/</code> with identical hashes (<code>docs/migration_2026-12-11.md</code>).</li>
-    </ul>
-  </div>
-
-  <div class="log">
-    <div class="when">2026-12-10</div>
-    <h4>Step 1.1 done · source locked · positioning accepted</h4>
-    <ul>
-      <li>Verified the data is byte-for-byte the pinned commit (run 1.1b, 44/44 HARD). Caught and fixed a CRLF hashing bug and a relabelled check in the first run (1.1a, kept as evidence).</li>
-      <li>Data overturned the docs: horizon is <b>91 days</b>, not 2 years; votes are <b>99.6% anonymous</b> (engagement ≈ posts+comments); <code>test.parquet</code> physically contains labels (guard enforced); no behavioural columns exist (upstream removed them as leakage).</li>
-      <li>Accepted the framing: headline metric <b>gap closed</b>; objectives O1–O4; DuckDB-only scale stance; we don't re-prove published results.</li>
-    </ul>
-  </div>
-
-  <h2>7 · Open decisions</h2>
-  <div class="card">
-    <table>
-      <tr><th>Item</th><th>Needs</th></tr>
-      <tr><td>Approve PR-002 (step 1.2 done)</td><td>Pranjal</td></tr>
-      <tr><td>Run <code>step_1_3_stage_and_integrity.ipynb</code> on Colab (Run all) and bring the zip back</td><td>Pranjal</td></tr>
-      <tr><td>ADR-0001 horizon = 91 days (JOINT)</td><td>Aditya</td></tr>
-      <tr><td>Pin <code>duckdb 1.3.2</code> + <code>huggingface_hub 1.33.0</code> (ADR-0002)</td><td>Pranjal</td></tr>
-      <tr><td>Tell Aditya: ~21% of every table in the Hugging Face files is dated after the test cutoff (F24)</td><td>Pranjal</td></tr>
-    </table>
-  </div>
-
-  <p class="foot">More detail: <a href="README.md">README</a> · <a href="LIFECYCLE.md">LIFECYCLE</a> · <a href="WORKFLOW.md">WORKFLOW</a> · <a href="RULES.md">RULES</a> · <a href="POLICIES.md">POLICIES</a> · <a href="docs/pipeline.html">engineering console</a> · <a href="docs/companion_log.md">companion log</a></p>
-
-</div>
+  var f = el('p', 'foot'); f.appendChild(document.createTextNode('More: '));
+  [['README', 'README.md'], ['Lifecycle', 'LIFECYCLE.md'], ['Workflow', 'WORKFLOW.md'], ['Rules', 'RULES.md'], ['Policies', 'POLICIES.md'], ['Constraints', 'docs/constraints.md'], ['Console (data, decisions, evidence)', 'docs/pipeline.html']]
+    .forEach(function (x, i) { if (i) f.appendChild(document.createTextNode(' · ')); var a = el('a', null, x[0]); a.href = x[1]; f.appendChild(a); });
+  root.appendChild(f);
+  document.title = 'ZFRDL / E-P — status · ' + m.updated;
+})();
+</script>
 </body>
 </html>

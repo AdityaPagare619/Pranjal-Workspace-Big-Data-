@@ -137,14 +137,18 @@ Every number we publish is produced on Colab, so code is designed for how data b
 
 ## 8. Keeping everything up to date
 
+**One source for status.** `docs/dashboard/data.js` holds the brief, progress, log, open decisions, steps, findings, runs and documents. `STATUS.html` and `docs/pipeline.html` both render it, so status is edited in one place. Facts live in one place each: constraints in `docs/constraints.md`, verdicts in `docs/verification_register.md`, expected values in `configs/expectations.yaml`, rules in `configs/quality_rules.yaml`.
+
 | When this happens | Update |
 |---|---|
-| a notebook is approved to run | console: step → "now" |
-| a run comes back | `RUN_LOG.md`; console runs list |
-| a review finds something | `RUN_LOG.md` verdict; `companion_log.md`; console findings; the register rows the run verified |
-| a PR is approved | PR status line; `verification_register.md`; `data_dictionary_v0.csv`; `database_understanding.md`; console (step done, figures, register); root `README.md` status |
-| a decision is taken | an ADR in `docs/adr/`; console decisions; `companion_log.md` |
-| a file moves | `docs/migration_<date>.md` with hashes; every link in living documents |
+| a notebook is approved to run | `data.js`: step status |
+| a run comes back | file it under `runs/run_<id>/` and check every file against the manifest hashes; `RUN_LOG.md` entry; `data.js`: runs, log |
+| a review finds something | `RUN_LOG.md` verdict; `data.js`: findings and log; `constraints.md` and the register rows the run settled; `expectations.yaml` for any fact later runs must re-assert |
+| a PR is approved | PR status line; `data_dictionary`; `database_understanding.md`; `data.js` (step done, figures, tables) |
+| a decision is taken | an ADR in `docs/adr/`; `data.js`: decisions |
+| a file moves | `docs/migration_<date>.md` with hashes; every link in living documents (a link check runs against `data.js`) |
+
+`docs/companion_log.md` is frozen at 2026-12-11. Reasoning now lives in `LAYER_STUDY.md`, the PRs and the ADRs.
 
 ## 9. What never changes after the fact
 

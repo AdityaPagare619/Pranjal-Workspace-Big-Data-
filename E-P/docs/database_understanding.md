@@ -1,6 +1,6 @@
 # rel-stack — database understanding
 
-**Status:** tables, columns, types, row counts and null counts are verified from parquet footers by step 1.1 (run 1.1b; write-up in PR-001; both in `phases/phase_1_source_and_task_lock/layer_1_contract_and_source_lock/step_1_1_source_lock_and_inventory/`; per-column record in `docs/data_dictionary_v0.csv`). Task facts from step 1.2 (run 1.2a) are in PR-002 and get merged here when PR-002 is approved. Key uniqueness, orphans, value ranges and code meanings are still unverified (step 1.3). Open items are tracked in `verification_register.md` (IDs in brackets).
+**Status:** tables, columns, types, row counts and null counts are verified from parquet footers by step 1.1 (run 1.1b; write-up in PR-001; both in `phases/phase_1_source_and_task_lock/layer_1_contract_and_source_lock/step_1_1_source_lock_and_inventory/`; per-column record in `docs/data_dictionary_v0.csv`). Task facts from step 1.2 (run 1.2a) are in PR-002 and get merged here when PR-002 is approved. Keys, joins, time ranges, code values and the label were verified by run 1.3a (PR-003). Every verified constraint, with its evidence and the rule it implies, is in `constraints.md`; this file explains the database, that one lists what binds us. Open items are tracked in `verification_register.md`.
 
 ## 1. Identity card
 | Field | Value |
@@ -162,7 +162,7 @@ Each is expected to be one-to-many. Step 1.3 measures, for each: null FK %, orph
 | R11 | postHistory.UserId → users.Id | who made the change |
 
 ## 7. Coded columns
-Meanings below come from the Stack Exchange data-dump documentation (https://meta.stackexchange.com/questions/2677). I could not open that page today, so treat them as my recollection until step 1.3 lists the observed values [V15].
+The observed values are verified (run 1.3a, `code_values.csv`). Their meanings come from the Stack Exchange data-dump documentation (https://meta.stackexchange.com/questions/2677), which I could not open, so the meanings remain recollection [V15]. Two corrections came from the data: no vote type 5 exists, and only vote type 8 carries a voter.
 
 | Column | Values |
 |---|---|
@@ -173,7 +173,7 @@ Meanings below come from the Stack Exchange data-dump documentation (https://met
 | postHistory.PostHistoryTypeId | 1–3 initial title/body/tags, 4–6 edits, 10+ close, reopen, delete, lock and similar events |
 | user Id -1 | the "Community" system account; the task SQL excludes it [V13] |
 
-Important if it holds: public dumps keep votes anonymous, so `votes.UserId` should be filled only for favorites and bounties. If true, "a user's votes" in this task mostly means favorites, not up/down votes [V14].
+Verified [V14]: public dumps keep votes anonymous, and in this snapshot only bounty-start votes (type 8) carry a voter: 5,182 of 1,317,876 staged votes (0.39%). "A user's votes" therefore means almost nothing for the label; votes received on a user's posts are the useful signal.
 
 ## 8. The task: user-engagement
 **One task row** `(timestamp, OwnerUserId, contribution)` means: standing at seed time `timestamp`, did user `OwnerUserId` make at least one post, vote or comment in the next 91 days? `contribution` is 1 or 0. The prediction key is the pair `(OwnerUserId, timestamp)`, not the user alone, because one user appears at many seed times.
@@ -192,14 +192,17 @@ val seed   2020-10-01  label window (2020-10-01, 2020-12-31]
 test seed  2021-01-01  label window (2021-01-01, 2021-04-02]        → data must reach 2021-04-02 [V17]
 ```
 
-**Known upstream issue** (relbench#402, flagged inside the manifest): step 2 does not check that the user's account existed at the seed time. Upstream kept it for comparability. In practice it can only matter when an engagement is dated before the user's own `CreationDate`, which step 1.4 will count [V18, V26]. We do not change the labels (shared contract §3).
+**Known upstream issue** (relbench#402, flagged inside the manifest): step 2 does not check that the user's account existed at the seed time. Upstream kept it for comparability. It matters only when an engagement is dated before the user's own account. Run 1.3a measured it: 1,613 train and 13 val task rows come from posts, edits and comments dated before their author's account (constraints T5, T6) [V18, V26]. We do not change the labels (shared contract §3).
 
 **Time-rule interplay:** the population uses "at or before seed" (≤). Our feature rule is "strictly before seed" (<). An event exactly at the seed time counts for population membership but not for our features. It is harmless for leakage. I'm noting it so nobody is surprised later.
 
 ## 9. Where the repository already disagrees with our docs
 | Topic | Our docs say | The pinned repository says | What it means for us |
 |---|---|---|---|
-| Horizon | CONTRACT.md, E-P spec, E-A spec v3, dataset README table: "next 2 years" | Task manifest: `timedelta: 91 days`, "next 3 months". Commit ebdd557 (2026-10-05) is titled "Fix rel-stack task descriptions to match 91-day window". The val→test gap is 92 days, which only works for a horizon of about 3 months. | 91 days is the strong candidate. We close it with data in step 1.4, write an ADR, and tell E-A (the shared contract requires joint approval). |
+| Horizon | CONTRACT.md, E-P spec, E-A spec v3, dataset README table: "next 2 years" | Task manifest: `timedelta: 91 days`, "next 3 months". Commit ebdd557 (2026-10-05) is titled "Fix rel-stack task descriptions to match 91-day window". The val→test gap is 92 days, which only works for a horizon of about 3 months. | 91 days is the strong candidate. Closed by run 1.3a: the manifest SQL at 91 days reproduces every shipped label and a 730-day control does not (ADR-0001, accepted on the E-P side; E-A to confirm). |
 | Row counts and columns | Kit `HYPOTHESIS.MD`: users 1,632,410; votes 320,102; posts with Score, AcceptedAnswerId, ViewCount; users with Reputation, Views… | `schema.svg`: users ~334K, votes ~2M; 50 columns in total, and none of Score, AcceptedAnswerId, ViewCount, Reputation, LastAccessDate, BountyAmount | Treat `HYPOTHESIS.MD` as unreliable for rel-stack. Step 1.1 records exact numbers. |
 | Leakage worries (playbook 03) | audit AcceptedAnswerId, Score, current-state fields | Those columns are absent in this snapshot | One less risk once 1.1 confirms. Profile text fields still need a policy in layer 5. |
 | Size | paper: 4,247,264 rows, 52 columns | ~5.4 M rows, 50 columns | Only our measured numbers are used. |
+
+## 10. What run 1.3a established (pointer, not a copy)
+The snapshot runs to 2023-09-03 and is cut at 2021-01-01 for all downstream work (S2). Primary keys are creation ranks (K1). The Community account is `Id 0` and sits in the task population (K3). No source foreign key is orphaned, and the cutoff leaves 96 dangling references (K4, K5). Events precede accounts (T5). Vote times are dates only (T2). The 91-day label is reproduced exactly (L2). All of this, with evidence and rules, is in `constraints.md`.

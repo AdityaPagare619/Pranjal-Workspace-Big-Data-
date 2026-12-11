@@ -1,0 +1,250 @@
+check_id,kind,description,expected,observed,status
+ENV-01,HARD,DuckDB is the pinned version,1.3.2,1.3.2,PASS
+ENV-02,HARD,huggingface_hub is the pinned version,1.33.0,1.33.0,PASS
+ENV-03,HARD,DuckDB session time zone is UTC,UTC,UTC,PASS
+ENV-04,HARD,"integer SUM is HUGEINT here, so every count is cast in SQL",HUGEINT,HUGEINT,PASS
+SRC-06/db/users.parquet,HARD,landed file equals the pinned size and SHA-256,20422011 6326edcecdc02f0364114a12d8ea602b01e9b23798f3a71ca6d884030712e96f,20422011 6326edcecdc02f0364114a12d8ea602b01e9b23798f3a71ca6d884030712e96f,PASS
+SRC-06/db/posts.parquet,HARD,landed file equals the pinned size and SHA-256,311060383 a49e3c5e55e45212230c6ad290bb352930e9a4dc4a3a9882b36121a0566fbd3b,311060383 a49e3c5e55e45212230c6ad290bb352930e9a4dc4a3a9882b36121a0566fbd3b,PASS
+SRC-06/db/comments.parquet,HARD,landed file equals the pinned size and SHA-256,127191660 a31d0e7faf17298f3eddab6a13463be05ac60a0bc1cdbc84cafc45bdcbf80f94,127191660 a31d0e7faf17298f3eddab6a13463be05ac60a0bc1cdbc84cafc45bdcbf80f94,PASS
+SRC-06/db/votes.parquet,HARD,landed file equals the pinned size and SHA-256,13593311 f2f90de004bfc41f187e8c43dab472e227480914261acf63af7d4c57e06f8e99,13593311 f2f90de004bfc41f187e8c43dab472e227480914261acf63af7d4c57e06f8e99,PASS
+SRC-06/db/badges.parquet,HARD,landed file equals the pinned size and SHA-256,9578357 14d75037870632795cda368fd6516adb1e0fa24fcbdad8e21011f8f81d0c8bb6,9578357 14d75037870632795cda368fd6516adb1e0fa24fcbdad8e21011f8f81d0c8bb6,PASS
+SRC-06/db/postLinks.parquet,HARD,landed file equals the pinned size and SHA-256,2307604 a3b6f7fcd52115004bed2e077a842e3e625c19cec838daed77941990195ce40d,2307604 a3b6f7fcd52115004bed2e077a842e3e625c19cec838daed77941990195ce40d,PASS
+SRC-06/db/postHistory.parquet,HARD,landed file equals the pinned size and SHA-256,559529290 ceb2680328d30b2e5ce57572dcc659446556450481fadab4e6384a35979ec8ec,559529290 ceb2680328d30b2e5ce57572dcc659446556450481fadab4e6384a35979ec8ec,PASS
+SRC-06/tasks/user-engagement/train.parquet,HARD,landed file equals the pinned size and SHA-256,3502266 ed0c58e472ddb0b57753552252cf60e1ee3876ef6dd09c4381e27912b23fd678,3502266 ed0c58e472ddb0b57753552252cf60e1ee3876ef6dd09c4381e27912b23fd678,PASS
+SRC-06/tasks/user-engagement/val.parquet,HARD,landed file equals the pinned size and SHA-256,525803 b637e88ae1ef457c488d2cb09d93dfe05e22313540b0f6f7db6ddc28aaca7144,525803 b637e88ae1ef457c488d2cb09d93dfe05e22313540b0f6f7db6ddc28aaca7144,PASS
+SRC-06/manifest.yaml,HARD,landed file equals the pinned size and SHA-256,854 154ff5950daf9a283ead0654abf24f6e72bd705cce1aeea7b7647f25613772e8,854 154ff5950daf9a283ead0654abf24f6e72bd705cce1aeea7b7647f25613772e8,PASS
+SRC-06/tasks/user-engagement/manifest.yaml,HARD,landed file equals the pinned size and SHA-256,1661 d61c77e61ea4cb47c517ad8b399d0a16921e33e564add0e1ab249342367901c0,1661 d61c77e61ea4cb47c517ad8b399d0a16921e33e564add0e1ab249342367901c0,PASS
+EXP-landed,HARD,total landed bytes equal the pinned sum,1047713200,1047713200,PASS
+TST-01,HARD,"keys.sql finds a planted duplicate, NULL key, inversion, ns time, midnight and late rows","[5, 1, 3, 2, 1, 1, 1, 2]","[5, 1, 3, 2, 1, 1, 1, 2]",PASS
+TST-02,HARD,"fk.sql finds a planted NULL reference, orphan and child dated before its parent","[4, 1, 1, 2, 1, 1, 1]","[4, 1, 1, 2, 1, 1, 1]",PASS
+TST-03,HARD,fanout.sql counts children per parent and ignores NULL references,"[4, 3, 9, 3, 5]","[4, 3, 9, 3, 5]",PASS
+TST-04,HARD,"manifest SQL: population uses <= seed, window is (seed, seed + 91 d], Id -1 and NULL voters are excluded","[(0, 0), (1, 1), (2, 0), (3, 0)]","[(0, 0), (1, 1), (2, 0), (3, 0)]",PASS
+TST-05,HARD,population.sql selects the same users as the manifest SQL,"[0, 1, 2, 3]","[0, 1, 2, 3]",PASS
+TST-06,HARD,seeds.sql steps back 91 days from val and stops at the earliest timestamp,"['2020-04-02', '2020-07-02', '2020-10-01']","['2020-04-02', '2020-07-02', '2020-10-01']",PASS
+TST-07,HARD,"compare_labels.sql finds a planted flipped label, a missing key and an extra key","[3, 3, 2, 1, 1, 1, 2, 2]","[3, 3, 2, 1, 1, 1, 2, 2]",PASS
+TST-08,HARD,digest repeats on identical rows,True,True,PASS
+TST-09,HARD,digest sees a changed value,True,True,PASS
+TST-10,HARD,digest sees a missing row,True,True,PASS
+TST-11,HARD,digest sees a NULL replaced by a value,True,True,PASS
+STG-01/badges,HARD,primary key unique in the source (the digest orders by it),590833,590833,PASS
+STG-02/badges,HARD,"every source row is kept, after the cutoff, or has no time",590833,590833,PASS
+STG-03/badges,HARD,staged row count = source rows up to the cutoff,463463,463463,PASS
+STG-04/badges,HARD,staged columns and types = source columns and types,"[('Id', 'BIGINT'), ('UserId', 'BIGINT'), ('Date', 'TIMESTAMP_NS'), ('Class', 'BIGINT'), ('TagBased', 'BOOLEAN'), ('Name', 'VARCHAR')]","[('Id', 'BIGINT'), ('UserId', 'BIGINT'), ('Date', 'TIMESTAMP_NS'), ('Class', 'BIGINT'), ('TagBased', 'BOOLEAN'), ('Name', 'VARCHAR')]",PASS
+STG-05/badges,HARD,staged content digest = source projection digest,1605d16b1c03861e4869a42b256dd469,1605d16b1c03861e4869a42b256dd469,PASS
+STG-06/badges,HARD,no staged row is dated after the cutoff,True,True,PASS
+EXP-staged/badges,HARD,staged rows equal piece 2 (2026-12-11),463463,463463,PASS
+STG-01/votes,HARD,primary key unique in the source (the digest orders by it),1673836,1673836,PASS
+STG-02/votes,HARD,"every source row is kept, after the cutoff, or has no time",1673836,1673836,PASS
+STG-03/votes,HARD,staged row count = source rows up to the cutoff,1317876,1317876,PASS
+STG-04/votes,HARD,staged columns and types = source columns and types,"[('Id', 'BIGINT'), ('PostId', 'BIGINT'), ('UserId', 'BIGINT'), ('CreationDate', 'TIMESTAMP_NS'), ('VoteTypeId', 'BIGINT')]","[('Id', 'BIGINT'), ('PostId', 'BIGINT'), ('UserId', 'BIGINT'), ('CreationDate', 'TIMESTAMP_NS'), ('VoteTypeId', 'BIGINT')]",PASS
+STG-05/votes,HARD,staged content digest = source projection digest,50627f38d6ee8b7a12b3ccc506126251,50627f38d6ee8b7a12b3ccc506126251,PASS
+STG-06/votes,HARD,no staged row is dated after the cutoff,True,True,PASS
+EXP-staged/votes,HARD,staged rows equal piece 2 (2026-12-11),1317876,1317876,PASS
+STG-01/users,HARD,primary key unique in the source (the digest orders by it),333784,333784,PASS
+STG-02/users,HARD,"every source row is kept, after the cutoff, or has no time",333784,333784,PASS
+STG-03/users,HARD,staged row count = source rows up to the cutoff,255360,255360,PASS
+STG-04/users,HARD,staged columns and types = source columns and types,"[('Id', 'BIGINT'), ('CreationDate', 'TIMESTAMP_NS'), ('AccountId', 'DOUBLE')]","[('Id', 'BIGINT'), ('CreationDate', 'TIMESTAMP_NS'), ('AccountId', 'DOUBLE')]",PASS
+STG-05/users,HARD,staged content digest = source projection digest,c56e5a60e56f0a96923bfab9dc5445f8,c56e5a60e56f0a96923bfab9dc5445f8,PASS
+STG-06/users,HARD,no staged row is dated after the cutoff,True,True,PASS
+EXP-staged/users,HARD,staged rows equal piece 2 (2026-12-11),255360,255360,PASS
+STG-01/comments,HARD,primary key unique in the source (the digest orders by it),794597,794597,PASS
+STG-02/comments,HARD,"every source row is kept, after the cutoff, or has no time",794597,794597,PASS
+STG-03/comments,HARD,staged row count = source rows up to the cutoff,623967,623967,PASS
+STG-04/comments,HARD,staged columns and types = source columns and types,"[('Id', 'BIGINT'), ('UserId', 'BIGINT'), ('PostId', 'BIGINT'), ('CreationDate', 'TIMESTAMP_NS')]","[('Id', 'BIGINT'), ('UserId', 'BIGINT'), ('PostId', 'BIGINT'), ('CreationDate', 'TIMESTAMP_NS')]",PASS
+STG-05/comments,HARD,staged content digest = source projection digest,aec838961d4b035d09505c32b47515ef,aec838961d4b035d09505c32b47515ef,PASS
+STG-06/comments,HARD,no staged row is dated after the cutoff,True,True,PASS
+EXP-staged/comments,HARD,staged rows equal piece 2 (2026-12-11),623967,623967,PASS
+STG-01/posts,HARD,primary key unique in the source (the digest orders by it),415913,415913,PASS
+STG-02/posts,HARD,"every source row is kept, after the cutoff, or has no time",415913,415913,PASS
+STG-03/posts,HARD,staged row count = source rows up to the cutoff,333893,333893,PASS
+STG-04/posts,HARD,staged columns and types = source columns and types,"[('Id', 'BIGINT'), ('OwnerUserId', 'BIGINT'), ('ParentId', 'BIGINT'), ('CreationDate', 'TIMESTAMP_NS'), ('PostTypeId', 'BIGINT')]","[('Id', 'BIGINT'), ('OwnerUserId', 'BIGINT'), ('ParentId', 'BIGINT'), ('CreationDate', 'TIMESTAMP_NS'), ('PostTypeId', 'BIGINT')]",PASS
+STG-05/posts,HARD,staged content digest = source projection digest,e8aaa88c9b32b7d573a7dd2be30ec789,e8aaa88c9b32b7d573a7dd2be30ec789,PASS
+STG-06/posts,HARD,no staged row is dated after the cutoff,True,True,PASS
+EXP-staged/posts,HARD,staged rows equal piece 2 (2026-12-11),333893,333893,PASS
+STG-01/postLinks,HARD,primary key unique in the source (the digest orders by it),103969,103969,PASS
+STG-02/postLinks,HARD,"every source row is kept, after the cutoff, or has no time",103969,103969,PASS
+STG-03/postLinks,HARD,staged row count = source rows up to the cutoff,77337,77337,PASS
+STG-04/postLinks,HARD,staged columns and types = source columns and types,"[('Id', 'BIGINT'), ('PostId', 'BIGINT'), ('RelatedPostId', 'BIGINT'), ('CreationDate', 'TIMESTAMP_NS'), ('LinkTypeId', 'BIGINT')]","[('Id', 'BIGINT'), ('PostId', 'BIGINT'), ('RelatedPostId', 'BIGINT'), ('CreationDate', 'TIMESTAMP_NS'), ('LinkTypeId', 'BIGINT')]",PASS
+STG-05/postLinks,HARD,staged content digest = source projection digest,44ca87d584497958f3ddba04b46d454d,44ca87d584497958f3ddba04b46d454d,PASS
+STG-06/postLinks,HARD,no staged row is dated after the cutoff,True,True,PASS
+EXP-staged/postLinks,HARD,staged rows equal piece 2 (2026-12-11),77337,77337,PASS
+STG-01/postHistory,HARD,primary key unique in the source (the digest orders by it),1486886,1486886,PASS
+STG-02/postHistory,HARD,"every source row is kept, after the cutoff, or has no time",1486886,1486886,PASS
+STG-03/postHistory,HARD,staged row count = source rows up to the cutoff,1175368,1175368,PASS
+STG-04/postHistory,HARD,staged columns and types = source columns and types,"[('Id', 'BIGINT'), ('PostId', 'BIGINT'), ('UserId', 'BIGINT'), ('CreationDate', 'TIMESTAMP_NS'), ('PostHistoryTypeId', 'BIGINT')]","[('Id', 'BIGINT'), ('PostId', 'BIGINT'), ('UserId', 'BIGINT'), ('CreationDate', 'TIMESTAMP_NS'), ('PostHistoryTypeId', 'BIGINT')]",PASS
+STG-05/postHistory,HARD,staged content digest = source projection digest,2bba22e90810d0b3b95c3a2c2f6bf156,2bba22e90810d0b3b95c3a2c2f6bf156,PASS
+STG-06/postHistory,HARD,no staged row is dated after the cutoff,True,True,PASS
+EXP-staged/postHistory,HARD,staged rows equal piece 2 (2026-12-11),1175368,1175368,PASS
+EXP-staged-total,HARD,staged rows in total equal the RelBench paper's row count,4247264,4247264,PASS
+STG-07/train,HARD,staged rows = run 1.1b inventory,1360850,1360850,PASS
+STG-08/train,HARD,staged digest = source digest,897e711f42f53558b5a7c506f5be7fec,897e711f42f53558b5a7c506f5be7fec,PASS
+STG-09/train,HARD,staged columns and types = source,"[('timestamp', 'TIMESTAMP_NS'), ('OwnerUserId', 'BIGINT'), ('contribution', 'INTEGER')]","[('timestamp', 'TIMESTAMP_NS'), ('OwnerUserId', 'BIGINT'), ('contribution', 'INTEGER')]",PASS
+STG-07/val,HARD,staged rows = run 1.1b inventory,85838,85838,PASS
+STG-08/val,HARD,staged digest = source digest,f59e38e1281e3f52a56737b742021f85,f59e38e1281e3f52a56737b742021f85,PASS
+STG-09/val,HARD,staged columns and types = source,"[('timestamp', 'TIMESTAMP_NS'), ('OwnerUserId', 'BIGINT'), ('contribution', 'INTEGER')]","[('timestamp', 'TIMESTAMP_NS'), ('OwnerUserId', 'BIGINT'), ('contribution', 'INTEGER')]",PASS
+STG-07/test,HARD,staged rows = run 1.1b inventory,88137,88137,PASS
+STG-08/test,HARD,staged digest = source digest,610549d2394e82854ff074c771f2dc23,610549d2394e82854ff074c771f2dc23,PASS
+STG-09/test,HARD,staged columns and types = source,"[('timestamp', 'TIMESTAMP_NS'), ('OwnerUserId', 'BIGINT')]","[('timestamp', 'TIMESTAMP_NS'), ('OwnerUserId', 'BIGINT')]",PASS
+D3-02,HARD,staged test file holds exactly the two key columns,"['timestamp', 'OwnerUserId']","['timestamp', 'OwnerUserId']",PASS
+STO-01,HARD,"the Drive copy verifies against its own MANIFEST.json (SHA-256, rows, digest, types)",[],[],PASS
+STO-02,HARD,the manifest read back from Drive equals the published manifest,"{'users.parquet': {'bytes': 3094499, 'sha256': '827b870750cd9d2045531f14c0a66150877d72893e419d90c279f109cdee9ba6', 'rows': 255360, 'md5': 'c56e5a60e56f0a96923bfab9dc5445f8', 'columns': [['Id', 'BIGINT'], ['CreationDate', 'TIMESTAMP_NS'], ['AccountId', 'DOUBLE']]}, 'posts.parquet': {'bytes': 4002865, 'sha256': '192191dee1f2c2c855651b2c99b2ad323a34010c4ed1cca788d990a9174a0d33', 'rows': 333893, 'md5': 'e8aaa88c9b32b7d573a7dd2be30ec789', 'columns': [['Id', 'BIGINT'], ['OwnerUserId', 'BIGINT'], ['ParentId', 'BIGINT'], ['CreationDate', 'TIMESTAMP_NS'], ['PostTypeId', 'BIGINT']]}, 'comments.parquet': {'bytes': 7306987, 'sha256': '6df3e7fd1cc01d2f3290e0876b8e4c5c8900b40388233dc3df0dd5e2411ce132', 'rows': 623967, 'md5': 'aec838961d4b035d09505c32b47515ef', 'columns': [['Id', 'BIGINT'], ['UserId', 'BIGINT'], ['PostId', 'BIGINT'], ['CreationDate', 'TIMESTAMP_NS']]}, 'votes.parquet': {'bytes': 4753252, 'sha256': '51bbac84a542c0788ed434d2e3b999991918ec9182c80deddb1737de14cbdee6', 'rows': 1317876, 'md5': '50627f38d6ee8b7a12b3ccc506126251', 'columns': [['Id', 'BIGINT'], ['PostId', 'BIGINT'], ['UserId', 'BIGINT'], ['CreationDate', 'TIMESTAMP_NS'], ['VoteTypeId', 'BIGINT']]}, 'badges.parquet': {'bytes': 4212882, 'sha256': '094db17561f2db50f7a769ce67c746c345ef7d356470eaa36fca30afd2856bfe', 'rows': 463463, 'md5': '1605d16b1c03861e4869a42b256dd469', 'columns': [['Id', 'BIGINT'], ['UserId', 'BIGINT'], ['Date', 'TIMESTAMP_NS'], ['Class', 'BIGINT'], ['TagBased', 'BOOLEAN'], ['Name', 'VARCHAR']]}, 'postLinks.parquet': {'bytes': 907233, 'sha256': '0d4cf34f5887648ca7b73e3124720eae9501d11c10a8660eb85552437d80415d', 'rows': 77337, 'md5': '44ca87d584497958f3ddba04b46d454d', 'columns': [['Id', 'BIGINT'], ['PostId', 'BIGINT'], ['RelatedPostId', 'BIGINT'], ['CreationDate', 'TIMESTAMP_NS'], ['LinkTypeId', 'BIGINT']]}, 'postHistory.parquet': {'bytes': 9950684, 'sha256': '08221649c10e59a07fd47ef0cc937bb56825ddf1b2c1d6651c60329af9d2c533', 'rows': 1175368, 'md5': '2bba22e90810d0b3b95c3a2c2f6bf156', 'columns': [['Id', 'BIGINT'], ['PostId', 'BIGINT'], ['UserId', 'BIGINT'], ['CreationDate', 'TIMESTAMP_NS'], ['PostHistoryTypeId', 'BIGINT']]}, 'task_train.parquet': {'bytes': 1273713, 'sha256': '558e0e12f4373217ea7a745260cb6da5bc53e749913bf275aad298e0d4456936', 'rows': 1360850, 'md5': '897e711f42f53558b5a7c506f5be7fec', 'columns': [['timestamp', 'TIMESTAMP_NS'], ['OwnerUserId', 'BIGINT'], ['contribution', 'INTEGER']]}, 'task_val.parquet': {'bytes': 113432, 'sha256': '185beaba36ab5be84cfcb13c03afc12ab2cf316c9f14de85d81d256288702c2f', 'rows': 85838, 'md5': 'f59e38e1281e3f52a56737b742021f85', 'columns': [['timestamp', 'TIMESTAMP_NS'], ['OwnerUserId', 'BIGINT'], ['contribution', 'INTEGER']]}, 'task_test_keys.parquet': {'bytes': 111690, 'sha256': 'f82070ba291ef094702e0124a73c7b1c916c0c9b0a5b39c62c3ee07d96cc0879', 'rows': 88137, 'md5': '610549d2394e82854ff074c771f2dc23', 'columns': [['timestamp', 'TIMESTAMP_NS'], ['OwnerUserId', 'BIGINT']]}}","{'users.parquet': {'bytes': 3094499, 'sha256': '827b870750cd9d2045531f14c0a66150877d72893e419d90c279f109cdee9ba6', 'rows': 255360, 'md5': 'c56e5a60e56f0a96923bfab9dc5445f8', 'columns': [['Id', 'BIGINT'], ['CreationDate', 'TIMESTAMP_NS'], ['AccountId', 'DOUBLE']]}, 'posts.parquet': {'bytes': 4002865, 'sha256': '192191dee1f2c2c855651b2c99b2ad323a34010c4ed1cca788d990a9174a0d33', 'rows': 333893, 'md5': 'e8aaa88c9b32b7d573a7dd2be30ec789', 'columns': [['Id', 'BIGINT'], ['OwnerUserId', 'BIGINT'], ['ParentId', 'BIGINT'], ['CreationDate', 'TIMESTAMP_NS'], ['PostTypeId', 'BIGINT']]}, 'comments.parquet': {'bytes': 7306987, 'sha256': '6df3e7fd1cc01d2f3290e0876b8e4c5c8900b40388233dc3df0dd5e2411ce132', 'rows': 623967, 'md5': 'aec838961d4b035d09505c32b47515ef', 'columns': [['Id', 'BIGINT'], ['UserId', 'BIGINT'], ['PostId', 'BIGINT'], ['CreationDate', 'TIMESTAMP_NS']]}, 'votes.parquet': {'bytes': 4753252, 'sha256': '51bbac84a542c0788ed434d2e3b999991918ec9182c80deddb1737de14cbdee6', 'rows': 1317876, 'md5': '50627f38d6ee8b7a12b3ccc506126251', 'columns': [['Id', 'BIGINT'], ['PostId', 'BIGINT'], ['UserId', 'BIGINT'], ['CreationDate', 'TIMESTAMP_NS'], ['VoteTypeId', 'BIGINT']]}, 'badges.parquet': {'bytes': 4212882, 'sha256': '094db17561f2db50f7a769ce67c746c345ef7d356470eaa36fca30afd2856bfe', 'rows': 463463, 'md5': '1605d16b1c03861e4869a42b256dd469', 'columns': [['Id', 'BIGINT'], ['UserId', 'BIGINT'], ['Date', 'TIMESTAMP_NS'], ['Class', 'BIGINT'], ['TagBased', 'BOOLEAN'], ['Name', 'VARCHAR']]}, 'postLinks.parquet': {'bytes': 907233, 'sha256': '0d4cf34f5887648ca7b73e3124720eae9501d11c10a8660eb85552437d80415d', 'rows': 77337, 'md5': '44ca87d584497958f3ddba04b46d454d', 'columns': [['Id', 'BIGINT'], ['PostId', 'BIGINT'], ['RelatedPostId', 'BIGINT'], ['CreationDate', 'TIMESTAMP_NS'], ['LinkTypeId', 'BIGINT']]}, 'postHistory.parquet': {'bytes': 9950684, 'sha256': '08221649c10e59a07fd47ef0cc937bb56825ddf1b2c1d6651c60329af9d2c533', 'rows': 1175368, 'md5': '2bba22e90810d0b3b95c3a2c2f6bf156', 'columns': [['Id', 'BIGINT'], ['PostId', 'BIGINT'], ['UserId', 'BIGINT'], ['CreationDate', 'TIMESTAMP_NS'], ['PostHistoryTypeId', 'BIGINT']]}, 'task_train.parquet': {'bytes': 1273713, 'sha256': '558e0e12f4373217ea7a745260cb6da5bc53e749913bf275aad298e0d4456936', 'rows': 1360850, 'md5': '897e711f42f53558b5a7c506f5be7fec', 'columns': [['timestamp', 'TIMESTAMP_NS'], ['OwnerUserId', 'BIGINT'], ['contribution', 'INTEGER']]}, 'task_val.parquet': {'bytes': 113432, 'sha256': '185beaba36ab5be84cfcb13c03afc12ab2cf316c9f14de85d81d256288702c2f', 'rows': 85838, 'md5': 'f59e38e1281e3f52a56737b742021f85', 'columns': [['timestamp', 'TIMESTAMP_NS'], ['OwnerUserId', 'BIGINT'], ['contribution', 'INTEGER']]}, 'task_test_keys.parquet': {'bytes': 111690, 'sha256': 'f82070ba291ef094702e0124a73c7b1c916c0c9b0a5b39c62c3ee07d96cc0879', 'rows': 88137, 'md5': '610549d2394e82854ff074c771f2dc23', 'columns': [['timestamp', 'TIMESTAMP_NS'], ['OwnerUserId', 'BIGINT']]}}",PASS
+EXP-rows/badges,HARD,a full scan reproduces the footer row count of run 1.1b,590833,590833,PASS
+KEY-01/badges,HARD,primary key is non-null and unique,"590833 distinct, 0 null","590833 distinct, 0 null",PASS
+TIM-01/badges,HARD,no NULL in the time column,0,0,PASS
+EXP-after/badges,HARD,"rows dated after the cutoff equal the staging result (second, independent path)",127370,127370,PASS
+KEY-02/badges,CLAIM,primary key = 0-based row position (RelBench key contract),0,0,PASS
+KEY-03/badges,CLAIM,rows in id order are in time order (ids were assigned after sorting by time),0,0,PASS
+EXP-rows/comments,HARD,a full scan reproduces the footer row count of run 1.1b,794597,794597,PASS
+KEY-01/comments,HARD,primary key is non-null and unique,"794597 distinct, 0 null","794597 distinct, 0 null",PASS
+TIM-01/comments,HARD,no NULL in the time column,0,0,PASS
+EXP-after/comments,HARD,"rows dated after the cutoff equal the staging result (second, independent path)",170630,170630,PASS
+KEY-02/comments,CLAIM,primary key = 0-based row position (RelBench key contract),0,0,PASS
+KEY-03/comments,CLAIM,rows in id order are in time order (ids were assigned after sorting by time),0,0,PASS
+EXP-rows/postHistory,HARD,a full scan reproduces the footer row count of run 1.1b,1486886,1486886,PASS
+KEY-01/postHistory,HARD,primary key is non-null and unique,"1486886 distinct, 0 null","1486886 distinct, 0 null",PASS
+TIM-01/postHistory,HARD,no NULL in the time column,0,0,PASS
+EXP-after/postHistory,HARD,"rows dated after the cutoff equal the staging result (second, independent path)",311518,311518,PASS
+KEY-02/postHistory,CLAIM,primary key = 0-based row position (RelBench key contract),0,0,PASS
+KEY-03/postHistory,CLAIM,rows in id order are in time order (ids were assigned after sorting by time),0,0,PASS
+EXP-rows/postLinks,HARD,a full scan reproduces the footer row count of run 1.1b,103969,103969,PASS
+KEY-01/postLinks,HARD,primary key is non-null and unique,"103969 distinct, 0 null","103969 distinct, 0 null",PASS
+TIM-01/postLinks,HARD,no NULL in the time column,0,0,PASS
+EXP-after/postLinks,HARD,"rows dated after the cutoff equal the staging result (second, independent path)",26632,26632,PASS
+KEY-02/postLinks,CLAIM,primary key = 0-based row position (RelBench key contract),0,0,PASS
+KEY-03/postLinks,CLAIM,rows in id order are in time order (ids were assigned after sorting by time),0,0,PASS
+EXP-rows/posts,HARD,a full scan reproduces the footer row count of run 1.1b,415913,415913,PASS
+KEY-01/posts,HARD,primary key is non-null and unique,"415913 distinct, 0 null","415913 distinct, 0 null",PASS
+TIM-01/posts,HARD,no NULL in the time column,0,0,PASS
+EXP-after/posts,HARD,"rows dated after the cutoff equal the staging result (second, independent path)",82020,82020,PASS
+KEY-02/posts,CLAIM,primary key = 0-based row position (RelBench key contract),0,0,PASS
+KEY-03/posts,CLAIM,rows in id order are in time order (ids were assigned after sorting by time),0,0,PASS
+EXP-rows/users,HARD,a full scan reproduces the footer row count of run 1.1b,333784,333784,PASS
+KEY-01/users,HARD,primary key is non-null and unique,"333784 distinct, 0 null","333784 distinct, 0 null",PASS
+TIM-01/users,HARD,no NULL in the time column,0,0,PASS
+EXP-after/users,HARD,"rows dated after the cutoff equal the staging result (second, independent path)",78424,78424,PASS
+KEY-02/users,CLAIM,primary key = 0-based row position (RelBench key contract),0,0,PASS
+KEY-03/users,CLAIM,rows in id order are in time order (ids were assigned after sorting by time),0,0,PASS
+EXP-rows/votes,HARD,a full scan reproduces the footer row count of run 1.1b,1673836,1673836,PASS
+KEY-01/votes,HARD,primary key is non-null and unique,"1673836 distinct, 0 null","1673836 distinct, 0 null",PASS
+TIM-01/votes,HARD,no NULL in the time column,0,0,PASS
+EXP-after/votes,HARD,"rows dated after the cutoff equal the staging result (second, independent path)",355960,355960,PASS
+KEY-02/votes,CLAIM,primary key = 0-based row position (RelBench key contract),0,0,PASS
+KEY-03/votes,CLAIM,rows in id order are in time order (ids were assigned after sorting by time),0,0,PASS
+KEY-04/badges,CLAIM,"staged ids are exactly 0..n-1 (the cutoff removed a suffix, not a middle)","(0, 463462)","(0, 463462)",PASS
+KEY-04/votes,CLAIM,"staged ids are exactly 0..n-1 (the cutoff removed a suffix, not a middle)","(0, 1317875)","(0, 1317875)",PASS
+KEY-04/users,CLAIM,"staged ids are exactly 0..n-1 (the cutoff removed a suffix, not a middle)","(0, 255359)","(0, 255359)",PASS
+KEY-04/comments,CLAIM,"staged ids are exactly 0..n-1 (the cutoff removed a suffix, not a middle)","(0, 623966)","(0, 623966)",PASS
+KEY-04/posts,CLAIM,"staged ids are exactly 0..n-1 (the cutoff removed a suffix, not a middle)","(0, 333892)","(0, 333892)",PASS
+KEY-04/postLinks,CLAIM,"staged ids are exactly 0..n-1 (the cutoff removed a suffix, not a middle)","(0, 77336)","(0, 77336)",PASS
+KEY-04/postHistory,CLAIM,"staged ids are exactly 0..n-1 (the cutoff removed a suffix, not a middle)","(0, 1175367)","(0, 1175367)",PASS
+NUL-01/badges,CLAIM,a full scan reproduces the footer null count of every staged column,no differences,no differences,PASS
+NUL-01/votes,CLAIM,a full scan reproduces the footer null count of every staged column,no differences,no differences,PASS
+NUL-01/users,CLAIM,a full scan reproduces the footer null count of every staged column,no differences,no differences,PASS
+NUL-01/comments,CLAIM,a full scan reproduces the footer null count of every staged column,no differences,no differences,PASS
+NUL-01/posts,CLAIM,a full scan reproduces the footer null count of every staged column,no differences,no differences,PASS
+NUL-01/postLinks,CLAIM,a full scan reproduces the footer null count of every staged column,no differences,no differences,PASS
+NUL-01/postHistory,CLAIM,a full scan reproduces the footer null count of every staged column,no differences,no differences,PASS
+FK-02/raw/badges.UserId,HARD,the join neither multiplied nor lost child rows,590833,590833,PASS
+FK-03/raw/badges.UserId,HARD,null + orphan + matched = child rows,590833,590833,PASS
+FK-01/raw/badges.UserId,CLAIM,"no orphans in the source: a NULL key means ""parent absent""",0,0,PASS
+FK-02/raw/comments.PostId,HARD,the join neither multiplied nor lost child rows,794597,794597,PASS
+FK-03/raw/comments.PostId,HARD,null + orphan + matched = child rows,794597,794597,PASS
+FK-01/raw/comments.PostId,CLAIM,"no orphans in the source: a NULL key means ""parent absent""",0,0,PASS
+FK-02/raw/comments.UserId,HARD,the join neither multiplied nor lost child rows,794597,794597,PASS
+FK-03/raw/comments.UserId,HARD,null + orphan + matched = child rows,794597,794597,PASS
+FK-01/raw/comments.UserId,CLAIM,"no orphans in the source: a NULL key means ""parent absent""",0,0,PASS
+FK-02/raw/postHistory.PostId,HARD,the join neither multiplied nor lost child rows,1486886,1486886,PASS
+FK-03/raw/postHistory.PostId,HARD,null + orphan + matched = child rows,1486886,1486886,PASS
+FK-01/raw/postHistory.PostId,CLAIM,"no orphans in the source: a NULL key means ""parent absent""",0,0,PASS
+FK-02/raw/postHistory.UserId,HARD,the join neither multiplied nor lost child rows,1486886,1486886,PASS
+FK-03/raw/postHistory.UserId,HARD,null + orphan + matched = child rows,1486886,1486886,PASS
+FK-01/raw/postHistory.UserId,CLAIM,"no orphans in the source: a NULL key means ""parent absent""",0,0,PASS
+FK-02/raw/postLinks.PostId,HARD,the join neither multiplied nor lost child rows,103969,103969,PASS
+FK-03/raw/postLinks.PostId,HARD,null + orphan + matched = child rows,103969,103969,PASS
+FK-01/raw/postLinks.PostId,CLAIM,"no orphans in the source: a NULL key means ""parent absent""",0,0,PASS
+FK-02/raw/postLinks.RelatedPostId,HARD,the join neither multiplied nor lost child rows,103969,103969,PASS
+FK-03/raw/postLinks.RelatedPostId,HARD,null + orphan + matched = child rows,103969,103969,PASS
+FK-01/raw/postLinks.RelatedPostId,CLAIM,"no orphans in the source: a NULL key means ""parent absent""",0,0,PASS
+FK-02/raw/posts.OwnerUserId,HARD,the join neither multiplied nor lost child rows,415913,415913,PASS
+FK-03/raw/posts.OwnerUserId,HARD,null + orphan + matched = child rows,415913,415913,PASS
+FK-01/raw/posts.OwnerUserId,CLAIM,"no orphans in the source: a NULL key means ""parent absent""",0,0,PASS
+FK-02/raw/posts.ParentId,HARD,the join neither multiplied nor lost child rows,415913,415913,PASS
+FK-03/raw/posts.ParentId,HARD,null + orphan + matched = child rows,415913,415913,PASS
+FK-01/raw/posts.ParentId,CLAIM,"no orphans in the source: a NULL key means ""parent absent""",0,0,PASS
+FK-02/raw/votes.PostId,HARD,the join neither multiplied nor lost child rows,1673836,1673836,PASS
+FK-03/raw/votes.PostId,HARD,null + orphan + matched = child rows,1673836,1673836,PASS
+FK-01/raw/votes.PostId,CLAIM,"no orphans in the source: a NULL key means ""parent absent""",0,0,PASS
+FK-02/raw/votes.UserId,HARD,the join neither multiplied nor lost child rows,1673836,1673836,PASS
+FK-03/raw/votes.UserId,HARD,null + orphan + matched = child rows,1673836,1673836,PASS
+FK-01/raw/votes.UserId,CLAIM,"no orphans in the source: a NULL key means ""parent absent""",0,0,PASS
+FK-02/staged/badges.UserId,HARD,the join neither multiplied nor lost child rows,463463,463463,PASS
+FK-03/staged/badges.UserId,HARD,null + orphan + matched = child rows,463463,463463,PASS
+FK-02/staged/comments.PostId,HARD,the join neither multiplied nor lost child rows,623967,623967,PASS
+FK-03/staged/comments.PostId,HARD,null + orphan + matched = child rows,623967,623967,PASS
+FK-02/staged/comments.UserId,HARD,the join neither multiplied nor lost child rows,623967,623967,PASS
+FK-03/staged/comments.UserId,HARD,null + orphan + matched = child rows,623967,623967,PASS
+FK-02/staged/postHistory.PostId,HARD,the join neither multiplied nor lost child rows,1175368,1175368,PASS
+FK-03/staged/postHistory.PostId,HARD,null + orphan + matched = child rows,1175368,1175368,PASS
+FK-02/staged/postHistory.UserId,HARD,the join neither multiplied nor lost child rows,1175368,1175368,PASS
+FK-03/staged/postHistory.UserId,HARD,null + orphan + matched = child rows,1175368,1175368,PASS
+FK-02/staged/postLinks.PostId,HARD,the join neither multiplied nor lost child rows,77337,77337,PASS
+FK-03/staged/postLinks.PostId,HARD,null + orphan + matched = child rows,77337,77337,PASS
+FK-02/staged/postLinks.RelatedPostId,HARD,the join neither multiplied nor lost child rows,77337,77337,PASS
+FK-03/staged/postLinks.RelatedPostId,HARD,null + orphan + matched = child rows,77337,77337,PASS
+FK-02/staged/posts.OwnerUserId,HARD,the join neither multiplied nor lost child rows,333893,333893,PASS
+FK-03/staged/posts.OwnerUserId,HARD,null + orphan + matched = child rows,333893,333893,PASS
+FK-02/staged/posts.ParentId,HARD,the join neither multiplied nor lost child rows,333893,333893,PASS
+FK-03/staged/posts.ParentId,HARD,null + orphan + matched = child rows,333893,333893,PASS
+FK-02/staged/votes.PostId,HARD,the join neither multiplied nor lost child rows,1317876,1317876,PASS
+FK-03/staged/votes.PostId,HARD,null + orphan + matched = child rows,1317876,1317876,PASS
+FK-02/staged/votes.UserId,HARD,the join neither multiplied nor lost child rows,1317876,1317876,PASS
+FK-03/staged/votes.UserId,HARD,null + orphan + matched = child rows,1317876,1317876,PASS
+FAN-01/badges.UserId,HARD,children counted per parent = children matched by the join (two queries),463463,463463,PASS
+FAN-01/comments.PostId,HARD,children counted per parent = children matched by the join (two queries),623962,623962,PASS
+FAN-01/comments.UserId,HARD,children counted per parent = children matched by the join (two queries),612288,612288,PASS
+FAN-01/postHistory.PostId,HARD,children counted per parent = children matched by the join (two queries),1175368,1175368,PASS
+FAN-01/postHistory.UserId,HARD,children counted per parent = children matched by the join (two queries),1100031,1100031,PASS
+FAN-01/postLinks.PostId,HARD,children counted per parent = children matched by the join (two queries),61171,61171,PASS
+FAN-01/postLinks.RelatedPostId,HARD,children counted per parent = children matched by the join (two queries),75588,75588,PASS
+FAN-01/posts.OwnerUserId,HARD,children counted per parent = children matched by the join (two queries),328648,328648,PASS
+FAN-01/posts.ParentId,HARD,children counted per parent = children matched by the join (two queries),167355,167355,PASS
+FAN-01/votes.PostId,HARD,children counted per parent = children matched by the join (two queries),1199831,1199831,PASS
+FAN-01/votes.UserId,HARD,children counted per parent = children matched by the join (two queries),5182,5182,PASS
+VOT-01,CLAIM,"only vote types 5 and 8 carry the voter (Stack Exchange dump documentation, from memory)","[5, 8]",[8],MISMATCH
+VOT-02,CLAIM,vote times are dates only: every vote is stamped at midnight,0,0,PASS
+POS-01,CLAIM,only answers (PostTypeId 2) have a parent post,[2],[2],PASS
+COM-01,CLAIM,the Community account has no task row in any split,0,42,MISMATCH
+COM-02,CLAIM,"no user has Id -1, so the task SQL filter u.id != -1 removes nobody",False,False,PASS
+YR-01/badges,HARD,rows per year add up to the source rows,590833,590833,PASS
+YR-02/badges,HARD,staged rows per year add up to the staged snapshot,463463,463463,PASS
+YR-01/votes,HARD,rows per year add up to the source rows,1673836,1673836,PASS
+YR-02/votes,HARD,staged rows per year add up to the staged snapshot,1317876,1317876,PASS
+YR-01/users,HARD,rows per year add up to the source rows,333784,333784,PASS
+YR-02/users,HARD,staged rows per year add up to the staged snapshot,255360,255360,PASS
+YR-01/comments,HARD,rows per year add up to the source rows,794597,794597,PASS
+YR-02/comments,HARD,staged rows per year add up to the staged snapshot,623967,623967,PASS
+YR-01/posts,HARD,rows per year add up to the source rows,415913,415913,PASS
+YR-02/posts,HARD,staged rows per year add up to the staged snapshot,333893,333893,PASS
+YR-01/postLinks,HARD,rows per year add up to the source rows,103969,103969,PASS
+YR-02/postLinks,HARD,staged rows per year add up to the staged snapshot,77337,77337,PASS
+YR-01/postHistory,HARD,rows per year add up to the source rows,1486886,1486886,PASS
+YR-02/postHistory,HARD,staged rows per year add up to the staged snapshot,1175368,1175368,PASS
+LBL-00,HARD,the manifest horizon is the one this run tests,91 days,91 days,PASS
+LBL-01,CLAIM,seeds regenerated from val_seed - k x 91 days equal the shipped seeds (RelBench rule),"['2009-04-16', '2009-07-16', '2009-10-15', '2010-01-14', '2010-04-15', '2010-07-15', '2010-10-14', '2011-01-13', '2011-04-14', '2011-07-14', '2011-10-13', '2012-01-12', '2012-04-12', '2012-07-12', '2012-10-11', '2013-01-10', '2013-04-11', '2013-07-11', '2013-10-10', '2014-01-09', '2014-04-10', '2014-07-10', '2014-10-09', '2015-01-08', '2015-04-09', '2015-07-09', '2015-10-08', '2016-01-07', '2016-04-07', '2016-07-07', '2016-10-06', '2017-01-05', '2017-04-06', '2017-07-06', '2017-10-05', '2018-01-04', '2018-04-05', '2018-07-05', '2018-10-04', '2019-01-03', '2019-04-04', '2019-07-04', '2019-10-03', '2020-01-02', '2020-04-02', '2020-07-02', '2020-10-01']","['2009-04-16', '2009-07-16', '2009-10-15', '2010-01-14', '2010-04-15', '2010-07-15', '2010-10-14', '2011-01-13', '2011-04-14', '2011-07-14', '2011-10-13', '2012-01-12', '2012-04-12', '2012-07-12', '2012-10-11', '2013-01-10', '2013-04-11', '2013-07-11', '2013-10-10', '2014-01-09', '2014-04-10', '2014-07-10', '2014-10-09', '2015-01-08', '2015-04-09', '2015-07-09', '2015-10-08', '2016-01-07', '2016-04-07', '2016-07-07', '2016-10-06', '2017-01-05', '2017-04-06', '2017-07-06', '2017-10-05', '2018-01-04', '2018-04-05', '2018-07-05', '2018-10-04', '2019-01-03', '2019-04-04', '2019-07-04', '2019-10-03', '2020-01-02', '2020-04-02', '2020-07-02', '2020-10-01']",PASS
+LBL-01b,HARD,seed count: 46 train seeds and the val seed,47,47,PASS
+EXP-rows/train,HARD,the comparison covers every shipped row of the split,1360850,1360850,PASS
+EXP-positives/train,HARD,shipped positives equal the published count (RelBench paper),68020,68020,PASS
+LBL-02/train,CLAIM,"manifest SQL at 91 days reproduces the shipped rows and labels exactly (only shipped, only regenerated, label mismatches)","(0, 0, 0)","(0, 0, 0)",PASS
+EXP-rows/val,HARD,the comparison covers every shipped row of the split,85838,85838,PASS
+EXP-positives/val,HARD,shipped positives equal the published count (RelBench paper),2411,2411,PASS
+LBL-02/val,CLAIM,"manifest SQL at 91 days reproduces the shipped rows and labels exactly (only shipped, only regenerated, label mismatches)","(0, 0, 0)","(0, 0, 0)",PASS
+LBL-04,CLAIM,"negative control: the same SQL at 730 days must NOT reproduce the labels (seeds 2011-10-13, 2014-04-10, 2016-10-06, 2018-10-04)",> 0 differing rows,11396,PASS
+EXP-rows/test,HARD,staged test keys equal the run 1.1b inventory,88137,88137,PASS
+LBL-05,CLAIM,the population rule at the test seed reproduces the staged test keys exactly,"(88137, 0, 0)","(88137, 0, 0)",PASS
+TSK-10/train,HARD,every task user exists in the staged users,0,0,PASS
+EXP-402/train,HARD,rows whose user was created after the seed equal run 1.2a,1613,1613,PASS
+TSK-10/val,HARD,every task user exists in the staged users,0,0,PASS
+EXP-402/val,HARD,rows whose user was created after the seed equal run 1.2a,13,13,PASS
+TSK-10/test,HARD,every task user exists in the staged users,0,0,PASS
+EXP-402/test,HARD,rows whose user was created after the seed equal run 1.2a,0,0,PASS
+FIG-01,CLAIM,both figures were written,2,2,PASS

@@ -1,0 +1,142 @@
+# Quality rules, DRAFT v0 (2026-12-11). Read by feature SQL (layer 5), evaluation (layer 6) and the E-A note.
+# A rule never edits the staged data (R9). Each rule: the constraint it comes from (docs/constraints.md), its class,
+# its treatment, where it is applied, what it touches today, its test, and who decides.
+# status: in force | proposed | needs-measurement (a number from step 2.1 is missing) | needs-JOINT (E-A must agree).
+# class: source artefact | benchmark artefact | real behaviour | defect.   treatment: keep | flag | exclude-in-features | enforce.
+
+rules:
+  - id: Q-01
+    constraint: S2
+    class: benchmark artefact
+    treatment: enforce
+    applied_in: staging (ADR-0004)
+    touches: "1,152,554 source rows are not staged (21.3% of 5,399,818); 4,247,264 staged"
+    test: STG-02..06, EXP-staged-total, EXP-after
+    decides: E-P (shared fact for E-A)
+    status: "in force"
+  - id: Q-02
+    constraint: K3
+    class: source artefact
+    treatment: flag
+    applied_in: evaluation (report every metric with and without user 0) and feature SQL (no feature may identify it)
+    touches: "42 task rows: 40 train (39 positive), 1 val, 1 test"
+    test: EXP-community; a metric table with an exclusion column
+    decides: JOINT
+    status: "needs-JOINT"
+  - id: Q-03
+    constraint: T5, T6
+    class: benchmark artefact
+    treatment: exclude-in-features
+    applied_in: feature SQL. An attribute of an entity (account age, Id rank, profile columns) is NULL, with a flag column, when the entity did not exist at the seed
+    touches: "1,626 task rows (train 1,613 from 306 users, val 13); more rows if the rule is applied to every event table"
+    test: boundary fixture where the user's account is dated one second after the seed; EXP-402
+    decides: JOINT
+    status: "needs-measurement (M1) and needs-JOINT"
+  - id: Q-04
+    constraint: T2, T3
+    class: source artefact
+    treatment: enforce
+    applied_in: feature SQL. Features use events strictly before the seed; a vote is a day-resolution event; population uses <= seed
+    touches: "all 1,317,876 staged votes are stamped at midnight; 364 are dated 2021-01-01"
+    test: fixtures with an event at the seed, one second before and one day before
+    decides: JOINT
+    status: "proposed"
+  - id: Q-05
+    constraint: G2
+    class: source artefact
+    treatment: exclude-in-features
+    applied_in: feature SQL. Activity counts from postHistory exclude PostHistoryTypeId 1, 2, 3 (initial title, body, tags), which duplicate post creation
+    touches: "662,335 of 1,175,368 staged postHistory rows (56.4%): type 1 164,694 + type 2 333,893 + type 3 163,748"
+    test: the count of type 2 equals the number of posts; a fixture post with its initial revision counts once
+    decides: E-P
+    status: "needs-measurement (M4: one edit writes several rows at one timestamp)"
+  - id: Q-06
+    constraint: L4
+    class: benchmark artefact
+    treatment: enforce
+    applied_in: feature SQL. Counts are per source table. count(distinct id) across a union of tables is never a feature
+    touches: "ids collide across the 7 tables (each starts at 0)"
+    test: a fixture where a post and a comment share an id and both are counted
+    decides: E-P
+    status: "in force"
+  - id: Q-07
+    constraint: K5
+    class: benchmark artefact
+    treatment: keep
+    applied_in: feature SQL. A reference to a parent that is not staged is treated as no parent (LEFT JOIN on a unique key). The quality report counts them
+    touches: "96 references: comments.PostId 5, posts.OwnerUserId 27, votes.PostId 64"
+    test: FK-02/03/04 (no row multiplication; counts equal run 1.3a)
+    decides: JOINT (RelBench's loader nulls them)
+    status: "proposed"
+  - id: Q-08
+    constraint: K7
+    class: real behaviour
+    treatment: keep
+    applied_in: model preparation. Count features keep the raw value for trees; log1p or rank for linear models. No winsorising of the data
+    touches: "max children per parent: 40,851 comments, 69,917 postHistory rows, 4,672 posts"
+    test: distribution checks in layer 6
+    decides: E-P
+    status: "needs-measurement (M3: are the heaviest users human?)"
+  - id: Q-09
+    constraint: K1
+    class: benchmark artefact
+    treatment: flag
+    applied_in: feature SQL and the ablation. The raw Id is a tenure feature only when the entity exists at the seed (Q-03). EP-RAW reports with and without it
+    touches: "users.Id, posts.Id (creation ranks)"
+    test: a model with the rank removed must still run; the ablation row exists
+    decides: JOINT
+    status: "needs-JOINT"
+  - id: Q-10
+    constraint: G4
+    class: source artefact
+    treatment: exclude-in-features
+    applied_in: layer 5. Profile text (DisplayName, Location, WebsiteUrl, AboutMe) is a snapshot from the dump date and is not used, or used only with that disclosed
+    touches: "users text columns (not staged)"
+    test: staging v1 has no text column (STG column list)
+    decides: JOINT
+    status: "proposed"
+  - id: Q-11
+    constraint: L3
+    class: source artefact
+    treatment: exclude-in-features
+    applied_in: feature SQL. No per-user vote-cast features (the voter is known on 0.39% of votes). Votes received on a user's own posts are used
+    touches: "1,312,694 of 1,317,876 staged votes have no voter; 5,182 have"
+    test: EXP-voter
+    decides: E-P
+    status: "in force"
+  - id: Q-12
+    constraint: K4
+    class: source artefact
+    treatment: keep
+    applied_in: feature SQL. A NULL foreign key stays NULL and gets an indicator; zero means "none in the window"; NULL recency means "never"
+    touches: "staged NULLs: votes.UserId 1,312,694 · posts.ParentId 166,538 · votes.PostId 117,981 · postHistory.UserId 75,337 · postLinks.PostId 16,166 · comments.UserId 11,679 · posts.OwnerUserId 5,218"
+    test: fixtures separating 'no children' from 'no parent'
+    decides: E-P
+    status: "needs-measurement (M5)"
+  - id: Q-13
+    constraint: A1
+    class: source artefact
+    treatment: exclude-in-features
+    applied_in: layer 5. users.AccountId is a cross-site identifier stored as DOUBLE (16 NULLs); join and trace only
+    touches: "users.AccountId"
+    test: the feature register has no AccountId
+    decides: E-P
+    status: "needs-measurement (M6)"
+  - id: Q-14
+    constraint: T4, E1
+    class: benchmark artefact
+    treatment: enforce
+    applied_in: layer 6. Splits are the official ones; rows of a user are correlated, so intervals resample users and any inner validation splits by seed
+    touches: "83,531 train users, 16.3 rows each"
+    test: a leakage test that fails if one user appears on both sides of an inner split by seed
+    decides: JOINT
+    status: "proposed"
+  - id: Q-15
+    constraint: A13
+    class: real behaviour
+    treatment: flag
+    applied_in: feature SQL. Event counts say whether they count rows or distinct timestamps (batch awards, multi-row edits)
+    touches: "badges and postHistory repeated timestamps (size unmeasured)"
+    test: a fixture with three rows at one timestamp
+    decides: E-P
+    status: "needs-measurement (M4)"

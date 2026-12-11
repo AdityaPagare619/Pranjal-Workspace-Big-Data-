@@ -1,0 +1,363 @@
+{
+  "step": "1.3",
+  "run_id": "1.3a",
+  "notebook": "E-P/phases/phase_1_source_and_task_lock/layer_2_staging_and_first_profile/step_1_3_stage_and_integrity/step_1_3_stage_and_integrity.ipynb",
+  "code_commit": "cfbd877eed4c8b83ec7460e9f371b176a51d8a32",
+  "started_utc": "2026-12-11T17:44:59+00:00",
+  "stages": {
+    "landing": {
+      "seconds": 30.7,
+      "peak_rss_mb_so_far": 743
+    },
+    "instrument calibration": {
+      "seconds": 0.4,
+      "peak_rss_mb_so_far": 743
+    },
+    "staging": {
+      "seconds": 21.1,
+      "peak_rss_mb_so_far": 859
+    },
+    "publish to Drive and reload": {
+      "seconds": 20.8,
+      "peak_rss_mb_so_far": 859
+    },
+    "integrity: keys and time": {
+      "seconds": 2.8,
+      "peak_rss_mb_so_far": 859
+    },
+    "integrity: null scan": {
+      "seconds": 0.3,
+      "peak_rss_mb_so_far": 859
+    },
+    "integrity: foreign keys": {
+      "seconds": 2.9,
+      "peak_rss_mb_so_far": 859
+    },
+    "integrity: fan-out": {
+      "seconds": 2.5,
+      "peak_rss_mb_so_far": 859
+    },
+    "integrity: codes": {
+      "seconds": 0.7,
+      "peak_rss_mb_so_far": 859
+    },
+    "integrity: rows per year": {
+      "seconds": 0.5,
+      "peak_rss_mb_so_far": 859
+    },
+    "labels: manifest SQL at 91 days": {
+      "seconds": 79.1,
+      "peak_rss_mb_so_far": 859
+    },
+    "labels: negative control at 730 days": {
+      "seconds": 8.8,
+      "peak_rss_mb_so_far": 859
+    }
+  },
+  "finished_utc": "2026-12-11T17:47:53+00:00",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "duckdb": "1.3.2",
+    "huggingface_hub": "1.33.0",
+    "pandas": "2.2.3",
+    "cpu_count": 2,
+    "ram_total_gb": 12.7,
+    "ram_available_gb": 11.4,
+    "disk_free_gb": 107.6,
+    "duckdb_threads": 2,
+    "duckdb_memory_limit": "7.4 GiB",
+    "duckdb_timezone": "UTC",
+    "sum_of_integer_type": "HUGEINT"
+  },
+  "inputs": {
+    "landed_files": [
+      {
+        "path": "rel-stack/db/users.parquet",
+        "bytes": 20422011,
+        "sha256": "6326edcecdc02f0364114a12d8ea602b01e9b23798f3a71ca6d884030712e96f",
+        "download_s": 2.5,
+        "hash_s": 0.6
+      },
+      {
+        "path": "rel-stack/db/posts.parquet",
+        "bytes": 311060383,
+        "sha256": "a49e3c5e55e45212230c6ad290bb352930e9a4dc4a3a9882b36121a0566fbd3b",
+        "download_s": 4.5,
+        "hash_s": 1.7
+      },
+      {
+        "path": "rel-stack/db/comments.parquet",
+        "bytes": 127191660,
+        "sha256": "a31d0e7faf17298f3eddab6a13463be05ac60a0bc1cdbc84cafc45bdcbf80f94",
+        "download_s": 2.7,
+        "hash_s": 0.6
+      },
+      {
+        "path": "rel-stack/db/votes.parquet",
+        "bytes": 13593311,
+        "sha256": "f2f90de004bfc41f187e8c43dab472e227480914261acf63af7d4c57e06f8e99",
+        "download_s": 0.9,
+        "hash_s": 0.1
+      },
+      {
+        "path": "rel-stack/db/badges.parquet",
+        "bytes": 9578357,
+        "sha256": "14d75037870632795cda368fd6516adb1e0fa24fcbdad8e21011f8f81d0c8bb6",
+        "download_s": 0.6,
+        "hash_s": 0.1
+      },
+      {
+        "path": "rel-stack/db/postLinks.parquet",
+        "bytes": 2307604,
+        "sha256": "a3b6f7fcd52115004bed2e077a842e3e625c19cec838daed77941990195ce40d",
+        "download_s": 0.5,
+        "hash_s": 0.0
+      },
+      {
+        "path": "rel-stack/db/postHistory.parquet",
+        "bytes": 559529290,
+        "sha256": "ceb2680328d30b2e5ce57572dcc659446556450481fadab4e6384a35979ec8ec",
+        "download_s": 12.1,
+        "hash_s": 2.6
+      },
+      {
+        "path": "rel-stack/tasks/user-engagement/train.parquet",
+        "bytes": 3502266,
+        "sha256": "ed0c58e472ddb0b57753552252cf60e1ee3876ef6dd09c4381e27912b23fd678",
+        "download_s": 0.6,
+        "hash_s": 0.0
+      },
+      {
+        "path": "rel-stack/tasks/user-engagement/val.parquet",
+        "bytes": 525803,
+        "sha256": "b637e88ae1ef457c488d2cb09d93dfe05e22313540b0f6f7db6ddc28aaca7144",
+        "download_s": 0.4,
+        "hash_s": 0.0
+      },
+      {
+        "path": "rel-stack/manifest.yaml",
+        "bytes": 854,
+        "sha256": "154ff5950daf9a283ead0654abf24f6e72bd705cce1aeea7b7647f25613772e8",
+        "download_s": 0.2,
+        "hash_s": 0.0
+      },
+      {
+        "path": "rel-stack/tasks/user-engagement/manifest.yaml",
+        "bytes": 1661,
+        "sha256": "d61c77e61ea4cb47c517ad8b399d0a16921e33e564add0e1ab249342367901c0",
+        "download_s": 0.1,
+        "hash_s": 0.0
+      }
+    ],
+    "staged_version": "v1",
+    "staged_report": [
+      {
+        "table": "badges",
+        "columns": 6,
+        "raw_rows": 590833,
+        "kept": 463463,
+        "after_cutoff": 127370,
+        "null_time": 0,
+        "dropped_pct": 21.56,
+        "first_time": "2010-07-19 19:39:07.047000",
+        "last_time": "2020-12-31 23:55:03.053000",
+        "staged_mb": 4.2
+      },
+      {
+        "table": "votes",
+        "columns": 5,
+        "raw_rows": 1673836,
+        "kept": 1317876,
+        "after_cutoff": 355960,
+        "null_time": 0,
+        "dropped_pct": 21.27,
+        "first_time": "2009-02-02 00:00:00",
+        "last_time": "2021-01-01 00:00:00",
+        "staged_mb": 4.8
+      },
+      {
+        "table": "users",
+        "columns": 3,
+        "raw_rows": 333784,
+        "kept": 255360,
+        "after_cutoff": 78424,
+        "null_time": 0,
+        "dropped_pct": 23.5,
+        "first_time": "2010-07-19 06:55:26.860000",
+        "last_time": "2020-12-31 23:29:43.943000",
+        "staged_mb": 3.1
+      },
+      {
+        "table": "comments",
+        "columns": 4,
+        "raw_rows": 794597,
+        "kept": 623967,
+        "after_cutoff": 170630,
+        "null_time": 0,
+        "dropped_pct": 21.47,
+        "first_time": "2009-02-02 14:45:19.280000",
+        "last_time": "2020-12-31 23:21:59.870000",
+        "staged_mb": 7.3
+      },
+      {
+        "table": "posts",
+        "columns": 5,
+        "raw_rows": 415913,
+        "kept": 333893,
+        "after_cutoff": 82020,
+        "null_time": 0,
+        "dropped_pct": 19.72,
+        "first_time": "2009-02-02 14:21:12.103000",
+        "last_time": "2020-12-31 23:51:21.753000",
+        "staged_mb": 4.0
+      },
+      {
+        "table": "postLinks",
+        "columns": 5,
+        "raw_rows": 103969,
+        "kept": 77337,
+        "after_cutoff": 26632,
+        "null_time": 0,
+        "dropped_pct": 25.62,
+        "first_time": "2010-07-21 14:47:33.983000",
+        "last_time": "2020-12-31 21:25:24.547000",
+        "staged_mb": 0.9
+      },
+      {
+        "table": "postHistory",
+        "columns": 5,
+        "raw_rows": 1486886,
+        "kept": 1175368,
+        "after_cutoff": 311518,
+        "null_time": 0,
+        "dropped_pct": 20.95,
+        "first_time": "2009-02-02 14:21:12.103000",
+        "last_time": "2020-12-31 23:51:21.753000",
+        "staged_mb": 10.0
+      }
+    ],
+    "staged_files": {
+      "users.parquet": {
+        "rows": 255360,
+        "md5": "c56e5a60e56f0a96923bfab9dc5445f8",
+        "sha256": "827b870750cd9d2045531f14c0a66150877d72893e419d90c279f109cdee9ba6"
+      },
+      "posts.parquet": {
+        "rows": 333893,
+        "md5": "e8aaa88c9b32b7d573a7dd2be30ec789",
+        "sha256": "192191dee1f2c2c855651b2c99b2ad323a34010c4ed1cca788d990a9174a0d33"
+      },
+      "comments.parquet": {
+        "rows": 623967,
+        "md5": "aec838961d4b035d09505c32b47515ef",
+        "sha256": "6df3e7fd1cc01d2f3290e0876b8e4c5c8900b40388233dc3df0dd5e2411ce132"
+      },
+      "votes.parquet": {
+        "rows": 1317876,
+        "md5": "50627f38d6ee8b7a12b3ccc506126251",
+        "sha256": "51bbac84a542c0788ed434d2e3b999991918ec9182c80deddb1737de14cbdee6"
+      },
+      "badges.parquet": {
+        "rows": 463463,
+        "md5": "1605d16b1c03861e4869a42b256dd469",
+        "sha256": "094db17561f2db50f7a769ce67c746c345ef7d356470eaa36fca30afd2856bfe"
+      },
+      "postLinks.parquet": {
+        "rows": 77337,
+        "md5": "44ca87d584497958f3ddba04b46d454d",
+        "sha256": "0d4cf34f5887648ca7b73e3124720eae9501d11c10a8660eb85552437d80415d"
+      },
+      "postHistory.parquet": {
+        "rows": 1175368,
+        "md5": "2bba22e90810d0b3b95c3a2c2f6bf156",
+        "sha256": "08221649c10e59a07fd47ef0cc937bb56825ddf1b2c1d6651c60329af9d2c533"
+      },
+      "task_train.parquet": {
+        "rows": 1360850,
+        "md5": "897e711f42f53558b5a7c506f5be7fec",
+        "sha256": "558e0e12f4373217ea7a745260cb6da5bc53e749913bf275aad298e0d4456936"
+      },
+      "task_val.parquet": {
+        "rows": 85838,
+        "md5": "f59e38e1281e3f52a56737b742021f85",
+        "sha256": "185beaba36ab5be84cfcb13c03afc12ab2cf316c9f14de85d81d256288702c2f"
+      },
+      "task_test_keys.parquet": {
+        "rows": 88137,
+        "md5": "610549d2394e82854ff074c771f2dc23",
+        "sha256": "f82070ba291ef094702e0124a73c7b1c916c0c9b0a5b39c62c3ee07d96cc0879"
+      }
+    }
+  },
+  "hard_checks": 199,
+  "hard_failures": 0,
+  "claim_checks": 50,
+  "claim_mismatches": 2,
+  "outputs": {
+    "_columns.csv": {
+      "bytes": 6330,
+      "sha256": "a49bdd8a1f64adaaff3dd37b878c9051edcf622978fd94cc2e2994d9fbe2f0b4"
+    },
+    "checks.csv": {
+      "bytes": 35476,
+      "sha256": "295166a010aaffcd7d012106a7665d6cef514ed86109cf97d421b8b8d0d2e365"
+    },
+    "code_values.csv": {
+      "bytes": 1785,
+      "sha256": "bce37107521e6500c17e3169d6e48754dcb6e7203bc4b02b426f3efe29578a71"
+    },
+    "fanout.csv": {
+      "bytes": 603,
+      "sha256": "9c9eac982375b82c06ff76119c5eb0e17535532ad5e26b9d13f303c4c1955636"
+    },
+    "figures/fig_01_rows_per_year.svg": {
+      "bytes": 79605,
+      "sha256": "f17faf7a6544868de08f23b449ab0d079d5ce719ec505157c322b3c6a54214c4"
+    },
+    "figures/fig_02_fanout.svg": {
+      "bytes": 32105,
+      "sha256": "df2e9c7c5a3da7cd270f9688838a49d190714211bf464664808378d97cb9de35"
+    },
+    "fk_integrity.csv": {
+      "bytes": 1461,
+      "sha256": "8c610f7e7cde74019a34d6d5fc9fb5f70db289f361afdc77a87ece1362a17af1"
+    },
+    "label_reproduction.csv": {
+      "bytes": 2440,
+      "sha256": "a9afac5c3958023dda4d8028d89cbdaea2a6b34513fb7df2e7e03b84ae1a2f31"
+    },
+    "null_scan.csv": {
+      "bytes": 1040,
+      "sha256": "38ae1dea8e12106bd9d2189d802b8afcc87e29962adb70f46866831285ffb0ca"
+    },
+    "posts_by_type.csv": {
+      "bytes": 134,
+      "sha256": "ffd79a22c77a8c2c7c7b3ab1530a8f032edd812eae56ffc937e96360bbfebfc1"
+    },
+    "rows_per_year.csv": {
+      "bytes": 2481,
+      "sha256": "9a6271933161ffe7af65e5f2aba68845200de37487827a80c6f7a2f0e290eba9"
+    },
+    "source_keys.csv": {
+      "bytes": 872,
+      "sha256": "448568274087541f8778b5a92f32307f96c64c88f25ca5dbec7040aec9339bc8"
+    },
+    "special_users.csv": {
+      "bytes": 142,
+      "sha256": "a125278eb4896650fb0f0ccf73de7352c5377bd7bcede030968ee261810d993c"
+    },
+    "task_before_account.csv": {
+      "bytes": 157,
+      "sha256": "73fbf21efc0271759b3bb840ee8f50d839cb2962a756a2f8f0f21021a0c2cb86"
+    },
+    "test_population.csv": {
+      "bytes": 98,
+      "sha256": "fe6d0849a79821607784b602067fef3a48184863fe50ec3d87de0fe92e5b1168"
+    },
+    "votes_by_type.csv": {
+      "bytes": 268,
+      "sha256": "c76f1cb29709a5c4d89fc26060429648a0bc879ba18907d7346ddabf2dd6ade3"
+    }
+  }
+}

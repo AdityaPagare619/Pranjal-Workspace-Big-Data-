@@ -177,7 +177,24 @@
         })));
     }
     renderNull();
+    /* step 1.3 (run 1.3a): staging, joins, fan-out, labels */
+    var u = D.step13;
+    var maxRaw = Math.max.apply(null, u.staging.map(function (r) { return r.raw; }));
+    var stagingTable = table([{ t: 'Table' }, { t: 'Source rows' }, { t: 'Staged (≤ 2021-01-01)', num: true }, { t: 'After the cutoff', num: true }, { t: 'Share cut', num: true }],
+      u.staging.map(function (r) { return h('tr', null, h('td', null, h('code', null, r.table)), h('td', null, bar(100 * r.raw / maxRaw, fmt(r.raw))), h('td', { class: 'num' }, fmt(r.kept)), h('td', { class: 'num' }, fmt(r.after)), h('td', { class: 'num' }, r.pct.toFixed(2) + '%')); }));
+    var maxFan = Math.max.apply(null, u.fanout.map(function (r) { return r.max; }));
+    var fanTable = table([{ t: 'Foreign key (child → parent)' }, { t: 'p50', num: true }, { t: 'p95', num: true }, { t: 'p99', num: true }, { t: 'Most children of one parent (log scale)' }],
+      u.fanout.map(function (r) { return h('tr', null, h('td', null, h('code', null, r.fk)), h('td', { class: 'num' }, fmt(r.p50)), h('td', { class: 'num' }, fmt(r.p95)), h('td', { class: 'num' }, fmt(r.p99)), h('td', null, bar(100 * Math.log10(r.max) / Math.log10(maxFan), fmt(r.max)))); }));
+    var cbpTable = table([{ t: 'Foreign key' }, { t: 'Children dated before their parent', num: true }, { t: 'Rate', num: true }, { t: 'Parents affected', num: true }, { t: 'Largest gap (days)', num: true }],
+      u.before_parent.map(function (r) { return h('tr', null, h('td', null, h('code', null, r.fk)), h('td', { class: 'num' }, fmt(r.n)), h('td', { class: 'num' }, r.rate.toFixed(3) + '%'), h('td', { class: 'num' }, fmt(r.parents)), h('td', { class: 'num' }, r.days === 0 ? '0 (midnight artefact)' : fmt(r.days))); }));
+    var labTable = table([{ t: 'Comparison' }, { t: 'Rows', num: true }, { t: 'Positives', num: true }, { t: 'Differing rows', num: true }, { t: 'Reading' }],
+      u.labels.map(function (r) { return h('tr', null, h('td', null, r.what), h('td', { class: 'num' }, fmt(r.rows)), h('td', { class: 'num' }, r.positives === null ? 'not computed' : fmt(r.positives)), h('td', { class: 'num' }, fmt(r.diffs)), h('td', null, r.note)); }));
     return h('div', null,
+      section('Step 1.3 at a glance', 'Run 1.3a · 199 of 199 HARD checks · every output file equals the hash in its manifest.', kpiGrid(u.kpis)),
+      section('The cutoff: what staging keeps', 'The source runs to 2023-09-03. About a fifth of every table is dated after the test seed and is not staged.', stagingTable),
+      section('Labels: do we understand the target?', 'The contract SQL, run verbatim, reproduces every shipped label at 91 days and fails at 730 days.', labTable),
+      section('Events dated before their parent', 'The cause of relbench#402 is posts and edits dated before their author\'s account. The votes row is a midnight artefact (largest gap 0 days).', cbpTable),
+      section('Fan-out: children per parent', 'Heavy tails: a handful of users own a large share of a table. Features aggregate each child table before joining.', fanTable),
       section('Step 1.2 at a glance', 'Run 1.2a · clean audit · test labels never read.', kpiGrid(t.kpis)),
       section('Population and prevalence per seed', '48 seeds from run 1.2a. The population only grows, while positives stay near 2,400–2,700 per seed since 2017, so the share falls. Test positives are withheld by rule D3.', seedTable),
       section('Figures', 'Step 1.1 figures are hand-drawn from run 1.1b. Step 1.2 figures were drawn by the run 1.2a notebook.', h('div', null, h('div', { class: 'toolbar' }, figSeg), figBox)),

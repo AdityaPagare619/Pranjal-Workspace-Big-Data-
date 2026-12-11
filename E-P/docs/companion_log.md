@@ -1,5 +1,7 @@
 # Companion log
 
+> **Frozen on 2026-12-11.** It is kept as the record of how the project started. Current status and the log are in `STATUS.html` (source: `docs/dashboard/data.js`); reasoning lives in each layer's `LAYER_STUDY.md`, the PRs and the ADRs. Paths in the entries below are the paths of their day.
+
 My reasoning in plain words, so you can challenge it. Newest entry on top. Decisions are only proposals until you choose.
 
 ---

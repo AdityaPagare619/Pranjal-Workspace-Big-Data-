@@ -46,3 +46,29 @@ task_rows_before_account:       # run 1.2a (relbench#402); test is 0 by construc
   train: 1613
   val: 13
   test: 0
+
+# ---- added from run 1.3a (2026-12-11, code cfbd877) ----
+
+vote_types_with_voter: [8]      # only bounty-start votes carry a voter; VoteTypeId 5 does not exist in this snapshot
+
+community_task_rows:            # the Community account (Id 0) is inside the task population
+  train: 40
+  val: 1
+  test: 1
+
+staged_orphans:                 # references to a parent dated after the cutoff; every other FK has 0
+  comments.PostId: 5
+  posts.OwnerUserId: 27
+  votes.PostId: 64
+
+staged_v1_md5:                  # content identity of staging v1 (md5 over every row in key order); store.load(expected_md5=...)
+  users: c56e5a60e56f0a96923bfab9dc5445f8
+  posts: e8aaa88c9b32b7d573a7dd2be30ec789
+  comments: aec838961d4b035d09505c32b47515ef
+  votes: 50627f38d6ee8b7a12b3ccc506126251
+  badges: 1605d16b1c03861e4869a42b256dd469
+  postLinks: 44ca87d584497958f3ddba04b46d454d
+  postHistory: 2bba22e90810d0b3b95c3a2c2f6bf156
+  task_train: 897e711f42f53558b5a7c506f5be7fec
+  task_val: f59e38e1281e3f52a56737b742021f85
+  task_test_keys: 610549d2394e82854ff074c771f2dc23

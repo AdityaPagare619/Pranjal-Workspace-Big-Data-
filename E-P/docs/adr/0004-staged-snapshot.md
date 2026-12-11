@@ -1,0 +1,10 @@
+# ADR-0004: The staged snapshot is cutoff-applied, typed as stored, versioned, immutable and md5-anchored
+Status: proposed · Date: 2026-12-11 · Owner: Pranjal (E-P) · E-A review needed: no for the design; yes for the shared fact (S2)
+Context: the source files run to 2023-09-03, and about 21% of every table lies after the test cutoff 2021-01-01 (F24). Any query on the raw files can leak the future.
+Options tested: A) keep all rows and filter in every query. B) keep rows up to the cutoff, as RelBench's `get_db(upto_test_timestamp=True)` does. C) B plus a cast of times to microseconds.
+Evidence: run 1.3a: 4,247,264 staged rows equal the RelBench paper's count (EXP-staged-total); staging equals the source projection by accounting identity, column types and an md5 over every row (STG-02…05); the Drive copy verifies against its manifest (STO-01/02).
+Decision: B. Staging `v1` holds the 33 structural columns of 7 tables and the task files (test as two key columns), rows `<= 2021-01-01`, types exactly as stored. It is published to `zfrdl-ep/staging/v1/` with a MANIFEST.json; its identity is the content md5 per file, recorded in `configs/expectations.yaml` and checked by `store.load(expected_md5=...)`. A change of content is a new version, never an overwrite. Text joins staging as a later version through the same cutoff.
+Why: a test label cannot be computed from a file that does not contain its window. Content identity survives a different parquet encoding, a file hash does not. Anchoring the md5s in git keeps a Drive folder edited together with its own manifest from passing.
+Consequences: all downstream code reads staged views and never raw files; raw is read only by staging and source-level audits. The 96 dangling references the cutoff creates stay in the data and are treated as "no parent".
+Rejected: A (one forgotten WHERE leaks); C (rule R9, and it needs its own proof of losslessness).
+Revisit when: a feature needs a text column (staging v2), or the pinned commit changes (a new staging version).

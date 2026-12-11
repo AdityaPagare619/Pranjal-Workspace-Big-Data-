@@ -1,0 +1,4 @@
+split,rows,orphan_rows,rows_before_account,users_before_account,max_days_before_account
+train,1360850,0,1613,306,3113
+val,85838,0,13,13,61
+test,88137,0,0,0,

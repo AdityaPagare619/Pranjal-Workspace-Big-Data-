@@ -91,6 +91,9 @@ def run(con, run, spec, cutoff, raw_dir, exp, footer_nulls):
                r['null_fk'] + r['orphans'] + r['matched'])
             if r['layer'] == 'raw':
                 eq(f'FK-01/{key}', 'no orphans in the source: a NULL key means "parent absent"', 0, r['orphans'], 'CLAIM')
+            else:
+                eq(f'FK-04/{key}', 'orphans in the staged layer equal run 1.3a (children dated before the cutoff whose '
+                   'parent is dated after it)', exp['staged_orphans'].get(r['fk'], 0), r['orphans'])
 
     # 4 · fan-out (staged): how many rows a join along each foreign key can create
     with run.stage('integrity: fan-out'):
@@ -109,8 +112,8 @@ def run(con, run, spec, cutoff, raw_dir, exp, footer_nulls):
                                  'table_name, column_name, value')
         out['votes_by_type'] = run.table(con, 'votes_by_type.csv', sql('integrity/votes_by_type.sql'),
                                          columns('integrity/votes_by_type.sql'))
-        eq('VOT-01', 'only vote types 5 and 8 carry the voter (Stack Exchange dump documentation, from memory)',
-           [5, 8], sorted(r['VoteTypeId'] for r in out['votes_by_type'] if r['with_user'] > 0), 'CLAIM')
+        eq('EXP-voter', 'only vote type 8 (bounty start) carries a voter; type 5 is absent (run 1.3a)',
+           exp['vote_types_with_voter'], sorted(r['VoteTypeId'] for r in out['votes_by_type'] if r['with_user'] > 0))
         eq('VOT-02', 'vote times are dates only: every vote is stamped at midnight', 0,
            sum(r['with_time_of_day'] for r in out['votes_by_type']), 'CLAIM')
         out['posts_by_type'] = run.table(con, 'posts_by_type.csv', sql('integrity/posts_by_type.sql'),
@@ -119,8 +122,10 @@ def run(con, run, spec, cutoff, raw_dir, exp, footer_nulls):
            sorted(r['PostTypeId'] for r in out['posts_by_type'] if r['with_parent'] > 0), 'CLAIM')
         out['special_users'] = run.table(con, 'special_users.csv', sql('integrity/special_users.sql'),
                                          columns('integrity/special_users.sql'))
-        eq('COM-01', 'the Community account has no task row in any split', 0,
-           sum(r['train_rows'] + r['val_rows'] + r['test_rows'] for r in out['special_users']), 'CLAIM')
+        community = next((r for r in out['special_users'] if r['display_name'] == 'Community'), {})
+        eq('EXP-community', 'the Community account (Id 0) is in the task population: rows per split as in run 1.3a',
+           exp['community_task_rows'],
+           {'train': community.get('train_rows'), 'val': community.get('val_rows'), 'test': community.get('test_rows')})
         eq('COM-02', 'no user has Id -1, so the task SQL filter u.id != -1 removes nobody', False,
            any(r['Id'] == -1 for r in out['special_users']), 'CLAIM')
 

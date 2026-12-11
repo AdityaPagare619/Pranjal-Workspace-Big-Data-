@@ -1,0 +1,85 @@
+file,column,type,definition
+source_keys.csv,table_name,VARCHAR,source table
+source_keys.csv,rows,BIGINT,rows in the source file (full scan)
+source_keys.csv,null_ids,BIGINT,rows whose primary key is NULL
+source_keys.csv,distinct_ids,BIGINT,distinct primary-key values
+source_keys.csv,min_id,BIGINT,smallest primary key
+source_keys.csv,max_id,BIGINT,largest primary key
+source_keys.csv,ids_off_row_position,BIGINT,rows whose primary key differs from their 0-based row position in the file
+source_keys.csv,time_inversions_in_id_order,BIGINT,rows dated earlier than the previous row when rows are ordered by primary key
+source_keys.csv,null_times,BIGINT,rows with a NULL time column
+source_keys.csv,first_time,TIMESTAMP,earliest value of the time column
+source_keys.csv,last_time,TIMESTAMP,latest value of the time column
+source_keys.csv,sub_microsecond_times,BIGINT,times that change when cast from TIMESTAMP_NS to TIMESTAMP (0 = the cast is lossless)
+source_keys.csv,midnight_times,BIGINT,times exactly at 00:00:00
+source_keys.csv,rows_after_cutoff,BIGINT,rows dated after the test cutoff; staging leaves these out
+null_scan.csv,table_name,str,source table
+null_scan.csv,column_name,str,staged column
+null_scan.csv,rows,int,rows in the source file
+null_scan.csv,nulls_scanned,int,NULLs counted by a full scan of the source column
+null_scan.csv,nulls_footer,int,NULLs reported by the parquet footer in run 1.1b
+fk_integrity.csv,layer,VARCHAR,raw = landed source file · staged = rows up to the cutoff
+fk_integrity.csv,fk,VARCHAR,child table and foreign-key column
+fk_integrity.csv,parent,VARCHAR,table the key points to
+fk_integrity.csv,child_rows,BIGINT,rows in the child table
+fk_integrity.csv,null_fk,BIGINT,child rows whose foreign key is NULL
+fk_integrity.csv,orphans,BIGINT,child rows with a non-NULL foreign key that matches no parent row
+fk_integrity.csv,matched,BIGINT,child rows whose foreign key matches a parent row
+fk_integrity.csv,child_before_parent,BIGINT,matched child rows dated before their parent row
+fk_integrity.csv,parents_with_earlier_children,BIGINT,distinct parents that have at least one child dated before them
+fk_integrity.csv,max_days_child_before_parent,BIGINT,largest gap in calendar days between a child and its later parent; empty when child_before_parent is 0
+fanout.csv,fk,VARCHAR,child table and foreign-key column
+fanout.csv,parents,BIGINT,rows in the parent table
+fanout.csv,parents_with_children,BIGINT,parents with at least one child row
+fanout.csv,children,BIGINT,child rows that match a parent
+fanout.csv,p50,BIGINT,"median children per parent, among parents with children"
+fanout.csv,p95,BIGINT,"95th percentile of children per parent, among parents with children"
+fanout.csv,p99,BIGINT,"99th percentile of children per parent, among parents with children"
+fanout.csv,max_children,BIGINT,most children of any single parent
+code_values.csv,table_name,VARCHAR,source table
+code_values.csv,column_name,VARCHAR,coded column
+code_values.csv,value,VARCHAR,"observed value, as text"
+code_values.csv,rows,BIGINT,rows with this value
+votes_by_type.csv,VoteTypeId,BIGINT,vote type code
+votes_by_type.csv,rows,BIGINT,votes of this type
+votes_by_type.csv,with_user,BIGINT,"votes whose UserId is not NULL, i.e. the voter is known"
+votes_by_type.csv,with_post,BIGINT,votes whose PostId is not NULL
+votes_by_type.csv,with_time_of_day,BIGINT,votes whose time is not exactly midnight
+posts_by_type.csv,PostTypeId,BIGINT,post type code
+posts_by_type.csv,rows,BIGINT,posts of this type
+posts_by_type.csv,with_parent,BIGINT,posts whose ParentId is not NULL
+posts_by_type.csv,with_owner,BIGINT,posts whose OwnerUserId is not NULL
+special_users.csv,Id,BIGINT,user id in this snapshot
+special_users.csv,created,TIMESTAMP,account creation time
+special_users.csv,display_name,VARCHAR,public display name of the account
+special_users.csv,posts_owned,BIGINT,staged posts whose OwnerUserId is this user
+special_users.csv,comments,BIGINT,staged comments whose UserId is this user
+special_users.csv,train_rows,BIGINT,task rows of this user in train
+special_users.csv,train_positives,BIGINT,train rows of this user with contribution = 1
+special_users.csv,val_rows,BIGINT,task rows of this user in val
+special_users.csv,test_rows,BIGINT,task rows of this user in test (keys only)
+rows_per_year.csv,table_name,VARCHAR,source table
+rows_per_year.csv,year,BIGINT,calendar year of the time column
+rows_per_year.csv,rows,BIGINT,source rows dated in that year
+rows_per_year.csv,staged_rows,BIGINT,"source rows of that year dated up to the cutoff, i.e. the rows staging keeps"
+label_reproduction.csv,horizon_days,INTEGER,label window length used to regenerate (91 = the manifest value)
+label_reproduction.csv,seed,DATE,seed date
+label_reproduction.csv,shipped_rows,BIGINT,rows of this seed in the shipped task files
+label_reproduction.csv,regenerated_rows,BIGINT,rows of this seed produced by the manifest SQL
+label_reproduction.csv,matched_rows,BIGINT,keys present in both
+label_reproduction.csv,only_shipped,BIGINT,keys in the shipped files only
+label_reproduction.csv,only_regenerated,BIGINT,keys produced by the manifest SQL only
+label_reproduction.csv,label_mismatches,BIGINT,matched keys whose contribution differs
+label_reproduction.csv,shipped_positives,BIGINT,shipped rows with contribution = 1
+label_reproduction.csv,regenerated_positives,BIGINT,regenerated rows with contribution = 1
+test_population.csv,test_keys,BIGINT,users in the staged test keys
+test_population.csv,regenerated_population,BIGINT,users the population rule selects at the test seed
+test_population.csv,matched,BIGINT,users in both
+test_population.csv,only_in_test_keys,BIGINT,users in the test keys only
+test_population.csv,only_regenerated,BIGINT,users selected by the rule only
+task_before_account.csv,split,VARCHAR,"train, val or test"
+task_before_account.csv,rows,BIGINT,task rows in the staged file
+task_before_account.csv,orphan_rows,BIGINT,task rows whose OwnerUserId matches no row of staged users
+task_before_account.csv,rows_before_account,BIGINT,task rows whose user's account is created after the seed
+task_before_account.csv,users_before_account,BIGINT,distinct users in those rows
+task_before_account.csv,max_days_before_account,BIGINT,most days between a seed and the later account creation of its user; empty when no row qualifies

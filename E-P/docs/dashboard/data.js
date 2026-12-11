@@ -5,6 +5,9 @@
   var P1 = '../phases/phase_1_source_and_task_lock/';
   var S11 = P1 + 'layer_1_contract_and_source_lock/step_1_1_source_lock_and_inventory/';
   var S12 = P1 + 'layer_2_staging_and_first_profile/step_1_2_task_facts/';
+  var S13 = P1 + 'layer_2_staging_and_first_profile/step_1_3_stage_and_integrity/';
+  var L2 = P1 + 'layer_2_staging_and_first_profile/';
+  var L3 = '../phases/phase_2_integrity_and_quality/layer_3_schema_and_quality/';
 
   window.EP_DATA = {
     meta: {
@@ -15,8 +18,83 @@
       commit: "21d7284d",
       owner: "Pranjal (E-P)",
       updated: "2026-12-11",
-      now: "Phase 1 · layer 2 · pieces 1–2 verified · evidence run 1.3a written, waiting for you to run it"
+      now: "Phase 1 passes on the E-P side (gate G0 proposed) · run 1.3a valid · PR-002, PR-003 and ADR-0002…0004 wait for you · layer 3 designed"
     },
+
+    brief: {
+      problem: [
+        "Given a user and a date, predict whether that user makes any post, comment or vote in the next 91 days.",
+        "The data is a real relational database (Cross Validated: 7 tables, 5.4 M rows). The same task is solved two ways and compared on identical rows: **E-A** (Aditya) with a graph neural network reading the database as linked rows, and **E-P** (this work) with SQL that flattens the tables into a feature table for a tabular model."
+      ],
+      idea: [
+        "The project claims the graph route captures signal the flat route loses, and saves human effort. Published: GNN **90.59** against raw-table LightGBM **63.39** AUROC, a 27-point gap.",
+        "That baseline saw only the `users` table, which holds **no behaviour at all**. Nobody has measured what careful SQL recovers on this snapshot.",
+        "**Impact:** an honest, measured answer to when a graph model is worth it over good SQL and tabular ML, and what each costs to build, extend and refresh.",
+        "E-P wins by being the strongest **honest, leak-free** conventional route, not by the top score. A weak or leaky E-P would make the comparison a straw man.",
+        "For Pranjal it is a portfolio of real data and ML engineering: staging, data contracts, point-in-time SQL, evaluation statistics, cost benchmarks."
+      ]
+    },
+
+    progress: {
+      percent: 25,
+      note: "About 25% by layer count: layers 1 and 2 are run and valid, approvals pending. Layers 5 to 8 hold most of the remaining effort, so the time left is well over 75%.",
+      stages: [["1 Frame", "done"], ["2 Lock", "done"], ["3 Stage and validate", "now"], ["4 Analytics", ""], ["5 Features", ""], ["6 Models", ""], ["7 Evaluate", ""], ["8 Operate", ""]]
+    },
+
+    headlineNumbers: [
+      { k: "Source rows", v: "5,399,818" }, { k: "Staged rows (cutoff 2021-01-01)", v: "4,247,264" },
+      { k: "Labels reproduced", v: "1,446,688 · 0 differences" }, { k: "Run 1.3a", v: "199/199 HARD · 2 min 54 s" },
+      { k: "Positives train / val", v: "5.00% / 2.81%" }, { k: "Raw → GNN (gap to study)", v: "63.39 → 90.59" }
+    ],
+
+    env: [
+      "**Laptop:** author and review only. Nothing heavy runs here.",
+      "**Colab:** the compute environment (2 CPUs, 12.7 GB RAM, 107.6 GB disk). **Kaggle** is the fallback for heavy tuning.",
+      "**Drive:** `zfrdl-ep/staging/v1/` (34 MB, immutable, md5 recorded in git); feature tables and models go here later.",
+      "**GitHub:** public, inside Aditya's repo `Pranjal-Workspace-Big-Data-`, folder `E-P/`. **Hugging Face:** read-only source at the pinned commit."
+    ],
+
+    open: [
+      { t: "Approve PR-002 (step 1.2) and PR-003 (step 1.3, which also closes 1.4)", who: "Pranjal" },
+      { t: "Approve ADR-0002 (pins), ADR-0003 (time) and ADR-0004 (staged snapshot); approve WORKFLOW.md v1", who: "Pranjal" },
+      { t: "Send Aditya the shared facts in GATE_G0.md: data runs to 2023 (apply the cutoff), 91 days is proven, Community account in the population, #402 rule", who: "Pranjal" },
+      { t: "ADR-0001: confirm 91 days and fix the contract wording (v1.1)", who: "Aditya" },
+      { t: "JOINT-1 Community account · JOINT-2 attribute-existence rule", who: "Aditya + Pranjal" },
+      { t: "Keep the delegated working mode for layer 3, or return to piece-by-piece (asked at gate G0)", who: "Pranjal" }
+    ],
+
+    log: [
+      { when: "2026-12-11", title: "Run 1.3a filed and studied · Phase 1 passes on the E-P side", items: [
+        "**Run valid:** 249 checks, 199 HARD pass, 48 of 50 CLAIM, 2 min 54 s on a free Colab. All 16 output files equal the SHA-256 in the run's own manifest. Filed under `step_1_3_stage_and_integrity/runs/run_1_3a/`.",
+        "**The label is understood exactly:** the manifest SQL at 91 days reproduces all 1,446,688 train and val rows with 0 differences. The same SQL at 730 days differs on 9.1% of rows, all 0 to 1. The test population is rebuilt from keys alone, exactly.",
+        "**Structure:** ids are creation ranks in all 7 tables; no orphan foreign keys in the source; a full scan reproduces every footer null count; the cutoff leaves 96 dangling references; vote times are dates only; only bounty-start votes carry a voter.",
+        "**Two of my expectations were wrong and are now findings:** voter types (only type 8 exists with a voter, no type 5) and the Community system account, which is `Id 0` and sits in the task population (42 rows, 39 of 40 train rows positive).",
+        "**Events precede accounts:** 2,730 posts are dated before their owner's account, up to 10.7 years. This is the mechanism behind relbench#402. The origin of that content is still a hypothesis.",
+        "**Written:** `docs/constraints.md` (every constraint known, with evidence and rule), PR-003, `GATE_G0.md`, ADR-0002…0004, the layer 3 study and a draft of `quality_rules.yaml`. All 28 register rows have a verdict. `expectations.yaml` now anchors staging v1 by md5.",
+        "**Housekeeping:** one source for status (`data.js`, rendered by this page and by the console); `companion_log.md` frozen; `colab_bootstrap.md` removed (the bootstrap lives in the notebook)."
+      ] },
+      { when: "2026-12-11", title: "Piece 2 verified (56/56) · one prediction refuted · rest of layer 2 written", items: [
+        "The staged snapshot equals the source projection (accounting identity, column types, row digest). 4,247,264 rows, equal to the row count the RelBench paper reports. 34.3 MB.",
+        "**My prediction was wrong (F24):** I expected 2–4% of rows after the cutoff, the real figure is 19.7–25.6%. The data runs into 2023.",
+        "Pranjal delegated authority for whole layers (POLICIES.md, Current mode). Results-protecting rules stay binding."
+      ] },
+      { when: "2026-12-11", title: "Step 1.3 piece 1 and the foundation", items: [
+        "11 files landed and hashed on Colab: 1,047,713,200 bytes, all pass. Download 15 s, hashing 6 s, so raw data is re-landed every session and never stored.",
+        "GitHub: E-P is public inside Aditya's repo, isolated under `E-P/`. Drive folders `zfrdl-ep/{staging, features, models}` created. Token only in Colab Secrets. A token pasted in chat was treated as compromised and must be rotated."
+      ] },
+      { when: "2026-12-11", title: "Partnership reset · governance in place", items: [
+        "Added `RULES.md`, `POLICIES.md`, a steering file so the rules load every session, and a tracker. Environment settled: Colab runs, Drive stores, the laptop authors, Kaggle is the tuning fallback.",
+        "Step 1.2 was reviewed and 36 files were re-filed under `phases/` with identical hashes (`docs/migration_2026-12-11.md`)."
+      ] },
+      { when: "2026-12-11 · step 1.2", title: "Run 1.2a valid · task facts", items: [
+        "23/23 HARD. 46 train seeds exactly 91 days apart, population cumulative, positives equal the paper (68,020 and 2,411). Prevalence falls from 34.4% to 3.0% because the population grows while yearly positives stay flat.",
+        "One CLAIM mismatch (CLM-17) was my wrong definition: the published 97.39% overlap counts train and val users. Six output-format defects were logged and fixed by a written output contract."
+      ] },
+      { when: "2026-12-10 · step 1.1", title: "Source locked · positioning accepted", items: [
+        "The data is byte-for-byte the pinned commit (run 1.1b, 44/44 HARD). A CRLF hashing bug and a relabelled check in run 1.1a were caught and kept as evidence.",
+        "The data overturned the docs: the horizon is 91 days, not 2 years; `test.parquet` contains labels; no behavioural columns exist. Framing accepted: headline metric **gap closed**, objectives O1 to O4."
+      ] }
+    ],
 
     positioning: "users has no behavioural columns, so every signal about returning in 91 days lives in the event tables and their timing. That is why this task shows RelBench's largest gap (raw LightGBM 63.39 vs GNN 90.59 test AUROC). E-P measures how much of that gap disciplined, time-safe SQL recovers, which signals do it, what it costs, and keeps the comparison leakage-safe.",
 
@@ -49,9 +127,9 @@
     },
 
     layers: [
-      { n: 1, name: "Contract & source lock", status: "open", note: "1.1 done · ADR-0001 still needs E-A" },
-      { n: 2, name: "Staging & first profile", status: "now", note: "1.2 run valid · PR-002 pending · 1.3 proposed: stage + integrity + labels" },
-      { n: 3, name: "Schema & quality", status: "todo", note: "gate G1" },
+      { n: 1, name: "Contract & source lock", status: "done", note: "1.1 done · PR-001 approved" },
+      { n: 2, name: "Staging & first profile", status: "now", note: "1.2 and 1.3 run and valid · PR-002 and PR-003 await approval · gate G0 proposed" },
+      { n: 3, name: "Schema & quality", status: "next", note: "designed: LAYER_STUDY.md + quality_rules.yaml (draft) · gate G1" },
       { n: 4, name: "EDA & analytics", status: "todo", note: "designed around O2" },
       { n: 5, name: "Time-safe SQL features", status: "todo", note: "gate G2" },
       { n: 6, name: "Model ladder", status: "todo", note: "EP-RAW · EP-REF · EP-OWN" },
@@ -78,32 +156,31 @@
         outputs: ["46 train seeds 91 d apart · population cumulative · prevalence 34.4% → 3.0% (denominator effect)", "Positives = paper (68,020 · 2,411) · #402 rows 1,613 / 13 / 0", "6 output-format defects logged (OD-1…OD-6), fixed by the output contract"],
         feeds: ["Feature grain (layer 5)", "Validation, metric and calibration policy (layer 6)", "Label reproduction (step 1.3)"],
         links: [{ t: "PR-002 (waiting for you)", h: S12 + "PR-002_step-1.2_task-facts.md" }, { t: "Run log", h: S12 + "runs/RUN_LOG.md" }, { t: "Run 1.2a", h: S12 + "runs/run_1_2a/_SUCCESS.json" }, { t: "Notebook", h: S12 + "step_1_2_task_facts.ipynb" }] },
-      { id: "1.3", layer: 2, title: "Stage, integrity and label reproduction", status: "next",
-        q: "Can we trust the joins, the clocks and our reading of the label?",
-        why: ["Proposal (PR-002 §10): stage the key, time and code columns once to Drive, then answer 1.3 and 1.4 in one run that closes Phase 1.", "A duplicate PK or an orphan FK silently multiplies or drops rows in every later join.", "Reproducing the shipped labels with the manifest SQL proves we understand the label and settles ADR-0001 with data."],
-        reads: ["Key, time and code columns of all 7 tables (≈ 75 MB), once", "Task keys; test without its label column"],
-        never: ["Text columns", "Test labels: membership is checked from keys only; the test label window is never computed"],
-        checks: ["PK nulls/duplicates · 11 FKs: matched / orphan / null · fan-out p50/p95/p99/max", "Ids in creation order (A18) · code values · votes.UserId by VoteTypeId · ParentId vs PostTypeId", "Time min/max per column · data reach 2021-04-02 · date-only votes · events before the account (A19)", "Manifest SQL at 91 days = shipped train/val labels, row for row"],
-        outputs: ["Staged snapshot + hash manifest on Drive", "Integrity and label-reproduction report"],
-        feeds: ["Gate G0 · ADR-0001 accepted", "Quality report (layer 3)"],
-        links: [] },
-      { id: "1.4", layer: 2, title: "Reproduce train/val labels (folds into 1.3 if the merge is approved)", status: "todo",
+      { id: "1.3", layer: 2, title: "Land, stage, publish, integrity, label reproduction", status: "now",
+        q: "Is the data exactly the pinned data, is its structure sound, and do we understand the label exactly?",
+        why: ["Every later layer reads the staged snapshot and re-asserts the facts this run writes down.", "A wrong key, join or time assumption here would silently corrupt every feature and score after it.", "The label can only be trusted once the contract SQL reproduces it."],
+        reads: ["All 7 tables, train, val and 2 manifests, downloaded and hash-verified (1.05 GB, 21–31 s)", "test: its two key columns, read remotely"],
+        never: ["Test labels", "Rows after 2021-01-01 once staging has cut them"],
+        checks: ["249 checks: 199 HARD pass, 48 of 50 CLAIM (two wrong expectations of ours, now findings)", "Instruments calibrated on planted defects first (TST-01…11)", "Staging = source projection (accounting identity, types, md5 per table) · Drive copy re-verified"],
+        outputs: ["Staged snapshot v1 on Drive (34 MB, md5-anchored in git)", "Keys, time, foreign keys, fan-out, codes, label reproduction, test population (typed CSVs with a definition per column)", "Cost: 2 min 54 s, peak 859 MB"],
+        feeds: ["Gate G0", "Layer 3 rules (constraints register)", "Facts for E-A"],
+        links: [{ t: "PR-003 (waiting for you)", h: S13 + "PR-003_step-1.3_stage-integrity-labels.md" }, { t: "Run log", h: S13 + "runs/RUN_LOG.md" }, { t: "Run 1.3a", h: S13 + "runs/run_1_3a/_SUCCESS.json" }, { t: "Notebook", h: S13 + "step_1_3_stage_and_integrity.ipynb" }, { t: "Layer 2 study", h: L2 + "LAYER_STUDY.md" }, { t: "Constraints", h: "constraints.md" }] },
+      { id: "1.4", layer: 2, title: "Reproduce train/val labels (answered inside run 1.3a)", status: "done",
         q: "Does the manifest SQL with 91 days reproduce the shipped labels?",
-        why: ["Confirms ADR-0001 with data.", "Proves we understand the label exactly.", "Explains the #402 rows instead of guessing."],
-        reads: ["Key and time columns of posts, votes, comments, users"],
-        never: ["Test labels: test membership is checked without them"],
-        checks: ["Row and label equality on train/val at 91 days"],
-        outputs: ["Label reproduction report"],
-        feeds: ["Gate G0 · ADR-0001 accepted"],
-        links: [] },
-      { id: "G0", layer: 2, title: "Phase 1 gate review", status: "todo",
+        why: ["Confirms ADR-0001 with data and proves we understand the label exactly."],
+        reads: ["Staged tables only"], never: ["Test labels"],
+        checks: ["LBL-02: 0 differences on 1,446,688 rows", "LBL-04: the 730-day control differs on 9.1% of rows, all 0 to 1", "LBL-05: test population equals the 88,137 staged keys"],
+        outputs: ["label_reproduction.csv · test_population.csv"],
+        feeds: ["ADR-0001 accepted on the E-P side"],
+        links: [{ t: "ADR-0001", h: "adr/0001-task-horizon-91-days.md" }] },
+      { id: "G0", layer: 2, title: "Phase 1 gate review", status: "next",
         q: "Is the dataset and task lock complete?",
-        why: ["The seven exit items in the phase contract, checked together."],
-        reads: [], never: [], checks: ["Every register row VERIFIED, FINDING or DEFERRED with a reason"], outputs: ["GATE_G0.md closing Phase 1"], feeds: ["Layer 3"], links: [{ t: "Phase 1 contract", h: P1 + "PHASE_CONTRACT.md" }] },
-      { id: "L3", layer: 3, title: "Quality report & cleaning ledger", status: "todo",
-        q: "Which defects are real, what do they mean, and how is each treated?",
-        why: ["Nulls carry six different meanings here; none is 'zero' by default.", "Population, label or time decisions are JOINT with E-A; representation decisions stay route-local."],
-        reads: [], never: ["DROP DUPLICATES to hide a join bug"], checks: ["Ledger row per rule: evidence, before/after counts, test"], outputs: ["quality_report.md · cleaning_ledger.csv"], feeds: ["Gate G1"], links: [] },
+        why: ["The seven exit items in the phase contract, checked together. All are met on the E-P side."],
+        reads: [], never: [], checks: ["Every register row has a verdict (V01–V28)", "ADR-0001 awaits Aditya; ADR-0002…0004 await Pranjal"], outputs: ["GATE_G0.md closes Phase 1"], feeds: ["Layer 3"], links: [{ t: "GATE_G0.md", h: P1 + "GATE_G0.md" }, { t: "Phase 1 contract", h: P1 + "PHASE_CONTRACT.md" }] },
+      { id: "L3", layer: 3, title: "Quality rules from the constraints, and what is still unmeasured", status: "next",
+        q: "Which anomalies are real, what do they mean, and what rule does each one get?",
+        why: ["Each constraint becomes a rule with a class, a treatment and a SQL test (quality_rules.yaml); the data itself is never edited.", "Population, label or time rules are JOINT with E-A; representation rules stay route-local.", "Still unmeasured: who the pre-account authors are, display-name fallbacks, repeated timestamps, heavy users, NULL owners by year, AccountId."],
+        reads: ["Staged snapshot v1; raw only for source-level audits (text columns)"], never: ["DROP DUPLICATES to hide a join bug"], checks: ["A rule row per anomaly: evidence, before/after counts, test"], outputs: ["quality_rules.yaml · quality report · column profile"], feeds: ["Gate G1", "Layer 5 feature SQL"], links: [{ t: "Layer 3 study", h: L3 + "LAYER_STUDY.md" }, { t: "Rules (draft)", h: "../configs/quality_rules.yaml" }] },
       { id: "L4", layer: 4, title: "EDA for the ablation families", status: "todo",
         q: "What does activity look like, with the right denominators?",
         why: ["The EDA is designed to inform the O2 ablation families, not to decorate.", "Retention by cohort, inter-event gaps, active → dormant → returning transitions, who-answers-whom in SQL."], reads: [], never: ["Charts without a denominator"], checks: ["Unit, window, denominator and censoring stated on every chart"], outputs: ["analytics_report.md"], feeds: ["Feature ideas for layer 5"], links: [] },
@@ -120,96 +197,129 @@
     ],
 
     decisions: [
-      { id: "D1", text: "Pin commit 21d7284d", status: "done", note: "Verified by run 1.1b" },
-      { id: "D2", text: "Horizon = 91 days", status: "open", note: "ADR-0001 proposed · JOINT with E-A · seed spacing confirmed by run 1.2a; labels reproduced in 1.3" },
-      { id: "D3", text: "Never read test labels", status: "done", note: "HARD check D3-01 since step 1.2" },
-      { id: "D4", text: "How Colab reads the data", status: "open", note: "Proposal: stage key/time/code columns to Drive once (≈ 75 MB), then read locally (PR-002 §10)" },
-      { id: "D5", text: "Repo home + how outputs come back", status: "open", note: "Proposal: GitHub for code (public?), Drive for artefacts, small zips for reports" },
+      { id: "D1", text: "Pin commit 21d7284d", status: "done", note: "Verified by runs 1.1b and 1.3a (bytes hashed by us)" },
+      { id: "D2", text: "Horizon = 91 days", status: "open", note: "ADR-0001 accepted on the E-P side: exact reproduction + failing 730-day control. Aditya to confirm; contract wording v1.1" },
+      { id: "D3", text: "Never read test labels", status: "done", note: "HARD checks D3-01, D3-02: the staged test file has two columns" },
+      { id: "D4", text: "How Colab reads the data", status: "done", note: "Land raw each session (21–31 s), stage once to Drive, read the staged copy (ADR-0004). Remote column reads rejected" },
+      { id: "D5", text: "Where code and evidence live", status: "done", note: "Public GitHub (Aditya's repo, folder E-P/); evidence zips into runs/; staging on Drive" },
       { id: "OBJ", text: "Objectives & positioning v1", status: "done", note: "Accepted 2026-12-10" },
-      { id: "ADR-0001", text: "Task horizon 91 days", status: "open", note: "Needs Aditya's review" },
-      { id: "P2", text: "Pin duckdb 1.3.2 + huggingface_hub 1.33.0", status: "open", note: "Used since run 1.2a; ADR-0002 when approved" },
-      { id: "WF", text: "WORKFLOW.md v1: phase → layer → step pattern + output contract", status: "open", note: "Proposed 2026-12-11; steps 1.1–1.2 already re-filed" },
-      { id: "FAST", text: "Fast approach: stage once · merge 1.3 + 1.4 · SQL in files · thin slice · leaner papers", status: "open", note: "PR-002 §10" }
+      { id: "MODE", text: "Delegated authority for whole layers", status: "done", note: "Granted 2026-12-11; results-protecting rules stay. Asked again at each gate" },
+      { id: "ADR-0001", text: "Task horizon 91 days (JOINT)", status: "open", note: "Accepted on the E-P side; Aditya to confirm" },
+      { id: "ADR-0002", text: "Pin duckdb 1.3.2 + huggingface_hub 1.33.0", status: "open", note: "In use since run 1.2a, asserted by ENV-01/02" },
+      { id: "ADR-0003", text: "Times are naive, read as UTC, never converted (JOINT)", status: "open", note: "Proposed 2026-12-11" },
+      { id: "ADR-0004", text: "Staged snapshot: cutoff applied, immutable, md5-anchored", status: "open", note: "Proposed 2026-12-11" },
+      { id: "WF", text: "WORKFLOW.md v1: phase, layer, step pattern and output contract", status: "open", note: "In use; awaiting approval" },
+      { id: "JOINT-1", text: "Community account in the task population: keep and flag", status: "open", note: "42 rows; metrics reported with and without" },
+      { id: "JOINT-2", text: "An entity attribute is usable at t only if the entity existed at t", status: "open", note: "For the 1,626 rows from accounts created after their seed" }
     ],
 
     findings: [
-      { id: "F1", text: "Horizon is 91 days; '2 years' in our docs and the upstream README is stale", status: "open", tag: "ADR-0001" },
+      { id: "F1", text: "The horizon is 91 days; '2 years' in our docs and the upstream README is stale", status: "open", tag: "ADR-0001 · contract v1.1" },
       { id: "F2", text: "HYPOTHESIS.MD is wrong on all 7 row counts", status: "done", tag: "1.1" },
-      { id: "F3", text: "relbench#402: population SQL does not check the account creation date (size: F19)", status: "open", tag: "1.3 cause" },
-      { id: "F4", text: "No Score, ViewCount, Reputation or AcceptedAnswerId in this snapshot (cause: F23)", status: "done", tag: "1.1" },
-      { id: "F5", text: "votes.UserId is 99.6% null: engagement ≈ posts + comments", status: "open", tag: "1.3" },
+      { id: "F3", text: "relbench#402: the population SQL does not check the account creation date. Size F19, cause F34", status: "done", tag: "1.3" },
+      { id: "F4", text: "No Score, ViewCount, Reputation or AcceptedAnswerId in this snapshot (cause F23)", status: "done", tag: "1.1" },
+      { id: "F5", text: "votes.UserId is 99.6% null: engagement is posts + comments (mechanism F32)", status: "done", tag: "1.3" },
       { id: "F6", text: "test.parquet physically contains the labels", status: "done", tag: "guard" },
-      { id: "F7", text: "All timestamps are naive (no timezone)", status: "open", tag: "UTC ADR" },
-      { id: "F8", text: "Null FKs probably mean 'parent absent', not orphan", status: "open", tag: "1.3" },
-      { id: "F9", text: "votes.CreationDate looks date-only (0.034 bytes/row)", status: "open", tag: "1.3" },
-      { id: "F10", text: "Text is 92.4% of bytes; Phase 1 needs 75 MB", status: "done", tag: "D4" },
+      { id: "F7", text: "All timestamps are naive (no timezone)", status: "done", tag: "ADR-0003" },
+      { id: "F8", text: "A NULL foreign key means 'parent absent' (0 orphans in the source: F30)", status: "done", tag: "1.3" },
+      { id: "F9", text: "Vote times are dates only (every vote at midnight)", status: "done", tag: "1.3 · F32" },
+      { id: "F10", text: "Text is 92.4% of bytes; the structural snapshot is 34 MB", status: "done", tag: "ADR-0004" },
       { id: "F11", text: "No behavioural numeric columns: EP-RAW is capped by construction", status: "done", tag: "O1" },
-      { id: "F12", text: "~74% of accounts never enter the task population", status: "open", tag: "1.3" },
+      { id: "F12", text: "About 74% of all accounts never enter the task population (88,137 of 333,784 at the test seed)", status: "done", tag: "1.3" },
       { id: "F13", text: "Site is Cross Validated (paper: 'stats-exchange')", status: "done", tag: "paper" },
       { id: "F14", text: "Upstream dropped all-NaN users.ProfileImageUrl (4ad3eaf); labels only reordered since", status: "done", tag: "git" },
       { id: "F15", text: "Task split sizes and positives equal the paper's exactly", status: "done", tag: "paper" },
-      { id: "F16", text: "Population is cumulative: train ⊆ val ⊆ test users", status: "done", tag: "1.2" },
+      { id: "F16", text: "The population is cumulative: train ⊆ val ⊆ test users", status: "done", tag: "1.2" },
       { id: "F17", text: "Prevalence 34.4% → 3.0% is a denominator effect: positives flat at 2,353–2,742 per seed since 2017", status: "done", tag: "layer 4" },
-      { id: "F18", text: "Seeds = val − k·91 d, k = 1…46, exactly as upstream code generates them", status: "done", tag: "1.2" },
-      { id: "F19", text: "#402 rows: train 1,613 (0.119%), val 13, test 0 by construction", status: "done", tag: "1.3 cause" },
+      { id: "F18", text: "Seeds = val − k·91 d, k = 1…46, exactly as upstream code generates them", status: "done", tag: "1.3 LBL-01" },
+      { id: "F19", text: "#402 rows: train 1,613 (306 users), val 13, test 0 by construction", status: "done", tag: "1.3" },
       { id: "F20", text: "STATS overlap 97.39% = train ∪ val; train only = 94.774%", status: "done", tag: "1.2" },
       { id: "F21", text: "Repeated measures: 16.3 rows per train user; resample users, split by time", status: "done", tag: "layer 6" },
       { id: "F22", text: "Prevalence shift (train 5.00% vs val 2.81%): calibrate and pick thresholds on val", status: "done", tag: "layer 6" },
       { id: "F23", text: "Upstream removed every current-state column as 'time leakage' (provenance/stack.py)", status: "done", tag: "upstream" },
-      { id: "F24", text: "The Hugging Face files hold data into 2023: 19.7–25.6% of every table is dated after the 2021-01-01 cutoff (prediction was 2–4%). A loader that skips the cutoff leaks ~2 years of future. Tell E-A.", status: "done", tag: "1.3 piece 2" },
-      { id: "F25", text: "Accounts start 2010-07-19; posts, comments, votes start 2009-02-02: ~17 months of content predate the first account (likely cause of #402 and the 6–10-user early seeds)", status: "open", tag: "run 1.3a FK check" },
-      { id: "F26", text: "Vote times are first and last exactly midnight: dates only", status: "open", tag: "run 1.3a VOT-02" },
-      { id: "F27", text: "Staged structure is 34.3 MB (+1.5 MB task files); raw landing takes 21 s: compute is not the constraint here", status: "done", tag: "1.3 pieces 1–2" },
-      { id: "F28", text: "Staged total 4,247,264 rows = the row count the RelBench paper reports: our cutoff reproduces RelBench's database", status: "done", tag: "1.3 piece 2" }
+      { id: "F24", text: "The files hold data to 2023-09-03: 19.7–25.6% of every table is after the cutoff (prediction was 2–4%). A loader that skips the cutoff leaks ~2 years. Tell E-A", status: "done", tag: "S2" },
+      { id: "F25", text: "Accounts start 2010-07-19; content starts 2009-02-02 (17.5 months earlier). Cause of #402 and of the 6–10-user early seeds", status: "done", tag: "T5" },
+      { id: "F26", text: "Vote times: first and last exactly midnight; all 1,673,836 votes are dates", status: "done", tag: "T2" },
+      { id: "F27", text: "Staged structure is 34 MB; the whole of layer 2 runs in under 3 minutes. Compute is not the constraint", status: "done", tag: "P1" },
+      { id: "F28", text: "Staged total 4,247,264 rows = the paper's row count: our cutoff reproduces RelBench's database", status: "done", tag: "S4" },
+      { id: "F29", text: "Id is a creation rank in all 7 tables (row position = time order = 0..n-1 after staging). A tenure proxy for existing entities", status: "done", tag: "K1" },
+      { id: "F30", text: "No orphans in the source for all 11 foreign keys", status: "done", tag: "K4" },
+      { id: "F31", text: "The cutoff leaves 96 dangling references (comments.PostId 5, posts.OwnerUserId 27, votes.PostId 64); RelBench's loader nulls them, staging keeps them", status: "done", tag: "K5" },
+      { id: "F32", text: "Only bounty-start votes carry a voter (5,182 staged); vote type 5 does not exist", status: "done", tag: "L3" },
+      { id: "F33", text: "The Community account (Id 0) is in the task population: 42 rows, 39 of 40 train rows positive; the manifest filter id != -1 matches nobody", status: "open", tag: "JOINT-1" },
+      { id: "F34", text: "Events precede accounts: 2,730 posts (up to 10.7 years), 5,159 postHistory rows, 219 comments. Origin of that content is a hypothesis", status: "open", tag: "layer 3" },
+      { id: "F35", text: "The 91-day horizon is proven by exact reproduction and a failing 730-day control", status: "done", tag: "L2" },
+      { id: "F36", text: "The test population is reproduced exactly from keys, with no test label window computed", status: "done", tag: "L5" },
+      { id: "F37", text: "Fan-out has heavy tails: one user holds 40,851 comments (6.7% of all attributable comments), one 69,917 postHistory rows", status: "done", tag: "K7" },
+      { id: "F38", text: "The first postHistory revisions duplicate post creation (type 2 count = staged posts)", status: "done", tag: "G2" },
+      { id: "F39", text: "'Votes dated before their post' (28.7%) is a midnight artefact: the largest gap is 0 days", status: "done", tag: "T2" },
+      { id: "F40", text: "Footer statistics are exact: a full scan reproduces all 33 null counts", status: "done", tag: "1.3" },
+      { id: "F41", text: "The notebook's runtime guess (10–15 min) was 4× too high: 2 min 54 s", status: "done", tag: "P1" }
     ],
 
     anomalies: [
-      { id: "A1", obs: "users.AccountId stored as DOUBLE, 16 nulls", hyp: "integer id became float because of nulls", step: "1.3" },
-      { id: "A3", obs: "votes.UserId 99.6% null", hyp: "voters hidden except favourites and bounties", step: "1.3" },
-      { id: "A4", obs: "votes.PostId 8.6% null", hyp: "votes on posts absent from the dump", step: "1.3" },
-      { id: "A6", obs: "Title nulls = Tags nulls = 206,192", hyp: "both exist only on questions", step: "1.3" },
-      { id: "A9", obs: "12,782 commenter names vs 12,775 null UserId", hyp: "name is the fallback for deleted users", step: "1.3" },
-      { id: "A10", obs: "≥ 62,916 postHistory rows with no user and no name", hyp: "system or Community events", step: "1.3" },
-      { id: "A12", obs: "votes.CreationDate 0.034 bytes/row", hyp: "dates only (midnight)", step: "1.3" },
-      { id: "A13", obs: "repeated exact timestamps in postHistory and badges", hyp: "multi-row revisions; batch awards", step: "1.3" },
-      { id: "A14", obs: "users file lacks pandas metadata", hyp: "rewritten in commit 4ad3eaf (resolved)", step: "done" },
-      { id: "A17", obs: "data starts 2009-02-02; seeds before 2010-10 hold 6–10 users", hyp: "content migrated into Cross Validated, which opened in mid-2010", step: "1.3" },
-      { id: "A18", obs: "users.Id: 333,784 distinct, non-null", hyp: "Ids assigned 0…n−1 in CreationDate order by upstream re-indexing; no user −1", step: "1.3" },
-      { id: "A19", obs: "1,626 task rows from accounts created after their seed", hyp: "events dated before the account (migration, merged accounts)", step: "1.3" }
+      { id: "A1", obs: "users.AccountId is DOUBLE with 16 NULLs", hyp: "an integer id became float because of NULLs; are the 16 the special accounts?", step: "layer 3" },
+      { id: "A6", obs: "Title and Tags are NULL on the same 206,192 posts", hyp: "both exist only on questions (needs the text columns)", step: "layer 3 audit" },
+      { id: "A9", obs: "12,782 commenter names vs 12,775 NULL UserId", hyp: "the name is the fallback for deleted users; why 7 more?", step: "layer 3 audit" },
+      { id: "A10", obs: "92,119 postHistory rows with no user", hyp: "system or Community events; how many also have no name?", step: "layer 3 audit" },
+      { id: "A13", obs: "repeated exact timestamps in postHistory and badges", hyp: "multi-row revisions; batch awards (inflate event counts)", step: "layer 3" },
+      { id: "A20", obs: "the Community account is in the task population", hyp: "an always-active pseudo-user; what are its 396 posts?", step: "layer 3" },
+      { id: "A21", obs: "who are the 306 train users whose posts predate their account", hyp: "migrated pre-launch content, or merged accounts: split by date relative to 2010-07-19", step: "layer 3" },
+      { id: "A22", obs: "one user holds 40,851 comments, another 69,917 postHistory rows", hyp: "power users or a bot; check burst rates", step: "layer 3" },
+      { id: "A3", obs: "votes.UserId 99.6% null", hyp: "RESOLVED: only bounty-start votes carry a voter", step: "done (1.3a)" },
+      { id: "A4", obs: "votes.PostId 8.6% null", hyp: "RESOLVED: 0 orphans, so NULL = parent absent", step: "done (1.3a)" },
+      { id: "A12", obs: "votes.CreationDate 0.034 bytes/row", hyp: "RESOLVED: every vote is at midnight", step: "done (1.3a)" },
+      { id: "A14", obs: "users file lacks pandas metadata", hyp: "RESOLVED: rewritten in commit 4ad3eaf", step: "done" },
+      { id: "A17", obs: "data starts 2009-02-02; accounts start 2010-07-19", hyp: "RESOLVED (cause): content predates the first account", step: "done (1.3a)" },
+      { id: "A18", obs: "users.Id 333,784 distinct, non-null", hyp: "RESOLVED: ids are creation ranks, no user -1", step: "done (1.3a)" },
+      { id: "A19", obs: "1,626 task rows from accounts created after their seed", hyp: "RESOLVED (mechanism): events dated before the account", step: "done (1.3a)" }
     ],
 
     register: [
       ["V01", "Pinned commit resolves", "done"], ["V02", "10 parquet hashes", "done"], ["V03", "Manifest hashes", "done"], ["V04", "Licence, site, metric", "done"],
       ["V05", "7 manifest tables", "done"], ["V06", "Declared keys exist", "done"], ["V07", "50 columns", "done"], ["V08", "Exact row counts", "done"],
-      ["V09", "Types & timezone", "done"], ["V10", "Null counts (scan)", "open"], ["V11", "PK unique and non-null (all 7 tables, piece 2)", "done"], ["V12", "FK orphans & fan-out", "todo"],
-      ["V13", "User −1, Id origin", "todo"], ["V14", "votes.UserId by type", "todo"], ["V15", "Code values", "todo"], ["V16", "ParentId on answers", "todo"],
-      ["V17", "Time ranges (upstream implies ≥ 2021-04-02)", "open"], ["V18", "Events before account", "todo"], ["V19", "Task columns", "done"], ["V20", "Seeds & spacing", "done"],
+      ["V09", "Types & timezone", "done"], ["V10", "Null counts: scan = footer (33 columns)", "done"], ["V11", "PK unique and non-null (7 tables)", "done"], ["V12", "FK orphans & fan-out", "done"],
+      ["V13", "User -1, Id origin (Community = Id 0)", "done"], ["V14", "votes.UserId by type (only type 8)", "done"], ["V15", "Code values", "done"], ["V16", "ParentId only on answers", "done"],
+      ["V17", "Time ranges (to 2023-09-03)", "done"], ["V18", "Events before account", "done"], ["V19", "Task columns", "done"], ["V20", "Seeds & spacing", "done"],
       ["V21", "Key uniqueness", "done"], ["V22", "Task users exist", "done"], ["V23", "Split dates", "done"], ["V24", "Label rate train/val", "done"],
-      ["V25", "Label reproduction", "todo"], ["V26", "#402 size", "done"], ["V27", "Date-only votes", "todo"], ["V28", "Null FK meaning", "todo"]
+      ["V25", "Label reproduction (exact at 91 d)", "done"], ["V26", "#402 size", "done"], ["V27", "Date-only votes", "done"], ["V28", "Null FK meaning", "done"]
     ],
 
     runs: [
+      { id: "1.3a", when: "2026-12-11 17:44 UTC", status: "done", summary: "VALID · 199/199 HARD · 48/50 CLAIM · 2 min 54 s · all 16 files equal the manifest hashes · labels reproduced exactly · staging v1 published", path: S13 + "runs/RUN_LOG.md" },
       { id: "1.2a", when: "2026-12-10 18:23 UTC", status: "done", summary: "VALID · 23/23 HARD · 1 min 29 s · DuckDB 1.3.2 pinned · CLM-17 was our definition · 6 format defects logged", path: S12 + "runs/RUN_LOG.md" },
       { id: "1.1b", when: "2026-12-10 16:18 UTC", status: "done", summary: "VALID · 44/44 HARD · 4 min 20 s · DuckDB 1.3.2 · facts identical to 1.1a", path: S11 + "runs/RUN_LOG.md" },
       { id: "1.1a", when: "2026-12-10 15:50 UTC", status: "block", summary: "INVALID: SRC-03 relabelled after our CRLF hashing error; kept as evidence", path: S11 + "runs/run_1_1a__audit_invalid/" }
     ],
 
     docs: [
-      { t: "Workflow standard v1 (proposed)", h: "../WORKFLOW.md", g: "Direction" },
+      { t: "Workflow standard v1", h: "../WORKFLOW.md", g: "Direction" },
+      { t: "Lifecycle and phase plans", h: "../LIFECYCLE.md", g: "Direction" },
+      { t: "Rules (hard lines)", h: "../RULES.md", g: "Direction" },
+      { t: "Policies (how we work, current mode)", h: "../POLICIES.md", g: "Direction" },
       { t: "Objectives & positioning v1", h: "ep_objectives_positioning_v1.md", g: "Direction" },
       { t: "Phase 1 contract", h: P1 + "PHASE_CONTRACT.md", g: "Direction" },
+      { t: "Gate G0 (Phase 1 close)", h: P1 + "GATE_G0.md", g: "Direction" },
+      { t: "Constraints register", h: "constraints.md", g: "Knowledge" },
+      { t: "Database understanding", h: "database_understanding.md", g: "Knowledge" },
+      { t: "Data dictionary", h: "data_dictionary_v0.csv", g: "Knowledge" },
+      { t: "Verification register", h: "verification_register.md", g: "Knowledge" },
+      { t: "Layer 2 study", h: L2 + "LAYER_STUDY.md", g: "Knowledge" },
+      { t: "Layer 3 study", h: L3 + "LAYER_STUDY.md", g: "Knowledge" },
       { t: "PR-001 · step 1.1", h: S11 + "PR-001_step-1.1_source-lock-and-inventory.md", g: "Evidence" },
-      { t: "PR-002 · step 1.2 (proposed)", h: S12 + "PR-002_step-1.2_task-facts.md", g: "Evidence" },
+      { t: "PR-002 · step 1.2", h: S12 + "PR-002_step-1.2_task-facts.md", g: "Evidence" },
+      { t: "PR-003 · step 1.3", h: S13 + "PR-003_step-1.3_stage-integrity-labels.md", g: "Evidence" },
       { t: "Run log · step 1.1", h: S11 + "runs/RUN_LOG.md", g: "Evidence" },
       { t: "Run log · step 1.2", h: S12 + "runs/RUN_LOG.md", g: "Evidence" },
-      { t: "Step 1.1 figures", h: S11 + "figures/README.md", g: "Evidence" },
-      { t: "Database understanding", h: "database_understanding.md", g: "Knowledge" },
-      { t: "Data dictionary v0", h: "data_dictionary_v0.csv", g: "Knowledge" },
-      { t: "Verification register", h: "verification_register.md", g: "Knowledge" },
+      { t: "Run log · step 1.3", h: S13 + "runs/RUN_LOG.md", g: "Evidence" },
       { t: "ADR-0001 · horizon (JOINT)", h: "adr/0001-task-horizon-91-days.md", g: "Decisions" },
-      { t: "Companion log", h: "companion_log.md", g: "Decisions" },
+      { t: "ADR-0002 · version pins", h: "adr/0002-engine-version-pins.md", g: "Decisions" },
+      { t: "ADR-0003 · time convention (JOINT)", h: "adr/0003-time-convention.md", g: "Decisions" },
+      { t: "ADR-0004 · staged snapshot", h: "adr/0004-staged-snapshot.md", g: "Decisions" },
       { t: "Migration 2026-12-11", h: "migration_2026-12-11.md", g: "Decisions" },
       { t: "Dataset pin", h: "../configs/dataset.yaml", g: "Config" },
+      { t: "Expectations (regression facts)", h: "../configs/expectations.yaml", g: "Config" },
+      { t: "Quality rules (draft)", h: "../configs/quality_rules.yaml", g: "Config" },
       { t: "Shared CONTRACT.md", h: "../../Docs/CONTRACT/CONTRACT.md", g: "Config" }
     ],
 
@@ -219,6 +329,8 @@
       { t: "1.1 · Storage map", src: S11 + "figures/fig_03_storage_map.svg", w: 960, h: 560, cap: "Hand-drawn from run 1.1b values. Hover for counts." },
       { t: "1.1 · Task timeline", src: S11 + "figures/fig_04_task_timeline.svg", w: 960, h: 430, cap: "Hand-drawn from run 1.1b values and the manifests." },
       { t: "1.2 · Population per seed", src: S12 + "runs/run_1_2a/figures/fig_01_population_per_seed.svg", w: 792, h: 302, cap: "Drawn by the run 1.2a notebook from seeds.csv: users carried from the previous seed vs new." },
+      { t: "1.3 · Rows per year, kept vs cut", src: S13 + "runs/run_1_3a/figures/fig_01_rows_per_year.svg", w: 936, h: 403, cap: "Drawn by run 1.3a from rows_per_year.csv: blue is staged, orange is after the 2021-01-01 cutoff." },
+      { t: "1.3 · Fan-out per foreign key", src: S13 + "runs/run_1_3a/figures/fig_02_fanout.svg", w: 612, h: 360, cap: "Drawn by run 1.3a from fanout.csv, log scale: p50, p95, p99 and max children per parent." },
       { t: "1.2 · Prevalence per seed", src: S12 + "runs/run_1_2a/figures/fig_02_prevalence_per_seed.svg", w: 792, h: 274, cap: "Drawn by the run 1.2a notebook. Test is withheld by rule D3." }
     ],
 
@@ -250,6 +362,39 @@
         ["postHistory.Text", 154966, 10.422, "optional payload"], ["postHistory.ContentLicense", 154467, 10.389, "optional payload"], ["votes.PostId", 144022, 8.604, "parent absent?"],
         ["postHistory.UserId", 92119, 6.195, "parent absent?"], ["postLinks.RelatedPostId", 2314, 2.226, "parent absent?"], ["comments.UserId", 12775, 1.608, "parent absent?"],
         ["posts.OwnerUserId", 6014, 1.446, "parent absent?"], ["posts.Body", 536, 0.129, "unexplained"], ["users.DisplayName", 23, 0.007, "unexplained"], ["users.AccountId", 16, 0.005, "unexplained"]
+      ]
+    },
+
+    /* run 1.3a. Every number below is copied from the CSVs in runs/run_1_3a/ (source_keys, fk_integrity, fanout, label_reproduction). */
+    step13: {
+      kpis: [
+        { k: "HARD checks", v: "199 / 199" }, { k: "CLAIM checks", v: "48 / 50" }, { k: "Staged rows", v: "4,247,264" },
+        { k: "Labels reproduced", v: "1,446,688 · 0 diffs" }, { k: "Run time", v: "2 min 54 s" }, { k: "Staged size", v: "34 MB" }
+      ],
+      staging: [
+        { table: "users", raw: 333784, kept: 255360, after: 78424, pct: 23.50 }, { table: "posts", raw: 415913, kept: 333893, after: 82020, pct: 19.72 },
+        { table: "comments", raw: 794597, kept: 623967, after: 170630, pct: 21.47 }, { table: "votes", raw: 1673836, kept: 1317876, after: 355960, pct: 21.27 },
+        { table: "badges", raw: 590833, kept: 463463, after: 127370, pct: 21.56 }, { table: "postLinks", raw: 103969, kept: 77337, after: 26632, pct: 25.62 },
+        { table: "postHistory", raw: 1486886, kept: 1175368, after: 311518, pct: 20.95 }
+      ],
+      before_parent: [
+        { fk: "posts.OwnerUserId → users", n: 2730, rate: 0.666, parents: 2583, days: 3914 }, { fk: "postHistory.UserId → users", n: 5159, rate: 0.370, parents: 1845, days: 2633 },
+        { fk: "comments.UserId → users", n: 219, rate: 0.028, parents: 111, days: 870 }, { fk: "votes.UserId → users", n: 26, rate: 0.385, parents: 25, days: 682 },
+        { fk: "comments.PostId → posts", n: 180, rate: 0.023, parents: 71, days: 2014 }, { fk: "posts.ParentId → posts", n: 31, rate: 0.015, parents: 25, days: 954 },
+        { fk: "badges.UserId → users", n: 10, rate: 0.002, parents: 10, days: 746 }, { fk: "votes.PostId → posts", n: 439624, rate: 28.737, parents: 219839, days: 0 }
+      ],
+      fanout: [
+        { fk: "comments.UserId", p50: 2, p95: 21, p99: 102, max: 40851 }, { fk: "postHistory.UserId", p50: 3, p95: 29, p99: 107, max: 69917 },
+        { fk: "posts.OwnerUserId", p50: 1, p95: 9, p99: 38, max: 4672 }, { fk: "badges.UserId", p50: 2, p95: 10, p99: 25, max: 1578 },
+        { fk: "votes.PostId", p50: 2, p95: 13, p99: 35, max: 1561 }, { fk: "posts.ParentId", p50: 1, p95: 3, p99: 5, max: 151 },
+        { fk: "postLinks.RelatedPostId", p50: 1, p95: 9, p99: 30, max: 392 }, { fk: "comments.PostId", p50: 2, p95: 9, p99: 14, max: 66 },
+        { fk: "postHistory.PostId", p50: 3, p95: 8, p99: 13, max: 76 }, { fk: "postLinks.PostId", p50: 1, p95: 4, p99: 6, max: 25 },
+        { fk: "votes.UserId", p50: 1, p95: 5, p99: 14, max: 168 }
+      ],
+      labels: [
+        { what: "Manifest SQL, 91 days, 47 seeds (train + val)", rows: 1446688, positives: 70431, diffs: 0, note: "exact" },
+        { what: "Same SQL, 730 days, 4 control seeds", rows: 125182, positives: 18078, diffs: 11396, note: "shipped positives 6,682; every difference is 0 → 1" },
+        { what: "Population rule at the test seed (keys only)", rows: 88137, positives: null, diffs: 0, note: "equals the staged test keys; no label computed" }
       ]
     },
 

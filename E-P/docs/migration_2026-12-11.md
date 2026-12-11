@@ -43,3 +43,9 @@ Run output files are listed with their hashes in each step's `runs/RUN_LOG.md`.
 | `S12/step_1_2_task_facts.ipynb` | 31,932 | `52ef35c42a2fbc393d12be6a3afa82e33cc7003052be13d5ca4611f36ee92b75` |
 
 To undo: move each "After" path back to its "Before" path. Nothing was deleted except the five empty folders.
+
+## Addendum 2026-12-11 (later): run 1.3a filed, one document removed
+- `RDL/run_1_3a/` (returned from Colab, unzipped) moved to `S13/runs/run_1_3a/`, where `S13` = `P1/layer_2_staging_and_first_profile/step_1_3_stage_and_integrity`. Before the move all 16 output files were compared with the SHA-256 and size in the run's own `_SUCCESS.json`: 16 of 16 equal. `_SUCCESS.json` SHA-256: `ea4fc760240f0cd64282bd153a6784ecdb5fc959f7f22973103db0eaa5813e87`.
+- `docs/colab_bootstrap.md` deleted: the bootstrap cells live in `step_1_3_stage_and_integrity.ipynb` (the verified version). Nothing else referenced it.
+- `src/ep/{env,source,stage}.py` deleted earlier the same day: unrun drafts superseded by the code that ran in run 1.3a.
+

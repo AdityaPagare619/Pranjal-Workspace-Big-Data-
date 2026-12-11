@@ -2,6 +2,29 @@
 
 Newest first. Step 1.3 is built in pieces, one cell at a time. A piece that is a single cell is logged here as it was reported; the full publish run with a manifest comes when the step's last piece lands.
 
+## run_1_3a · VALID · 199/199 HARD · 48 of 50 CLAIM · two CLAIM mismatches are our wrong expectations
+
+| Field | Value |
+|---|---|
+| Ran | 2026-12-11 17:44:59 → 17:47:53 UTC (2 min 54 s; the notebook's own guess was 10–15 min) |
+| Notebook / code | `step_1_3_stage_and_integrity.ipynb` · repo commit `cfbd877eed4c8b83ec7460e9f371b176a51d8a32` (recorded by the run itself) |
+| Environment | Python 3.13.18 · DuckDB 1.3.2 and huggingface_hub 1.33.0 (checked as ENV-01/02) · 2 CPUs · 12.7 GB RAM, 107.6 GB disk free · DuckDB memory limit 7.4 GiB · time zone UTC · integer SUM = HUGEINT |
+| Checks | 249: 199 HARD pass · 50 CLAIM: 48 pass, 2 mismatch (VOT-01, COM-01) · 31 of the HARD checks are EXP regressions against runs 1.1b, 1.2a and pieces 1–2, all pass |
+| Intake | all 16 output files equal the size and SHA-256 the run's own `_SUCCESS.json` lists (checked on the laptop before the move; first run where this is possible). `_SUCCESS.json` itself: `ea4fc760240f0cd64282bd153a6784ecdb5fc959f7f22973103db0eaa5813e87` |
+| Verdict | **VALID.** The CLAIM mismatches are wrong expectations of ours and are findings (PR-003 §5), not defects of the run. |
+| Cost (O3) | landing 30.7 s (25.1 download, 5.7 hashing) · staging 21.1 s · publish to Drive + reload 20.8 s · integrity 9.9 s in total · labels at 91 days 79.1 s (47 seeds, 1.68 s each) · negative control 8.8 s · calibration 0.4 s · peak process memory 859 MB |
+| Published | staging `v1` on Drive (`zfrdl-ep/staging/v1/`, MANIFEST.json). Content identity = the md5 per file recorded in `configs/expectations.yaml` (`staged_v1_md5`) |
+
+Defects of this run (the files stay as returned):
+
+| ID | Where | What |
+|---|---|---|
+| OD-7 | `fk_integrity.csv` · `child_before_parent`, `votes.PostId` | 439,624 votes are "dated before their post", but `max_days_child_before_parent` is 0: vote times are midnight stamps, so a vote on the post's own day always precedes the post's time of day. The column is meaningless at sub-day resolution for votes. Next run adds a day-level variant. |
+| OD-8 | `checks.csv` · VOT-01, COM-01 | two expectations written from memory or assumption were wrong. They are findings and have become regression facts (`EXP-voter`, `EXP-community`). |
+| OD-9 | `_SUCCESS.json` | the manifest holds no hash of the notebook file, only the repo commit. Sufficient (the notebook is in that commit), recorded as a limitation. |
+
+Files (all hash-verified against the manifest): `checks.csv` 35,476 B · `_columns.csv` 6,330 · `source_keys.csv` · `null_scan.csv` · `fk_integrity.csv` · `fanout.csv` · `code_values.csv` · `votes_by_type.csv` · `posts_by_type.csv` · `special_users.csv` · `rows_per_year.csv` · `label_reproduction.csv` · `test_population.csv` · `task_before_account.csv` · `figures/fig_01_rows_per_year.svg` · `figures/fig_02_fanout.svg`. Full list with SHA-256: the manifest.
+
 ## Piece 2 · staged snapshot, structure layer · PASS 56/56, one prediction refuted (2026-12-11)
 
 | Field | Value |
