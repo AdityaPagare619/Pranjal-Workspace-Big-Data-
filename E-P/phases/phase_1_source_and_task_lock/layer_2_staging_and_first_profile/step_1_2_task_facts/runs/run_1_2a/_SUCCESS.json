@@ -1,0 +1,41 @@
+{
+  "step": "1.2",
+  "repo_id": "stanford-star/relbench-v1",
+  "revision": "21d7284df2a9621c71f21bc4a1a30b7e8effb8dd",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "duckdb": "1.3.2",
+    "huggingface_hub": "1.33.0",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0",
+    "pinned_versions": true,
+    "authenticated": true,
+    "run_started_utc": "2026-12-10T18:23:06+00:00"
+  },
+  "inputs": {
+    "downloaded_and_hashed": {
+      "rel-stack/tasks/user-engagement/train.parquet": "ed0c58e472ddb0b57753552252cf60e1ee3876ef6dd09c4381e27912b23fd678",
+      "rel-stack/tasks/user-engagement/val.parquet": "b637e88ae1ef457c488d2cb09d93dfe05e22313540b0f6f7db6ddc28aaca7144"
+    },
+    "remote_projection": {
+      "rel-stack/tasks/user-engagement/test.parquet": [
+        "OwnerUserId",
+        "timestamp"
+      ],
+      "rel-stack/db/users.parquet": [
+        "Id",
+        "CreationDate"
+      ]
+    }
+  },
+  "run_finished_utc": "2026-12-10T18:24:35+00:00",
+  "hard_checks": 23,
+  "hard_failures": 0,
+  "claim_checks": 10,
+  "claim_mismatches": 1,
+  "figures": [
+    "fig_01_population_per_seed.svg",
+    "fig_02_prevalence_per_seed.svg"
+  ]
+}

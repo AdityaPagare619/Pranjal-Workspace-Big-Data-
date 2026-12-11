@@ -1,0 +1,2 @@
+name,domain,description,num_tables,num_rows,num_cols,num_tasks,tasks_binary_classification,tasks_regression,tasks_recommendation,start_timestamp,val_timestamp,test_timestamp,size_gb,license,source_url
+rel-stack,Online Q&A (Stack Exchange),"Stack Exchange Q&A: users, posts, comments, votes, badges, and post links.",7,5399818,50,5,2,1,2,2009-02-02 00:00:00,2020-10-01 00:00:00,2021-01-01 00:00:00,1.0739,CC BY-SA 4.0 (older posts CC BY-SA 2.5/3.0),https://archive.org/details/stackexchange

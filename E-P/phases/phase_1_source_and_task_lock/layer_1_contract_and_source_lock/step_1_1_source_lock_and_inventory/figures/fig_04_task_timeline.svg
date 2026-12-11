@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d">
+<title id="t">user-engagement task timeline (step 1.1)</title>
+<desc id="d">Data starts on 2 February 2009. All train seeds fall before 1 October 2020. The validation seed is 1 October 2020 with a 91-day label window to 31 December 2020. The test seed is 1 January 2021 with a label window to 2 April 2021. Test labels are never read.</desc>
+<style>
+  .h{font:700 18px system-ui,Segoe UI,Arial,sans-serif;fill:#16202b}
+  .s{font:400 12px system-ui,Segoe UI,Arial,sans-serif;fill:#5c6b7a}
+  .l{font:600 12px system-ui,Segoe UI,Arial,sans-serif;fill:#16202b}
+  .v{font:400 11px system-ui,Segoe UI,Arial,sans-serif;fill:#5c6b7a}
+  .ax{stroke:#5c6b7a;stroke-width:1.5}
+  .tk{stroke:#5c6b7a;stroke-width:1}
+</style>
+<defs>
+  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#eaf1fb"/><line x1="0" y1="0" x2="0" y2="8" stroke="#bcd0ea" stroke-width="3"/></pattern>
+  <pattern id="hatchg" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f1f3f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cfd5db" stroke-width="3"/></pattern>
+</defs>
+<text class="h" x="40" y="32">Task timeline: seeds, label windows, and what we may read</text>
+<text class="s" x="40" y="52">Features use events strictly before the seed (&lt;) · the label covers (seed, seed + 91 days] · test labels are never read</text>
+
+<g><title>Train seeds: all before 2020-10-01 · 1,360,850 rows · exact seed list and spacing checked in step 1.2</title>
+<rect x="66" y="84" width="783.6" height="24" fill="url(#hatch)" stroke="#9db7dc"/>
+<text class="l" x="78" y="101">train seeds (exact list: step 1.2) · 1,360,850 rows · paper: 5.0% positive</text></g>
+<line class="ax" x1="60" y1="120" x2="900" y2="120"/>
+<line class="tk" x1="60" y1="116" x2="60" y2="124"/><text class="v" x="60" y="138" text-anchor="middle">2009</text>
+<line class="tk" x1="194.4" y1="116" x2="194.4" y2="124"/><text class="v" x="194.4" y="138" text-anchor="middle">2011</text>
+<line class="tk" x1="328.8" y1="116" x2="328.8" y2="124"/><text class="v" x="328.8" y="138" text-anchor="middle">2013</text>
+<line class="tk" x1="463.2" y1="116" x2="463.2" y2="124"/><text class="v" x="463.2" y="138" text-anchor="middle">2015</text>
+<line class="tk" x1="597.6" y1="116" x2="597.6" y2="124"/><text class="v" x="597.6" y="138" text-anchor="middle">2017</text>
+<line class="tk" x1="732" y1="116" x2="732" y2="124"/><text class="v" x="732" y="138" text-anchor="middle">2019</text>
+<line class="tk" x1="866.4" y1="116" x2="866.4" y2="124"/><text class="v" x="866.4" y="138" text-anchor="middle">2021</text>
+<g><title>Data start 2009-02-02 (STATS start_timestamp)</title><circle cx="66" cy="120" r="4" fill="#16202b"/><text class="v" x="66" y="156">data starts 2009-02-02</text></g>
+<rect x="827.2" y="112" width="61.4" height="16" fill="none" stroke="#d97706" stroke-width="1.5" rx="2"/>
+<line x1="827.2" y1="128" x2="300" y2="230" stroke="#d97706" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="888.6" y1="128" x2="900" y2="230" stroke="#d97706" stroke-width="1" stroke-dasharray="3 3"/>
+
+<rect x="300" y="230" width="600" height="120" fill="#fff" stroke="#dde3e9" rx="6"/>
+<text class="v" x="308" y="246">zoom: June 2020 to May 2021</text>
+<line class="ax" x1="300" y1="320" x2="900" y2="320"/>
+<line class="tk" x1="354.5" y1="316" x2="354.5" y2="324"/><text class="v" x="354.5" y="338" text-anchor="middle">Jul</text>
+<line class="tk" x1="518.2" y1="316" x2="518.2" y2="324"/><text class="v" x="518.2" y="338" text-anchor="middle">Oct</text>
+<line class="tk" x1="681.8" y1="316" x2="681.8" y2="324"/><text class="v" x="681.8" y="338" text-anchor="middle">Jan 2021</text>
+<line class="tk" x1="845.4" y1="316" x2="845.4" y2="324"/><text class="v" x="845.4" y="338" text-anchor="middle">Apr</text>
+<g><title>Last train seed would be 2020-07-02 if seeds step back 91 days from the val seed. Hypothesis, checked in step 1.2.</title><line x1="356.3" y1="262" x2="356.3" y2="320" stroke="#1d4f91" stroke-dasharray="4 3"/><text class="v" x="362" y="272">last train seed?</text></g>
+<g><title>Validation: seed 2020-10-01 · label window to 2020-12-31 · 85,838 rows · paper: 2.81% positive (verify in step 1.2)</title><rect x="518.2" y="286" width="161.7" height="22" fill="#fef3c7" stroke="#d97706"/><line x1="518.2" y1="262" x2="518.2" y2="320" stroke="#92400e" stroke-width="2"/><text class="l" x="524" y="301">val · 85,838</text><text class="v" x="524" y="272">val seed 2020-10-01</text></g>
+<g><title>Test: seed 2021-01-01 · label window to 2021-04-02 · 88,137 rows · labels never read (D3)</title><rect x="681.8" y="286" width="165.1" height="22" fill="url(#hatchg)" stroke="#9aa5b1"/><line x1="681.8" y1="262" x2="681.8" y2="320" stroke="#475569" stroke-width="2"/><text class="l" x="688" y="301">test · 88,137</text><text class="v" x="688" y="272">test seed 2021-01-01</text></g>
+
+<text class="v" x="40" y="250">one example =</text>
+<text class="l" x="40" y="268">(OwnerUserId, seed)</text>
+<text class="v" x="40" y="290">label = any post, comment</text>
+<text class="v" x="40" y="306">or attributable vote in</text>
+<text class="v" x="40" y="322">(seed, seed + 91 days]</text>
+
+<text class="s" x="40" y="390">Dates: manifest.yaml (bytes verified, SRC-03) and STATS start_timestamp. Positive rates: RelBench paper task table (published; train/val verified in step 1.2).</text>
+<text class="s" x="40" y="408">The window ends 2020-12-31 and 2021-04-02 are computed as seed + 91 days.</text>
+</svg>

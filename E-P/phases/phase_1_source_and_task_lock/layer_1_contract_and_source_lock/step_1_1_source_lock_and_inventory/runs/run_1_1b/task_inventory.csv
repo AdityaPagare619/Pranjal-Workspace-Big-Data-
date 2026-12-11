@@ -1,0 +1,4 @@
+split,path,file_bytes,num_rows,columns,label_column_present
+train,rel-stack/tasks/user-engagement/train.parquet,3502266,1360850,timestamp:TIMESTAMP_NS; OwnerUserId:BIGINT; contribution:INTEGER,True
+val,rel-stack/tasks/user-engagement/val.parquet,525803,85838,timestamp:TIMESTAMP_NS; OwnerUserId:BIGINT; contribution:INTEGER,True
+test,rel-stack/tasks/user-engagement/test.parquet,539918,88137,timestamp:TIMESTAMP_NS; OwnerUserId:BIGINT; contribution:INTEGER,True

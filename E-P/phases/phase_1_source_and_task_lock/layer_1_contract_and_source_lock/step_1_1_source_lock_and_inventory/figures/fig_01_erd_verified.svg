@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 990" width="1280" height="990" role="img" aria-labelledby="t d">
+<title id="t">rel-stack verified ER diagram (step 1.1, run 1.1b)</title>
+<desc id="d">Seven tables and the user-engagement task relation, with verified row counts and foreign-key null rates from parquet footers. Solid lines are mandatory relationships (no null foreign keys); dashed lines are optional. Hover a line or a table for details.</desc>
+<style>
+  .h{font:700 18px system-ui,Segoe UI,Arial,sans-serif;fill:#16202b}
+  .s{font:400 12px system-ui,Segoe UI,Arial,sans-serif;fill:#5c6b7a}
+  .tn{font:600 13px system-ui,Segoe UI,Arial,sans-serif;fill:#fff}
+  .tc{font:400 11px system-ui,Segoe UI,Arial,sans-serif;fill:#dbe7f5}
+  .c{font:400 11.5px system-ui,Segoe UI,Arial,sans-serif;fill:#16202b}
+  .k{font:600 10px system-ui,Segoe UI,Arial,sans-serif;fill:#5c6b7a}
+  .pk{fill:#1d4f91}.fk{fill:#0f766e}.tm{fill:#92400e}
+  .frame{fill:#fff;stroke:#c3cdd7;stroke-width:1}
+  .alt{fill:#f5f7f9}
+  .tbl:hover .frame{stroke:#1d4f91;stroke-width:2}
+  .rel .line{fill:none;stroke:#7d8a97;stroke-width:1.4}
+  .rel.opt .line{stroke-dasharray:6 4}
+  .rel .hit{fill:none;stroke:transparent;stroke-width:12}
+  .rel:hover .line{stroke:#1d4f91;stroke-width:2.6}
+  .lg{font:400 11.5px system-ui,Segoe UI,Arial,sans-serif;fill:#16202b}
+</style>
+<defs>
+  <marker id="zm" viewBox="0 0 16 12" refX="16" refY="6" markerWidth="16" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M6 6 L16 0 M6 6 L16 6 M6 6 L16 12" stroke="#5c6b7a" stroke-width="1.3" fill="none"/>
+    <circle cx="3" cy="6" r="2.4" fill="#fff" stroke="#5c6b7a" stroke-width="1.2"/>
+  </marker>
+  <marker id="one" viewBox="0 0 16 12" refX="16" refY="6" markerWidth="16" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M10 1 V11 M13 1 V11" stroke="#5c6b7a" stroke-width="1.3" fill="none"/>
+  </marker>
+  <marker id="zo" viewBox="0 0 16 12" refX="16" refY="6" markerWidth="16" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M13 1 V11" stroke="#5c6b7a" stroke-width="1.3" fill="none"/>
+    <circle cx="6" cy="6" r="2.4" fill="#fff" stroke="#5c6b7a" stroke-width="1.2"/>
+  </marker>
+</defs>
+
+<text class="h" x="20" y="30">rel-stack — verified ER diagram</text>
+<text class="s" x="20" y="50">Step 1.1 · run 1.1b · commit 21d7284d · row counts and FK null rates from parquet footers · orphans are checked in step 1.3</text>
+
+<!-- relationships (parent PK → child FK); drawn under the tables -->
+<g class="rel"><title>badges.UserId → users.Id · 0 nulls · mandatory · one user, many badges</title><path class="hit" d="M250,120 C235,120 235,140 220,140"/><path class="line" d="M250,120 C235,120 235,140 220,140" marker-start="url(#one)" marker-end="url(#zm)"/></g>
+<g class="rel opt"><title>task.OwnerUserId → users.Id · nulls checked in step 1.2 · one user, many (user, seed) examples</title><path class="hit" d="M250,120 C238,120 238,360 220,360"/><path class="line" d="M250,120 C238,120 238,360 220,360" marker-start="url(#zo)" marker-end="url(#zm)"/></g>
+<g class="rel opt"><title>posts.OwnerUserId → users.Id · 6,014 nulls (1.446%) · optional · one user authors many posts</title><path class="hit" d="M450,120 C620,120 620,140 790,140"/><path class="line" d="M450,120 C620,120 620,140 790,140" marker-start="url(#zo)" marker-end="url(#zm)"/></g>
+<g class="rel opt"><title>comments.UserId → users.Id · 12,775 nulls (1.608%) · optional · one user writes many comments</title><path class="hit" d="M450,120 C490,120 480,370 520,370"/><path class="line" d="M450,120 C490,120 480,370 520,370" marker-start="url(#zo)" marker-end="url(#zm)"/></g>
+<g class="rel opt"><title>votes.UserId → users.Id · 1,667,079 nulls (99.596%) · optional, anonymised · only 6,757 votes carry a user</title><path class="hit" d="M450,120 C490,120 480,560 520,560"/><path class="line" d="M450,120 C490,120 480,560 520,560" marker-start="url(#zo)" marker-end="url(#zm)"/></g>
+<g class="rel opt"><title>postHistory.UserId → users.Id · 92,119 nulls (6.195%) · optional · one user makes many edits</title><path class="hit" d="M450,120 C490,120 480,750 520,750"/><path class="line" d="M450,120 C490,120 480,750 520,750" marker-start="url(#zo)" marker-end="url(#zm)"/></g>
+<g class="rel"><title>comments.PostId → posts.Id · 0 nulls · mandatory · one post has many comments</title><path class="hit" d="M790,120 C750,120 760,350 720,350"/><path class="line" d="M790,120 C750,120 760,350 720,350" marker-start="url(#one)" marker-end="url(#zm)"/></g>
+<g class="rel opt"><title>votes.PostId → posts.Id · 144,022 nulls (8.604%) · optional · one post receives many votes</title><path class="hit" d="M790,120 C750,120 760,580 720,580"/><path class="line" d="M790,120 C750,120 760,580 720,580" marker-start="url(#zo)" marker-end="url(#zm)"/></g>
+<g class="rel"><title>postHistory.PostId → posts.Id · 0 nulls · mandatory · one post has many history rows</title><path class="hit" d="M790,120 C750,120 760,730 720,730"/><path class="line" d="M790,120 C750,120 760,730 720,730" marker-start="url(#one)" marker-end="url(#zm)"/></g>
+<g class="rel opt"><title>posts.ParentId → posts.Id · 212,669 nulls (51.133%) · optional, structural for questions · one question, many answers</title><path class="hit" d="M990,120 C1035,120 1035,160 990,160"/><path class="line" d="M990,120 C1035,120 1035,160 990,160" marker-start="url(#zo)" marker-end="url(#zm)"/></g>
+<g class="rel opt"><title>postLinks.RelatedPostId → posts.Id · 2,314 nulls (2.226%) · optional · link target</title><path class="hit" d="M990,120 C1030,120 1020,430 1060,430"/><path class="line" d="M990,120 C1030,120 1020,430 1060,430" marker-start="url(#zo)" marker-end="url(#zm)"/></g>
+<g class="rel opt"><title>postLinks.PostId → posts.Id · 20,524 nulls (19.740%) · optional · link source</title><path class="hit" d="M990,120 C1030,120 1020,450 1060,450"/><path class="line" d="M990,120 C1030,120 1020,450 1060,450" marker-start="url(#zo)" marker-end="url(#zm)"/></g>
+
+<!-- users -->
+<g class="tbl"><title>users · 333,784 rows · one row = one site account · 7 columns</title>
+<rect class="frame" x="250" y="70" width="200" height="180" rx="6"/>
+<rect x="250" y="70" width="200" height="40" rx="6" fill="#1d4f91"/><rect x="250" y="90" width="200" height="20" fill="#1d4f91"/>
+<text class="tn" x="260" y="95">users</text><text class="tc" x="440" y="95" text-anchor="end">333,784 rows</text>
+<rect class="alt" x="251" y="130" width="198" height="20"/><rect class="alt" x="251" y="170" width="198" height="20"/><rect class="alt" x="251" y="210" width="198" height="20"/>
+<text class="c" x="260" y="124">Id</text><text class="k pk" x="440" y="124" text-anchor="end">PK</text>
+<text class="c" x="260" y="144">CreationDate</text><text class="k tm" x="440" y="144" text-anchor="end">TIME</text>
+<text class="c" x="260" y="164">AccountId</text><text class="k" x="440" y="164" text-anchor="end">float · 0.005%</text>
+<text class="c" x="260" y="184">DisplayName</text><text class="k" x="440" y="184" text-anchor="end">text · 0.007%</text>
+<text class="c" x="260" y="204">Location</text><text class="k" x="440" y="204" text-anchor="end">text · 74.1%</text>
+<text class="c" x="260" y="224">WebsiteUrl</text><text class="k" x="440" y="224" text-anchor="end">text · 90.1%</text>
+<text class="c" x="260" y="244">AboutMe</text><text class="k" x="440" y="244" text-anchor="end">text · 81.8%</text>
+</g>
+
+<!-- posts -->
+<g class="tbl"><title>posts · 415,913 rows · one row = one question, answer or other post · 10 columns</title>
+<rect class="frame" x="790" y="70" width="200" height="240" rx="6"/>
+<rect x="790" y="70" width="200" height="40" rx="6" fill="#1d4f91"/><rect x="790" y="90" width="200" height="20" fill="#1d4f91"/>
+<text class="tn" x="800" y="95">posts</text><text class="tc" x="980" y="95" text-anchor="end">415,913 rows</text>
+<rect class="alt" x="791" y="130" width="198" height="20"/><rect class="alt" x="791" y="170" width="198" height="20"/><rect class="alt" x="791" y="210" width="198" height="20"/><rect class="alt" x="791" y="250" width="198" height="20"/><rect class="alt" x="791" y="290" width="198" height="19"/>
+<text class="c" x="800" y="124">Id</text><text class="k pk" x="980" y="124" text-anchor="end">PK</text>
+<text class="c" x="800" y="144">OwnerUserId</text><text class="k fk" x="980" y="144" text-anchor="end">FK · 1.4%</text>
+<text class="c" x="800" y="164">ParentId</text><text class="k fk" x="980" y="164" text-anchor="end">FK · 51.1%</text>
+<text class="c" x="800" y="184">CreationDate</text><text class="k tm" x="980" y="184" text-anchor="end">TIME</text>
+<text class="c" x="800" y="204">PostTypeId</text><text class="k" x="980" y="204" text-anchor="end">code</text>
+<text class="c" x="800" y="224">OwnerDisplayName</text><text class="k" x="980" y="224" text-anchor="end">text · 97.5%</text>
+<text class="c" x="800" y="244">Title</text><text class="k" x="980" y="244" text-anchor="end">text · 49.6%</text>
+<text class="c" x="800" y="264">Tags</text><text class="k" x="980" y="264" text-anchor="end">text · 49.6%</text>
+<text class="c" x="800" y="284">ContentLicense</text><text class="k" x="980" y="284" text-anchor="end">text</text>
+<text class="c" x="800" y="304">Body</text><text class="k" x="980" y="304" text-anchor="end">text · 0.13%</text>
+</g>
+
+<!-- badges -->
+<g class="tbl"><title>badges · 590,833 rows · one row = one badge award · 6 columns, no nulls</title>
+<rect class="frame" x="20" y="70" width="200" height="160" rx="6"/>
+<rect x="20" y="70" width="200" height="40" rx="6" fill="#1d4f91"/><rect x="20" y="90" width="200" height="20" fill="#1d4f91"/>
+<text class="tn" x="30" y="95">badges</text><text class="tc" x="210" y="95" text-anchor="end">590,833 rows</text>
+<rect class="alt" x="21" y="130" width="198" height="20"/><rect class="alt" x="21" y="170" width="198" height="20"/><rect class="alt" x="21" y="210" width="198" height="19"/>
+<text class="c" x="30" y="124">Id</text><text class="k pk" x="210" y="124" text-anchor="end">PK</text>
+<text class="c" x="30" y="144">UserId</text><text class="k fk" x="210" y="144" text-anchor="end">FK · 0%</text>
+<text class="c" x="30" y="164">Date</text><text class="k tm" x="210" y="164" text-anchor="end">TIME</text>
+<text class="c" x="30" y="184">Class</text><text class="k" x="210" y="184" text-anchor="end">code</text>
+<text class="c" x="30" y="204">Name</text><text class="k" x="210" y="204" text-anchor="end">text</text>
+<text class="c" x="30" y="224">TagBased</text><text class="k" x="210" y="224" text-anchor="end">bool</text>
+</g>
+
+<!-- task relation -->
+<g class="tbl"><title>task user-engagement · one row = one (user, seed time) example · train 1,360,850 · val 85,838 · test 88,137 (test labels never read)</title>
+<rect class="frame" x="20" y="290" width="200" height="100" rx="6"/>
+<rect x="20" y="290" width="200" height="40" rx="6" fill="#0f766e"/><rect x="20" y="310" width="200" height="20" fill="#0f766e"/>
+<text class="tn" x="30" y="315">task · user-engagement</text>
+<rect class="alt" x="21" y="350" width="198" height="20"/>
+<text class="c" x="30" y="344">timestamp</text><text class="k tm" x="210" y="344" text-anchor="end">SEED</text>
+<text class="c" x="30" y="364">OwnerUserId</text><text class="k fk" x="210" y="364" text-anchor="end">FK · key</text>
+<text class="c" x="30" y="384">contribution</text><text class="k" x="210" y="384" text-anchor="end">LABEL 0/1</text>
+</g>
+<text class="s" x="20" y="408">train 1,360,850 · val 85,838 · test 88,137 rows</text>
+<text class="s" x="20" y="424">key = (OwnerUserId, timestamp) · horizon 91 days</text>
+
+<!-- comments -->
+<g class="tbl"><title>comments · 794,597 rows · one row = one comment on one post · 7 columns</title>
+<rect class="frame" x="520" y="280" width="200" height="180" rx="6"/>
+<rect x="520" y="280" width="200" height="40" rx="6" fill="#1d4f91"/><rect x="520" y="300" width="200" height="20" fill="#1d4f91"/>
+<text class="tn" x="530" y="305">comments</text><text class="tc" x="710" y="305" text-anchor="end">794,597 rows</text>
+<rect class="alt" x="521" y="340" width="198" height="20"/><rect class="alt" x="521" y="380" width="198" height="20"/><rect class="alt" x="521" y="420" width="198" height="20"/>
+<text class="c" x="530" y="334">Id</text><text class="k pk" x="710" y="334" text-anchor="end">PK</text>
+<text class="c" x="530" y="354">PostId</text><text class="k fk" x="710" y="354" text-anchor="end">FK · 0%</text>
+<text class="c" x="530" y="374">UserId</text><text class="k fk" x="710" y="374" text-anchor="end">FK · 1.6%</text>
+<text class="c" x="530" y="394">CreationDate</text><text class="k tm" x="710" y="394" text-anchor="end">TIME</text>
+<text class="c" x="530" y="414">ContentLicense</text><text class="k" x="710" y="414" text-anchor="end">text</text>
+<text class="c" x="530" y="434">UserDisplayName</text><text class="k" x="710" y="434" text-anchor="end">text · 98.4%</text>
+<text class="c" x="530" y="454">Text</text><text class="k" x="710" y="454" text-anchor="end">text</text>
+</g>
+
+<!-- votes -->
+<g class="tbl"><title>votes · 1,673,836 rows · one row = one vote on one post · 5 columns</title>
+<rect class="frame" x="520" y="490" width="200" height="140" rx="6"/>
+<rect x="520" y="490" width="200" height="40" rx="6" fill="#1d4f91"/><rect x="520" y="510" width="200" height="20" fill="#1d4f91"/>
+<text class="tn" x="530" y="515">votes</text><text class="tc" x="710" y="515" text-anchor="end">1,673,836 rows</text>
+<rect class="alt" x="521" y="550" width="198" height="20"/><rect class="alt" x="521" y="590" width="198" height="20"/>
+<text class="c" x="530" y="544">Id</text><text class="k pk" x="710" y="544" text-anchor="end">PK</text>
+<text class="c" x="530" y="564">UserId</text><text class="k fk" x="710" y="564" text-anchor="end">FK · 99.6%</text>
+<text class="c" x="530" y="584">PostId</text><text class="k fk" x="710" y="584" text-anchor="end">FK · 8.6%</text>
+<text class="c" x="530" y="604">CreationDate</text><text class="k tm" x="710" y="604" text-anchor="end">TIME</text>
+<text class="c" x="530" y="624">VoteTypeId</text><text class="k" x="710" y="624" text-anchor="end">code</text>
+</g>
+
+<!-- postHistory -->
+<g class="tbl"><title>postHistory · 1,486,886 rows · one row = one revision row or post event · 10 columns</title>
+<rect class="frame" x="520" y="660" width="200" height="240" rx="6"/>
+<rect x="520" y="660" width="200" height="40" rx="6" fill="#1d4f91"/><rect x="520" y="680" width="200" height="20" fill="#1d4f91"/>
+<text class="tn" x="530" y="685">postHistory</text><text class="tc" x="710" y="685" text-anchor="end">1,486,886 rows</text>
+<rect class="alt" x="521" y="720" width="198" height="20"/><rect class="alt" x="521" y="760" width="198" height="20"/><rect class="alt" x="521" y="800" width="198" height="20"/><rect class="alt" x="521" y="840" width="198" height="20"/><rect class="alt" x="521" y="880" width="198" height="19"/>
+<text class="c" x="530" y="714">Id</text><text class="k pk" x="710" y="714" text-anchor="end">PK</text>
+<text class="c" x="530" y="734">PostId</text><text class="k fk" x="710" y="734" text-anchor="end">FK · 0%</text>
+<text class="c" x="530" y="754">UserId</text><text class="k fk" x="710" y="754" text-anchor="end">FK · 6.2%</text>
+<text class="c" x="530" y="774">CreationDate</text><text class="k tm" x="710" y="774" text-anchor="end">TIME</text>
+<text class="c" x="530" y="794">PostHistoryTypeId</text><text class="k" x="710" y="794" text-anchor="end">code</text>
+<text class="c" x="530" y="814">UserDisplayName</text><text class="k" x="710" y="814" text-anchor="end">text · 98.0%</text>
+<text class="c" x="530" y="834">ContentLicense</text><text class="k" x="710" y="834" text-anchor="end">text · 10.4%</text>
+<text class="c" x="530" y="854">RevisionGUID</text><text class="k" x="710" y="854" text-anchor="end">text</text>
+<text class="c" x="530" y="874">Text</text><text class="k" x="710" y="874" text-anchor="end">text · 10.4%</text>
+<text class="c" x="530" y="894">Comment</text><text class="k" x="710" y="894" text-anchor="end">text · 61.6%</text>
+</g>
+
+<!-- postLinks -->
+<g class="tbl"><title>postLinks · 103,969 rows · one row = one link between two posts · 5 columns</title>
+<rect class="frame" x="1060" y="360" width="200" height="140" rx="6"/>
+<rect x="1060" y="360" width="200" height="40" rx="6" fill="#1d4f91"/><rect x="1060" y="380" width="200" height="20" fill="#1d4f91"/>
+<text class="tn" x="1070" y="385">postLinks</text><text class="tc" x="1250" y="385" text-anchor="end">103,969 rows</text>
+<rect class="alt" x="1061" y="420" width="198" height="20"/><rect class="alt" x="1061" y="460" width="198" height="20"/>
+<text class="c" x="1070" y="414">Id</text><text class="k pk" x="1250" y="414" text-anchor="end">PK</text>
+<text class="c" x="1070" y="434">RelatedPostId</text><text class="k fk" x="1250" y="434" text-anchor="end">FK · 2.2%</text>
+<text class="c" x="1070" y="454">PostId</text><text class="k fk" x="1250" y="454" text-anchor="end">FK · 19.7%</text>
+<text class="c" x="1070" y="474">CreationDate</text><text class="k tm" x="1250" y="474" text-anchor="end">TIME</text>
+<text class="c" x="1070" y="494">LinkTypeId</text><text class="k" x="1250" y="494" text-anchor="end">code</text>
+</g>
+
+<!-- legend -->
+<g transform="translate(790,560)">
+  <rect x="0" y="0" width="470" height="150" rx="8" fill="#fff" stroke="#dde3e9"/>
+  <text class="lg" x="16" y="24" font-weight="600">How to read</text>
+  <path d="M16 46 H96" stroke="#7d8a97" stroke-width="1.4" marker-start="url(#one)" marker-end="url(#zm)"/><text class="lg" x="110" y="50">mandatory: the FK column has no nulls</text>
+  <path d="M16 72 H96" stroke="#7d8a97" stroke-width="1.4" stroke-dasharray="6 4" marker-start="url(#zo)" marker-end="url(#zm)"/><text class="lg" x="110" y="76">optional: the FK column has nulls</text>
+  <text class="lg" x="16" y="102">Parent end: ‖ exactly one · o| zero or one. Child end: o&lt; zero or many.</text>
+  <text class="lg" x="16" y="122">"FK · x%" = share of null foreign keys. Text columns show their null rate.</text>
+  <text class="lg" x="16" y="142">Hover any line or table for counts and meaning.</text>
+</g>
+
+<text class="s" x="20" y="960">Source: runs/step_1_1 (run 1.1b, 44/44 HARD checks) and manifest.yaml at 21d7284d. Orphan references, key uniqueness and code meanings are not yet verified (step 1.3).</text>
+</svg>

@@ -1,0 +1,4 @@
+split,rows,null_user,null_seed,null_label,bad_label,users,seeds,first_seed,last_seed,positives,positive_rate
+train,1360850,0,0,0,0,83531,46,2009-04-16,2020-07-02,68020.0,0.04998346621596796
+val,85838,0,0,0,0,85838,1,2020-10-01,2020-10-01,2411.0,0.02808779328502528
+test,88137,0,0,0,0,88137,1,2021-01-01,2021-01-01,,

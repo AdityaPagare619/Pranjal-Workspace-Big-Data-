@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" role="img" aria-labelledby="t d">
+<title id="t">Null profile of the 22 nullable columns (step 1.1, run 1.1b)</title>
+<desc id="d">Horizontal bars of null percentage for every column that has nulls, sorted from highest to lowest and coloured by the kind of null. The other 28 columns have no nulls.</desc>
+<style>
+  .h{font:700 18px system-ui,Segoe UI,Arial,sans-serif;fill:#16202b}
+  .s{font:400 12px system-ui,Segoe UI,Arial,sans-serif;fill:#5c6b7a}
+  .l{font:400 12px system-ui,Segoe UI,Arial,sans-serif;fill:#16202b}
+  .v{font:400 11px system-ui,Segoe UI,Arial,sans-serif;fill:#5c6b7a}
+  .g{stroke:#e6ebf0;stroke-width:1}
+  .b:hover rect{opacity:.75}
+  .an{fill:#7c3aed}.fb{fill:#d97706}.np{fill:#2563eb}.op{fill:#0d9488}.st{fill:#64748b}.pa{fill:#dc2626}.ux{fill:#1f2937}
+</style>
+<text class="h" x="24" y="32">Where the nulls are, and what they mean</text>
+<text class="s" x="24" y="52">22 of 50 columns have nulls · footer statistics (complete for every row group) · step 1.3 re-counts by scan</text>
+
+<g transform="translate(24,70)">
+  <rect class="an" x="0" y="0" width="10" height="10"/><text class="v" x="15" y="9">anonymised</text>
+  <rect class="fb" x="95" y="0" width="10" height="10"/><text class="v" x="110" y="9">fallback copy</text>
+  <rect class="np" x="205" y="0" width="10" height="10"/><text class="v" x="220" y="9">not provided</text>
+  <rect class="op" x="310" y="0" width="10" height="10"/><text class="v" x="325" y="9">optional payload</text>
+  <rect class="st" x="435" y="0" width="10" height="10"/><text class="v" x="450" y="9">structural</text>
+  <rect class="pa" x="525" y="0" width="10" height="10"/><text class="v" x="540" y="9">parent absent? (V28)</text>
+  <rect class="ux" x="665" y="0" width="10" height="10"/><text class="v" x="680" y="9">unexplained (A1, A2, A7)</text>
+</g>
+
+<line class="g" x1="270" y1="96" x2="270" y2="632"/><line class="g" x1="400" y1="96" x2="400" y2="632"/><line class="g" x1="530" y1="96" x2="530" y2="632"/><line class="g" x1="660" y1="96" x2="660" y2="632"/><line class="g" x1="790" y1="96" x2="790" y2="632"/>
+<text class="v" x="270" y="648" text-anchor="middle">0%</text><text class="v" x="400" y="648" text-anchor="middle">25%</text><text class="v" x="530" y="648" text-anchor="middle">50%</text><text class="v" x="660" y="648" text-anchor="middle">75%</text><text class="v" x="790" y="648" text-anchor="middle">100%</text>
+
+<g class="b"><title>votes.UserId · 1,667,079 nulls of 1,673,836 · anonymised by the source</title><text class="l" x="262" y="116" text-anchor="end">votes.UserId</text><rect class="an" x="270" y="105" width="517.9" height="14" rx="2"/><text class="v" x="795.9" y="116">99.596% · 1,667,079</text></g>
+<g class="b"><title>comments.UserDisplayName · 781,815 nulls · filled when the commenter account is gone</title><text class="l" x="262" y="140" text-anchor="end">comments.UserDisplayName</text><rect class="fb" x="270" y="129" width="511.6" height="14" rx="2"/><text class="v" x="789.6" y="140">98.391% · 781,815</text></g>
+<g class="b"><title>postHistory.UserDisplayName · 1,457,683 nulls</title><text class="l" x="262" y="164" text-anchor="end">postHistory.UserDisplayName</text><rect class="fb" x="270" y="153" width="509.8" height="14" rx="2"/><text class="v" x="787.8" y="164">98.036% · 1,457,683</text></g>
+<g class="b"><title>posts.OwnerDisplayName · 405,711 nulls</title><text class="l" x="262" y="188" text-anchor="end">posts.OwnerDisplayName</text><rect class="fb" x="270" y="177" width="507.2" height="14" rx="2"/><text class="v" x="785.2" y="188">97.547% · 405,711</text></g>
+<g class="b"><title>users.WebsiteUrl · 300,714 nulls · not provided by the user</title><text class="l" x="262" y="212" text-anchor="end">users.WebsiteUrl</text><rect class="np" x="270" y="201" width="468.5" height="14" rx="2"/><text class="v" x="746.5" y="212">90.092% · 300,714</text></g>
+<g class="b"><title>users.AboutMe · 273,176 nulls · not provided; current-state field</title><text class="l" x="262" y="236" text-anchor="end">users.AboutMe</text><rect class="np" x="270" y="225" width="425.6" height="14" rx="2"/><text class="v" x="703.6" y="236">81.842% · 273,176</text></g>
+<g class="b"><title>users.Location · 247,326 nulls · not provided</title><text class="l" x="262" y="260" text-anchor="end">users.Location</text><rect class="np" x="270" y="249" width="385.3" height="14" rx="2"/><text class="v" x="663.3" y="260">74.098% · 247,326</text></g>
+<g class="b"><title>postHistory.Comment · 915,262 nulls · no edit summary given</title><text class="l" x="262" y="284" text-anchor="end">postHistory.Comment</text><rect class="op" x="270" y="273" width="320.1" height="14" rx="2"/><text class="v" x="598.1" y="284">61.556% · 915,262</text></g>
+<g class="b"><title>posts.ParentId · 212,669 nulls · structural: questions have no parent</title><text class="l" x="262" y="308" text-anchor="end">posts.ParentId</text><rect class="st" x="270" y="297" width="265.9" height="14" rx="2"/><text class="v" x="543.9" y="308">51.133% · 212,669</text></g>
+<g class="b"><title>posts.Title · 206,192 nulls · question-only attribute</title><text class="l" x="262" y="332" text-anchor="end">posts.Title</text><rect class="st" x="270" y="321" width="257.8" height="14" rx="2"/><text class="v" x="535.8" y="332">49.576% · 206,192</text></g>
+<g class="b"><title>posts.Tags · 206,192 nulls · same count as Title</title><text class="l" x="262" y="356" text-anchor="end">posts.Tags</text><rect class="st" x="270" y="345" width="257.8" height="14" rx="2"/><text class="v" x="535.8" y="356">49.576% · 206,192</text></g>
+<g class="b"><title>postLinks.PostId · 20,524 nulls · source post absent?</title><text class="l" x="262" y="380" text-anchor="end">postLinks.PostId</text><rect class="pa" x="270" y="369" width="102.6" height="14" rx="2"/><text class="v" x="380.6" y="380">19.740% · 20,524</text></g>
+<g class="b"><title>postHistory.Text · 154,966 nulls · events without content</title><text class="l" x="262" y="404" text-anchor="end">postHistory.Text</text><rect class="op" x="270" y="393" width="54.2" height="14" rx="2"/><text class="v" x="332.2" y="404">10.422% · 154,966</text></g>
+<g class="b"><title>postHistory.ContentLicense · 154,467 nulls · 499 fewer than Text</title><text class="l" x="262" y="428" text-anchor="end">postHistory.ContentLicense</text><rect class="op" x="270" y="417" width="54.0" height="14" rx="2"/><text class="v" x="332" y="428">10.389% · 154,467</text></g>
+<g class="b"><title>votes.PostId · 144,022 nulls · voted post absent?</title><text class="l" x="262" y="452" text-anchor="end">votes.PostId</text><rect class="pa" x="270" y="441" width="44.7" height="14" rx="2"/><text class="v" x="322.7" y="452">8.604% · 144,022</text></g>
+<g class="b"><title>postHistory.UserId · 92,119 nulls · at least 62,916 have no name either</title><text class="l" x="262" y="476" text-anchor="end">postHistory.UserId</text><rect class="pa" x="270" y="465" width="32.2" height="14" rx="2"/><text class="v" x="310.2" y="476">6.195% · 92,119</text></g>
+<g class="b"><title>postLinks.RelatedPostId · 2,314 nulls</title><text class="l" x="262" y="500" text-anchor="end">postLinks.RelatedPostId</text><rect class="pa" x="270" y="489" width="11.6" height="14" rx="2"/><text class="v" x="289.6" y="500">2.226% · 2,314</text></g>
+<g class="b"><title>comments.UserId · 12,775 nulls · 12,782 rows carry a display name instead</title><text class="l" x="262" y="524" text-anchor="end">comments.UserId</text><rect class="pa" x="270" y="513" width="8.4" height="14" rx="2"/><text class="v" x="286.4" y="524">1.608% · 12,775</text></g>
+<g class="b"><title>posts.OwnerUserId · 6,014 nulls</title><text class="l" x="262" y="548" text-anchor="end">posts.OwnerUserId</text><rect class="pa" x="270" y="537" width="7.5" height="14" rx="2"/><text class="v" x="285.5" y="548">1.446% · 6,014</text></g>
+<g class="b"><title>posts.Body · 536 nulls</title><text class="l" x="262" y="572" text-anchor="end">posts.Body</text><rect class="ux" x="270" y="561" width="2" height="14"/><text class="v" x="280" y="572">0.129% · 536</text></g>
+<g class="b"><title>users.DisplayName · 23 nulls</title><text class="l" x="262" y="596" text-anchor="end">users.DisplayName</text><rect class="ux" x="270" y="585" width="2" height="14"/><text class="v" x="280" y="596">0.007% · 23</text></g>
+<g class="b"><title>users.AccountId · 16 nulls · stored as DOUBLE</title><text class="l" x="262" y="620" text-anchor="end">users.AccountId</text><rect class="ux" x="270" y="609" width="2" height="14"/><text class="v" x="280" y="620">0.005% · 16</text></g>
+
+<text class="s" x="24" y="680">Kinds follow PR-001 §4. "parent absent?" and "unexplained" are hypotheses tested in step 1.3 (V28, A1, A2, A7).</text>
+<text class="s" x="24" y="698">Source: runs/step_1_1/column_inventory.csv (run 1.1b). Values are counts of null cells divided by table rows.</text>
+</svg>

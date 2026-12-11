@@ -1,0 +1,68 @@
+check_id,kind,description,expected,observed,status
+SRC-01,HARD,pinned revision resolves to itself,21d7284df2a9621c71f21bc4a1a30b7e8effb8dd,21d7284df2a9621c71f21bc4a1a30b7e8effb8dd,PASS
+SRC-02/db/badges.parquet,HARD,remote size+sha256 equal recorded values,14d750378706,14d750378706,PASS
+SRC-02/db/comments.parquet,HARD,remote size+sha256 equal recorded values,a31d0e7faf17,a31d0e7faf17,PASS
+SRC-02/db/postHistory.parquet,HARD,remote size+sha256 equal recorded values,ceb2680328d3,ceb2680328d3,PASS
+SRC-02/db/postLinks.parquet,HARD,remote size+sha256 equal recorded values,a3b6f7fcd521,a3b6f7fcd521,PASS
+SRC-02/db/posts.parquet,HARD,remote size+sha256 equal recorded values,a49e3c5e55e4,a49e3c5e55e4,PASS
+SRC-02/db/users.parquet,HARD,remote size+sha256 equal recorded values,6326edcecdc0,6326edcecdc0,PASS
+SRC-02/db/votes.parquet,HARD,remote size+sha256 equal recorded values,f2f90de004bf,f2f90de004bf,PASS
+SRC-02/user-engagement/train.parquet,HARD,remote size+sha256 equal recorded values,ed0c58e472dd,ed0c58e472dd,PASS
+SRC-02/user-engagement/val.parquet,HARD,remote size+sha256 equal recorded values,b637e88ae1ef,b637e88ae1ef,PASS
+SRC-02/user-engagement/test.parquet,HARD,remote size+sha256 equal recorded values,35489c874bcb,35489c874bcb,PASS
+SRC-03/rel-stack/manifest.yaml,HARD,downloaded file equals recorded size+sha256,854 154ff5950daf9a283ead0654abf24f6e72bd705cce1aeea7b7647f25613772e8,854 154ff5950daf9a283ead0654abf24f6e72bd705cce1aeea7b7647f25613772e8,PASS
+SRC-03/rel-stack/tasks/user-engagement/manifest.yaml,HARD,downloaded file equals recorded size+sha256,1661 d61c77e61ea4cb47c517ad8b399d0a16921e33e564add0e1ab249342367901c0,1661 d61c77e61ea4cb47c517ad8b399d0a16921e33e564add0e1ab249342367901c0,PASS
+SRC-04/STATS/databases.parquet,HARD,downloaded file equals recorded size+sha256,12764 8bc52747fbff1ff48171464082d2235fde876be42aae8dbc4c6fda10888b70e6,12764 8bc52747fbff1ff48171464082d2235fde876be42aae8dbc4c6fda10888b70e6,PASS
+SRC-04/STATS/tasks.parquet,HARD,downloaded file equals recorded size+sha256,17713 5e4ec27874d2a6c2d7cbba1e5127df4a23bdf29ce9e321824eda1f683a42b5e4,17713 5e4ec27874d2a6c2d7cbba1e5127df4a23bdf29ce9e321824eda1f683a42b5e4,PASS
+SCH-00,HARD,files in db/ are exactly the manifest tables,"['badges', 'comments', 'postHistory', 'postLinks', 'posts', 'users', 'votes']","['badges', 'comments', 'postHistory', 'postLinks', 'posts', 'users', 'votes']",PASS
+SCH-01/badges,HARD,pkey Id present,True,True,PASS
+SCH-02/badges,HARD,time_col Date present,True,True,PASS
+SCH-03/badges.UserId,HARD,"FK column present, target users declared",True,True,PASS
+SCH-01/votes,HARD,pkey Id present,True,True,PASS
+SCH-02/votes,HARD,time_col CreationDate present,True,True,PASS
+SCH-03/votes.PostId,HARD,"FK column present, target posts declared",True,True,PASS
+SCH-03/votes.UserId,HARD,"FK column present, target users declared",True,True,PASS
+SCH-01/users,HARD,pkey Id present,True,True,PASS
+SCH-02/users,HARD,time_col CreationDate present,True,True,PASS
+SCH-01/comments,HARD,pkey Id present,True,True,PASS
+SCH-02/comments,HARD,time_col CreationDate present,True,True,PASS
+SCH-03/comments.UserId,HARD,"FK column present, target users declared",True,True,PASS
+SCH-03/comments.PostId,HARD,"FK column present, target posts declared",True,True,PASS
+SCH-01/posts,HARD,pkey Id present,True,True,PASS
+SCH-02/posts,HARD,time_col CreationDate present,True,True,PASS
+SCH-03/posts.OwnerUserId,HARD,"FK column present, target users declared",True,True,PASS
+SCH-03/posts.ParentId,HARD,"FK column present, target posts declared",True,True,PASS
+SCH-01/postLinks,HARD,pkey Id present,True,True,PASS
+SCH-02/postLinks,HARD,time_col CreationDate present,True,True,PASS
+SCH-03/postLinks.PostId,HARD,"FK column present, target posts declared",True,True,PASS
+SCH-03/postLinks.RelatedPostId,HARD,"FK column present, target posts declared",True,True,PASS
+SCH-01/postHistory,HARD,pkey Id present,True,True,PASS
+SCH-02/postHistory,HARD,time_col CreationDate present,True,True,PASS
+SCH-03/postHistory.PostId,HARD,"FK column present, target posts declared",True,True,PASS
+SCH-03/postHistory.UserId,HARD,"FK column present, target users declared",True,True,PASS
+TSK-01/train,HARD,"has required columns ['OwnerUserId', 'contribution', 'timestamp']","['OwnerUserId', 'contribution', 'timestamp']","['OwnerUserId', 'contribution', 'timestamp']",PASS
+TSK-01/val,HARD,"has required columns ['OwnerUserId', 'contribution', 'timestamp']","['OwnerUserId', 'contribution', 'timestamp']","['OwnerUserId', 'contribution', 'timestamp']",PASS
+TSK-01/test,HARD,"has required columns ['OwnerUserId', 'timestamp']","['OwnerUserId', 'timestamp']","['OwnerUserId', 'contribution', 'timestamp']",PASS
+CLM-01/badges,CLAIM,rows about 591K (schema.svg),591K,590833,PASS
+CLM-01/users,CLAIM,rows about 334K (schema.svg),334K,333784,PASS
+CLM-01/votes,CLAIM,rows about 2M (schema.svg),2M,1673836,PASS
+CLM-01/posts,CLAIM,rows about 416K (schema.svg),416K,415913,PASS
+CLM-01/comments,CLAIM,rows about 795K (schema.svg),795K,794597,PASS
+CLM-01/postLinks,CLAIM,rows about 104K (schema.svg),104K,103969,PASS
+CLM-01/postHistory,CLAIM,rows about 1M (schema.svg),1M,1486886,PASS
+CLM-02/users,CLAIM,"rows = 1,632,410 (kit HYPOTHESIS.MD)",1632410,333784,MISMATCH
+CLM-02/posts,CLAIM,"rows = 2,123,540 (kit HYPOTHESIS.MD)",2123540,415913,MISMATCH
+CLM-02/comments,CLAIM,"rows = 1,245,390 (kit HYPOTHESIS.MD)",1245390,794597,MISMATCH
+CLM-02/votes,CLAIM,"rows = 320,102 (kit HYPOTHESIS.MD)",320102,1673836,MISMATCH
+CLM-02/badges,CLAIM,"rows = 54,230 (kit HYPOTHESIS.MD)",54230,590833,MISMATCH
+CLM-02/postHistory,CLAIM,"rows = 12,410 (kit HYPOTHESIS.MD)",12410,1486886,MISMATCH
+CLM-02/postLinks,CLAIM,"rows = 11,736 (kit HYPOTHESIS.MD)",11736,103969,MISMATCH
+CLM-03,CLAIM,"total rows = 5,399,818 (HF catalogue, per E-P_01 dossier)",5399818,5399818,PASS
+CLM-04,CLAIM,"total columns = 50 (HF catalogue, schema.svg)",50,50,PASS
+CLM-05/badges,CLAIM,column names as in schema.svg,"['Class', 'Date', 'Id', 'Name', 'TagBased', 'UserId']","['Class', 'Date', 'Id', 'Name', 'TagBased', 'UserId']",PASS
+CLM-05/users,CLAIM,column names as in schema.svg,"['AboutMe', 'AccountId', 'CreationDate', 'DisplayName', 'Id', 'Location', 'WebsiteUrl']","['AboutMe', 'AccountId', 'CreationDate', 'DisplayName', 'Id', 'Location', 'WebsiteUrl']",PASS
+CLM-05/votes,CLAIM,column names as in schema.svg,"['CreationDate', 'Id', 'PostId', 'UserId', 'VoteTypeId']","['CreationDate', 'Id', 'PostId', 'UserId', 'VoteTypeId']",PASS
+CLM-05/posts,CLAIM,column names as in schema.svg,"['Body', 'ContentLicense', 'CreationDate', 'Id', 'OwnerDisplayName', 'OwnerUserId', 'ParentId', 'PostTypeId', 'Tags', 'Title']","['Body', 'ContentLicense', 'CreationDate', 'Id', 'OwnerDisplayName', 'OwnerUserId', 'ParentId', 'PostTypeId', 'Tags', 'Title']",PASS
+CLM-05/comments,CLAIM,column names as in schema.svg,"['ContentLicense', 'CreationDate', 'Id', 'PostId', 'Text', 'UserDisplayName', 'UserId']","['ContentLicense', 'CreationDate', 'Id', 'PostId', 'Text', 'UserDisplayName', 'UserId']",PASS
+CLM-05/postLinks,CLAIM,column names as in schema.svg,"['CreationDate', 'Id', 'LinkTypeId', 'PostId', 'RelatedPostId']","['CreationDate', 'Id', 'LinkTypeId', 'PostId', 'RelatedPostId']",PASS
+CLM-05/postHistory,CLAIM,column names as in schema.svg,"['Comment', 'ContentLicense', 'CreationDate', 'Id', 'PostHistoryTypeId', 'PostId', 'RevisionGUID', 'Text', 'UserDisplayName', 'UserId']","['Comment', 'ContentLicense', 'CreationDate', 'Id', 'PostHistoryTypeId', 'PostId', 'RevisionGUID', 'Text', 'UserDisplayName', 'UserId']",PASS

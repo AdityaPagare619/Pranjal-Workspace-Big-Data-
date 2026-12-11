@@ -1,0 +1,8 @@
+table,path,file_bytes,num_rows,row_groups,num_columns,pkey,time_col,fkeys,created_by
+badges,rel-stack/db/badges.parquet,9578357,590833,1,6,Id,Date,UserId->users,parquet-cpp-arrow version 22.0.0
+votes,rel-stack/db/votes.parquet,13593311,1673836,2,5,Id,CreationDate,PostId->posts; UserId->users,parquet-cpp-arrow version 22.0.0
+users,rel-stack/db/users.parquet,20422011,333784,2,7,Id,CreationDate,,parquet-cpp-arrow version 22.0.0
+comments,rel-stack/db/comments.parquet,127191660,794597,1,7,Id,CreationDate,UserId->users; PostId->posts,parquet-cpp-arrow version 22.0.0
+posts,rel-stack/db/posts.parquet,311060383,415913,1,10,Id,CreationDate,OwnerUserId->users; ParentId->posts,parquet-cpp-arrow version 22.0.0
+postLinks,rel-stack/db/postLinks.parquet,2307604,103969,1,5,Id,CreationDate,PostId->posts; RelatedPostId->posts,parquet-cpp-arrow version 22.0.0
+postHistory,rel-stack/db/postHistory.parquet,559529290,1486886,2,10,Id,CreationDate,PostId->posts; UserId->users,parquet-cpp-arrow version 22.0.0

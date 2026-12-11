@@ -1,0 +1,14 @@
+table,key,value_bytes
+badges,pandas,810
+badges,ARROW:schema,1664
+votes,pandas,726
+votes,ARROW:schema,1504
+users,ARROW:schema,576
+comments,pandas,975
+comments,ARROW:schema,1964
+posts,pandas,1326
+posts,ARROW:schema,2648
+postLinks,pandas,740
+postLinks,ARROW:schema,1536
+postHistory,pandas,1344
+postHistory,ARROW:schema,2680

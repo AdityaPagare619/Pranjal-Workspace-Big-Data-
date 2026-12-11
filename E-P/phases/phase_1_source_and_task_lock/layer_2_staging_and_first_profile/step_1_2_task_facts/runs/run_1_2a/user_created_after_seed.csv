@@ -1,0 +1,4 @@
+split,rows,user_created_after_seed,user_created_at_seed
+train,1360850,1613,0
+val,85838,13,0
+test,88137,0,0

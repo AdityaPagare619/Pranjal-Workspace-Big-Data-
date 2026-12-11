@@ -1,0 +1,37 @@
+# Pinned source for E-P (source of truth for every notebook).
+# Sizes and SHA-256 come from the Git LFS pointer files in the local clone (RDL/repo, git HEAD below).
+# A pointer's "oid sha256" is the hash of the exact file bytes at that commit, so these values let Colab
+# prove it reads the same bytes without this laptop downloading anything.
+# The notebooks carry a copy of this block until the repo is on GitHub (then they read this file directly).
+
+dataset:
+  repo_id: stanford-star/relbench-v1
+  repo_type: dataset
+  revision: 21d7284df2a9621c71f21bc4a1a30b7e8effb8dd   # HEAD on 2026-10-16; last rel-stack change ebdd557 (2026-10-05)
+  release: v1
+  database: rel-stack
+  primary_task: user-engagement
+  verification_status: verified       # pending | verified | failed
+  verified_by_run: run 1.1b, 2026-12-10, 44/44 HARD checks pass (phases/phase_1_source_and_task_lock/layer_1_contract_and_source_lock/step_1_1_source_lock_and_inventory/runs/run_1_1b; PR-001 in the same step folder)
+
+files:                                 # bytes, sha256
+  rel-stack/db/badges.parquet:      {bytes: 9578357,   sha256: 14d75037870632795cda368fd6516adb1e0fa24fcbdad8e21011f8f81d0c8bb6}
+  rel-stack/db/comments.parquet:    {bytes: 127191660, sha256: a31d0e7faf17298f3eddab6a13463be05ac60a0bc1cdbc84cafc45bdcbf80f94}
+  rel-stack/db/postHistory.parquet: {bytes: 559529290, sha256: ceb2680328d30b2e5ce57572dcc659446556450481fadab4e6384a35979ec8ec}
+  rel-stack/db/postLinks.parquet:   {bytes: 2307604,   sha256: a3b6f7fcd52115004bed2e077a842e3e625c19cec838daed77941990195ce40d}
+  rel-stack/db/posts.parquet:       {bytes: 311060383, sha256: a49e3c5e55e45212230c6ad290bb352930e9a4dc4a3a9882b36121a0566fbd3b}
+  rel-stack/db/users.parquet:       {bytes: 20422011,  sha256: 6326edcecdc02f0364114a12d8ea602b01e9b23798f3a71ca6d884030712e96f}
+  rel-stack/db/votes.parquet:       {bytes: 13593311,  sha256: f2f90de004bfc41f187e8c43dab472e227480914261acf63af7d4c57e06f8e99}
+  rel-stack/tasks/user-engagement/train.parquet: {bytes: 3502266, sha256: ed0c58e472ddb0b57753552252cf60e1ee3876ef6dd09c4381e27912b23fd678}
+  rel-stack/tasks/user-engagement/val.parquet:   {bytes: 525803,  sha256: b637e88ae1ef457c488d2cb09d93dfe05e22313540b0f6f7db6ddc28aaca7144}
+  rel-stack/tasks/user-engagement/test.parquet:  {bytes: 539918,  sha256: 35489c874bcba4b6b7d4f01fb9db5eb41d9018ed893eabb8db9e0ce45063eeb3}
+
+contract_text:                         # plain files (not LFS); SHA-256 of the committed (LF) bytes
+  # Corrected 2026-12-10: the first values were hashed from the Windows working copy, where
+  # core.autocrlf=true had converted LF to CRLF (899 and 1727 bytes). Colab observed the LF hashes below.
+  rel-stack/manifest.yaml:                       {bytes: 854,  sha256: 154ff5950daf9a283ead0654abf24f6e72bd705cce1aeea7b7647f25613772e8}
+  rel-stack/tasks/user-engagement/manifest.yaml: {bytes: 1661, sha256: d61c77e61ea4cb47c517ad8b399d0a16921e33e564add0e1ab249342367901c0}
+
+reference:                             # small RelBench summary tables (licence, source URL, task metadata)
+  STATS/databases.parquet: {bytes: 12764, sha256: 8bc52747fbff1ff48171464082d2235fde876be42aae8dbc4c6fda10888b70e6}
+  STATS/tasks.parquet:     {bytes: 17713, sha256: 5e4ec27874d2a6c2d7cbba1e5127df4a23bdf29ce9e321824eda1f683a42b5e4}

@@ -1,0 +1,127 @@
+"""Calibrate the instruments before measuring: every check must be able to fail.
+
+Each test plants known defects in a tiny table and runs the production SQL file on it. The result
+must equal exactly what was planted. A check that cannot fail tells us nothing (lesson OD-4, run 1.2a).
+Each test returns (check_id, description, expected, observed); the notebook records them as HARD.
+"""
+import os
+
+import duckdb
+
+from . import rows, sql
+from .stage import digest
+
+
+def _con():
+    con = duckdb.connect()
+    con.execute("SET TimeZone = 'UTC'")
+    return con
+
+
+def _keys(work_dir):
+    # file rows: (Id, time). Planted: a duplicate Id 2 at row 3, a NULL Id at row 4, one time
+    # inversion (Id 2 is dated before Id 1), one nanosecond time, one midnight, two rows after the cutoff.
+    path = os.path.join(work_dir, 'fixture_keys.parquet')
+    _con().execute(f"""COPY (SELECT CAST(a AS BIGINT) AS Id, CAST(b AS TIMESTAMP_NS) AS ts FROM (VALUES
+        (0, '2020-01-01 00:00:00'), (1, '2020-01-03 12:00:00'), (2, '2020-01-02 12:00:00'),
+        (2, '2020-01-04 12:00:00'), (NULL, '2020-01-05 12:00:00.000000123')) AS v(a, b))
+        TO '{path}' (FORMAT PARQUET)""")
+    got = rows(_con(), sql('integrity/keys.sql', table='fixture', path=path, pkey='Id', time_col='ts',
+                           cutoff='2020-01-04'))[0]
+    fields = ['rows', 'null_ids', 'distinct_ids', 'ids_off_row_position', 'time_inversions_in_id_order',
+              'sub_microsecond_times', 'midnight_times', 'rows_after_cutoff']
+    return ('TST-01', 'keys.sql finds a planted duplicate, NULL key, inversion, ns time, midnight and late rows',
+            [5, 1, 3, 2, 1, 1, 1, 2], [got[f] for f in fields])
+
+
+def _fk():
+    # parents 0, 1, 2 dated 2020-01-02. Children: one match, one match dated a day before its parent,
+    # one NULL reference, one reference to a parent that does not exist.
+    con = _con()
+    con.execute("""CREATE TABLE fx_parent AS SELECT CAST(a AS BIGINT) AS Id, CAST(b AS TIMESTAMP) AS t
+                   FROM (VALUES (0, '2020-01-02'), (1, '2020-01-02'), (2, '2020-01-02')) AS v(a, b)""")
+    con.execute("""CREATE TABLE fx_child AS SELECT CAST(a AS BIGINT) AS ref, CAST(b AS TIMESTAMP) AS t
+                   FROM (VALUES (0, '2020-01-03'), (1, '2020-01-01'), (NULL, '2020-01-03'), (9, '2020-01-03')) AS v(a, b)""")
+    got = rows(con, sql('integrity/fk.sql', layer='fixture', child='fx_child', fk='ref', parent='fx_parent',
+                        child_rel='fx_child', parent_rel='fx_parent', parent_pkey='Id', child_time='t', parent_time='t'))[0]
+    fields = ['child_rows', 'null_fk', 'orphans', 'matched', 'child_before_parent',
+              'parents_with_earlier_children', 'max_days_child_before_parent']
+    return ('TST-02', 'fk.sql finds a planted NULL reference, orphan and child dated before its parent',
+            [4, 1, 1, 2, 1, 1, 1], [got[f] for f in fields])
+
+
+def _fanout():
+    # parents 0..3 with 1, 3, 5 and 0 children, plus one child with a NULL reference
+    con = _con()
+    con.execute('CREATE TABLE fx_parent AS SELECT CAST(range AS BIGINT) AS Id FROM range(4)')
+    con.execute("""CREATE TABLE fx_child AS
+                   SELECT CAST(0 AS BIGINT) AS ref FROM range(1) UNION ALL SELECT 1 FROM range(3)
+                   UNION ALL SELECT 2 FROM range(5) UNION ALL SELECT NULL""")
+    got = rows(con, sql('integrity/fanout.sql', child='fx_child', fk='ref', parent='fx_parent',
+                        child_rel='fx_child', parent_rel='fx_parent', parent_pkey='Id'))[0]
+    fields = ['parents', 'parents_with_children', 'children', 'p50', 'max_children']
+    return ('TST-03', 'fanout.sql counts children per parent, ignoring NULL references',
+            [4, 3, 9, 3, 5], [got[f] for f in fields])
+
+
+def _label_tables(con):
+    # seed 2020-01-01; 91 days later is 2020-04-01 00:00:00 (2020 is a leap year)
+    con.execute("""CREATE TABLE users AS SELECT CAST(a AS BIGINT) AS Id, TIMESTAMP '2019-01-01' AS CreationDate
+                   FROM (VALUES (-1), (0), (1), (2), (3), (4)) AS v(a)""")
+    con.execute("""CREATE TABLE posts AS SELECT CAST(a AS BIGINT) AS Id, CAST(b AS BIGINT) AS OwnerUserId,
+                   CAST(c AS TIMESTAMP) AS CreationDate FROM (VALUES
+                   (10, 0, '2020-01-01 00:00:00'),      -- user 0: exactly at the seed, nothing later
+                   (11, -1, '2019-06-01 00:00:00'),     -- user -1: excluded by the manifest filter
+                   (12, 4, '2020-02-01 00:00:00')       -- user 4: only after the seed, not in the population
+                   ) AS v(a, b, c)""")
+    con.execute("""CREATE TABLE comments AS SELECT CAST(a AS BIGINT) AS Id, CAST(b AS BIGINT) AS UserId,
+                   CAST(c AS TIMESTAMP) AS CreationDate FROM (VALUES
+                   (20, 1, '2019-06-01 00:00:00'), (21, 1, '2020-04-01 00:00:00'),           -- user 1: at the window end
+                   (22, 2, '2019-06-01 00:00:00'), (23, 2, '2020-04-01 00:00:00.000001')     -- user 2: 1 microsecond late
+                   ) AS v(a, b, c)""")
+    con.execute("""CREATE TABLE votes AS SELECT CAST(a AS BIGINT) AS Id, CAST(b AS BIGINT) AS UserId,
+                   CAST(c AS TIMESTAMP) AS CreationDate FROM (VALUES
+                   (30, 3, '2019-06-01 00:00:00'),      -- user 3: in the population through a vote
+                   (31, NULL, '2020-02-01 00:00:00')    -- anonymous vote in the window: counts for nobody
+                   ) AS v(a, b, c)""")
+    con.execute("CREATE TABLE timestamps AS SELECT TIMESTAMP '2020-01-01' AS \"timestamp\"")
+
+
+def _labels(label_sql):
+    con = _con()
+    _label_tables(con)
+    query = label_sql.strip().rstrip(';')
+    got = rows(con, f'SELECT OwnerUserId, contribution FROM (\n{query}\n) ORDER BY OwnerUserId')
+    return ('TST-04', 'manifest SQL: population uses <= seed, window is (seed, seed + 91 d], Id -1 and NULL voters excluded',
+            [(0, 0), (1, 1), (2, 0), (3, 0)], [(r['OwnerUserId'], r['contribution']) for r in got])
+
+
+def _population():
+    con = _con()
+    _label_tables(con)
+    got = rows(con, f"SELECT OwnerUserId FROM (\n{sql('task/population.sql', seed='2020-01-01')}\n) ORDER BY 1")
+    return ('TST-05', 'population.sql selects the same users as the manifest SQL',
+            [0, 1, 2, 3], [r['OwnerUserId'] for r in got])
+
+
+def _seeds():
+    con = _con()
+    got = rows(con, sql('task/seeds.sql', val_seed='2020-10-01', days=91,
+                        min_ts="SELECT TIMESTAMP '2020-01-15'") + ' ORDER BY 1')
+    return ('TST-06', 'seeds.sql steps back 91 days from val and stops at the earliest timestamp',
+            ['2020-04-02', '2020-07-02', '2020-10-01'], [r['timestamp'].date().isoformat() for r in got])
+
+
+def _digest():
+    con = _con()
+    a = digest(con, 'SELECT 1 AS x, NULL AS y', ['x', 'y'], 'x')
+    b = digest(con, 'SELECT NULL AS x, 1 AS y', ['x', 'y'], 'x')
+    same = digest(con, 'SELECT 1 AS x, NULL AS y', ['x', 'y'], 'x')
+    return ('TST-07', 'content digest separates (1, NULL) from (NULL, 1) and repeats for equal rows',
+            [False, True], [a == b, a == same])
+
+
+def run(work_dir, label_sql):
+    """All calibration tests. label_sql is the manifest SQL with its timedelta filled in."""
+    os.makedirs(work_dir, exist_ok=True)
+    return [_keys(work_dir), _fk(), _fanout(), _labels(label_sql), _population(), _seeds(), _digest()]

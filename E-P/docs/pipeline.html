@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-P Engineering Console · rel-stack · user-engagement</title>
+<link rel="stylesheet" href="dashboard/app.css">
+<!-- Content lives in dashboard/data.js; rendering in dashboard/app.js. Edit the data file, not this page. -->
+</head>
+<body>
+<a class="skip" href="#panel">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">E-P</span>
+      <div><h1 id="app-title">E-P Engineering Console</h1><p id="app-sub"></p></div>
+    </div>
+    <div class="chips" id="app-chips"></div>
+  </div>
+  <nav class="wrap tabs" id="tabs" role="tablist" aria-label="Console sections"></nav>
+</header>
+<main class="wrap">
+  <section id="panel" role="tabpanel" tabindex="-1" aria-live="polite"></section>
+  <noscript><div class="empty">This console needs JavaScript. Without it, read <a href="../WORKFLOW.md">the workflow</a>, <a href="ep_objectives_positioning_v1.md">the objectives</a>, <a href="../phases/phase_1_source_and_task_lock/layer_1_contract_and_source_lock/step_1_1_source_lock_and_inventory/PR-001_step-1.1_source-lock-and-inventory.md">PR-001</a> and <a href="../phases/phase_1_source_and_task_lock/layer_2_staging_and_first_profile/step_1_2_task_facts/PR-002_step-1.2_task-facts.md">PR-002</a>.</div></noscript>
+</main>
+<footer class="wrap foot">Every number on this page comes from a run under <code>runs/</code> or a cited source. Maintain <code>docs/dashboard/data.js</code> when a step closes.</footer>
+<script src="dashboard/data.js"></script>
+<script src="dashboard/app.js"></script>
+</body>
+</html>

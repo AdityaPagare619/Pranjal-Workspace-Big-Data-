@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="t d">
+<title id="t">Storage map: compressed bytes by column (step 1.1, run 1.1b)</title>
+<desc id="d">Text columns hold 92.4 percent of the 995.3 MB; keys, times and codes hold 7.6 percent. Bars show the ten heaviest columns and the remaining forty.</desc>
+<style>
+  .h{font:700 18px system-ui,Segoe UI,Arial,sans-serif;fill:#16202b}
+  .s{font:400 12px system-ui,Segoe UI,Arial,sans-serif;fill:#5c6b7a}
+  .l{font:400 12px system-ui,Segoe UI,Arial,sans-serif;fill:#16202b}
+  .v{font:400 11px system-ui,Segoe UI,Arial,sans-serif;fill:#5c6b7a}
+  .w{font:600 12px system-ui,Segoe UI,Arial,sans-serif;fill:#fff}
+  .tx{fill:#1d4f91}.sc{fill:#0f766e}
+  .b:hover rect{opacity:.75}
+</style>
+<text class="h" x="40" y="32">Where the 995 MB lives</text>
+<text class="s" x="40" y="52">Compressed bytes per column from parquet footers · column projection lets Phase 1 skip the text</text>
+
+<g class="b"><title>Text (VARCHAR) columns: 920.0 MB, 92.4% of all bytes</title><rect class="tx" x="40" y="72" width="813.1" height="30" rx="3"/><text class="w" x="52" y="92">text columns · 920.0 MB · 92.4%</text></g>
+<g class="b"><title>Keys, times, codes, booleans and AccountId: 75.3 MB, 7.6%</title><rect class="sc" x="853.1" y="72" width="66.9" height="30" rx="3"/></g>
+<text class="v" x="920" y="120" text-anchor="end">keys · times · codes · 75.3 MB · 7.6%: everything Phase 1 needs</text>
+
+<g class="b"><title>postHistory.Text · 469.22 MB · 47.1% of all bytes</title><text class="l" x="300" y="190" text-anchor="end">postHistory.Text</text><rect class="tx" x="310" y="178" width="560" height="16" rx="2"/><text class="v" x="878" y="190">469.2 MB</text></g>
+<g class="b"><title>posts.Body · 277.70 MB · 27.9%</title><text class="l" x="300" y="220" text-anchor="end">posts.Body</text><rect class="tx" x="310" y="208" width="331.4" height="16" rx="2"/><text class="v" x="649.4" y="220">277.7 MB</text></g>
+<g class="b"><title>comments.Text · 107.46 MB · 10.8%</title><text class="l" x="300" y="250" text-anchor="end">comments.Text</text><rect class="tx" x="310" y="238" width="128.2" height="16" rx="2"/><text class="v" x="446.2" y="250">107.5 MB</text></g>
+<g class="b"><title>postHistory.RevisionGUID · 35.58 MB · 3.6%</title><text class="l" x="300" y="280" text-anchor="end">postHistory.RevisionGUID</text><rect class="tx" x="310" y="268" width="42.5" height="16" rx="2"/><text class="v" x="360.5" y="280">35.6 MB</text></g>
+<g class="b"><title>postHistory.CreationDate · 8.39 MB</title><text class="l" x="300" y="310" text-anchor="end">postHistory.CreationDate</text><rect class="sc" x="310" y="298" width="10" height="16" rx="2"/><text class="v" x="328" y="310">8.4 MB</text></g>
+<g class="b"><title>posts.Title · 7.75 MB</title><text class="l" x="300" y="340" text-anchor="end">posts.Title</text><rect class="tx" x="310" y="328" width="9.2" height="16" rx="2"/><text class="v" x="327.2" y="340">7.8 MB</text></g>
+<g class="b"><title>users.AboutMe · 7.48 MB</title><text class="l" x="300" y="370" text-anchor="end">users.AboutMe</text><rect class="tx" x="310" y="358" width="8.9" height="16" rx="2"/><text class="v" x="326.9" y="370">7.5 MB</text></g>
+<g class="b"><title>votes.Id · 6.92 MB</title><text class="l" x="300" y="400" text-anchor="end">votes.Id</text><rect class="sc" x="310" y="388" width="8.3" height="16" rx="2"/><text class="v" x="326.3" y="400">6.9 MB</text></g>
+<g class="b"><title>comments.CreationDate · 6.35 MB</title><text class="l" x="300" y="430" text-anchor="end">comments.CreationDate</text><rect class="sc" x="310" y="418" width="7.6" height="16" rx="2"/><text class="v" x="325.6" y="430">6.4 MB</text></g>
+<g class="b"><title>postHistory.Id · 6.21 MB</title><text class="l" x="300" y="460" text-anchor="end">postHistory.Id</text><rect class="sc" x="310" y="448" width="7.4" height="16" rx="2"/><text class="v" x="325.4" y="460">6.2 MB</text></g>
+<g class="b"><title>Remaining 40 columns · 62.2 MB = 47.4 MB keys/times/codes + 14.8 MB text</title><text class="l" x="300" y="490" text-anchor="end">other 40 columns</text><rect class="sc" x="310" y="478" width="56.6" height="16" rx="2"/><rect class="tx" x="366.6" y="478" width="17.7" height="16" rx="2"/><text class="v" x="392.3" y="490">62.2 MB (47.4 structured + 14.8 text)</text></g>
+
+<g transform="translate(560,300)">
+  <rect class="tx" x="0" y="0" width="10" height="10"/><text class="v" x="16" y="9">text column</text>
+  <rect class="sc" x="110" y="0" width="10" height="10"/><text class="v" x="126" y="9">key, time, code, boolean</text>
+</g>
+
+<text class="s" x="40" y="530">Source: runs/step_1_1/column_inventory.csv (run 1.1b). MB = 1,048,576 bytes; values rounded to 0.1 MB.</text>
+</svg>

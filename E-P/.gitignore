@@ -1,0 +1,13 @@
+# secrets
+.env
+.env.*
+
+# data and heavy artefacts never enter git (they live on Hugging Face / Colab / Drive)
+data/
+artifacts/
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# notebook noise
+.ipynb_checkpoints/

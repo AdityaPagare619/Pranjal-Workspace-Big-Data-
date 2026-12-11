@@ -1,0 +1,2 @@
+database,task,task_type,description,kind,num_rows_train,num_rows_val,num_rows_test,num_unique_entities,pct_train_test_entity_overlap,num_dst_entities,metric,entity_table,entity_col,src_entity_table,src_entity_col,dst_entity_table,dst_entity_col,target_col,time_col,timedelta,num_eval_timestamps,eval_k
+rel-stack,user-engagement,binary_classification,Predict if a user will make any votes/posts/comments in the next 2 years.,forecast,1360850,85838,88137,88137,97.39,,roc_auc,users,OwnerUserId,,,,,contribution,timestamp,91 days,1,

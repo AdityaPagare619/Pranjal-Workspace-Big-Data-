@@ -1,0 +1,34 @@
+check_id,kind,description,expected,observed,status
+SRC-05/train.parquet,HARD,downloaded task file equals recorded size+sha256,3502266 ed0c58e472ddb0b57753552252cf60e1ee3876ef6dd09c4381e27912b23fd678,3502266 ed0c58e472ddb0b57753552252cf60e1ee3876ef6dd09c4381e27912b23fd678,PASS
+SRC-05/val.parquet,HARD,downloaded task file equals recorded size+sha256,525803 b637e88ae1ef457c488d2cb09d93dfe05e22313540b0f6f7db6ddc28aaca7144,525803 b637e88ae1ef457c488d2cb09d93dfe05e22313540b0f6f7db6ddc28aaca7144,PASS
+D3-01,HARD,test relation holds only the two key columns (no label loaded),"['OwnerUserId', 'timestamp']","['OwnerUserId', 'timestamp']",PASS
+USR-00,HARD,users rows equal the run 1.1b inventory,333784,333784,PASS
+USR-01,HARD,users.Id is non-null and unique (our joins rely on it),"333784 distinct, 0 null","333784 distinct, 0 null",PASS
+TSK-02/train,HARD,row count equals the run 1.1b inventory,1360850,1360850,PASS
+TSK-03/train,HARD,"no null user, seed or (train/val) label",0,0,PASS
+TSK-04/train,HARD,"(OwnerUserId, timestamp) is unique",0,0,PASS
+TSK-05/train,HARD,every OwnerUserId exists in users.Id (NOT EXISTS),0,0,PASS
+TSK-02/val,HARD,row count equals the run 1.1b inventory,85838,85838,PASS
+TSK-03/val,HARD,"no null user, seed or (train/val) label",0,0,PASS
+TSK-04/val,HARD,"(OwnerUserId, timestamp) is unique",0,0,PASS
+TSK-05/val,HARD,every OwnerUserId exists in users.Id (NOT EXISTS),0,0,PASS
+TSK-02/test,HARD,row count equals the run 1.1b inventory,88137,88137,PASS
+TSK-03/test,HARD,"no null user, seed or (train/val) label",0,0,PASS
+TSK-04/test,HARD,"(OwnerUserId, timestamp) is unique",0,0,PASS
+TSK-05/test,HARD,every OwnerUserId exists in users.Id (NOT EXISTS),0,0,PASS
+TSK-06/train,HARD,labels are only 0 or 1,0,0,PASS
+TSK-06/val,HARD,labels are only 0 or 1,0,0,PASS
+TSK-07/val,HARD,val has exactly one seed: 2020-10-01,"1 seed, 2020-10-01","1 seed(s), 2020-10-01 00:00:00",PASS
+TSK-07/test,HARD,test has exactly one seed: 2021-01-01,"1 seed, 2021-01-01","1 seed(s), 2021-01-01 00:00:00",PASS
+TSK-07/train,HARD,every train seed is before the val seed,< 2020-10-01,2020-07-02 00:00:00,PASS
+CLM-10,CLAIM,train seeds are exactly 91 days apart,91,[91],PASS
+CLM-11,CLAIM,val seed is 91 days after the last train seed,91,91,PASS
+CLM-12,CLAIM,test seed is 92 days after the val seed,92,92,PASS
+CLM-13,CLAIM,last train seed is the val seed minus 91 days,2020-07-02 00:00:00,2020-07-02 00:00:00,PASS
+CLM-14,CLAIM,first train seed is on or after the data start,>= 2009-02-02,2009-04-16 00:00:00,PASS
+CLM-15,CLAIM,no user ever leaves the population between consecutive seeds,0,0,PASS
+CLM-16/train,CLAIM,positives equal the RelBench paper task table,68020,68020,PASS
+CLM-16/val,CLAIM,positives equal the RelBench paper task table,2411,2411,PASS
+CLM-17,CLAIM,share of test users also seen in train equals STATS (97.39%),97.39,94.774,MISMATCH
+CLM-18,CLAIM,every val user is still in the test population,0,0,PASS
+FIG-01,HARD,both figures were written and are non-empty,2,2,PASS
