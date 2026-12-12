@@ -72,3 +72,11 @@ staged_v1_md5:                  # content identity of staging v1 (md5 over every
   task_train: 897e711f42f53558b5a7c506f5be7fec
   task_val: f59e38e1281e3f52a56737b742021f85
   task_test_keys: 610549d2394e82854ff074c771f2dc23
+
+# ---- facts first measured in Colab probes by Pranjal on 2026-12-11 (ad hoc, not yet a run); step 2.1 re-derives them as EXP-q* ----
+probe_pre_account_posts: {2009: 7, 2010: 33, 2011: 357, 2012: 621, 2013: 113, 2014: 156, 2015: 202, 2016: 135, 2017: 161, 2018: 149, 2019: 145, 2020: 192}
+probe_community_posts_by_type: {3: 6, 4: 27, 5: 358, 7: 5}
+probe_rows_sharing_timestamp: {badges: 25258, postHistory: 579573}
+probe_population: {union_users: 88164, test_keys: 88137, matched: 88137}
+probe_null_owner_pct_posts: {2009: 61.11, 2010: 11.07, 2011: 3.94, 2012: 1.8, 2013: 1.26, 2014: 1.22, 2015: 1.28, 2016: 1.61, 2017: 1.2, 2018: 0.98, 2019: 1.2, 2020: 1.37}
+probe_recency_auroc_train_2020_07_02: 0.8673     # one feature, days since last own event; tolerance 0.01 (step 3.1 FEAT-05)

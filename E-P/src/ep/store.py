@@ -14,12 +14,19 @@ TABLES = ['users', 'posts', 'comments', 'votes', 'badges', 'postLinks', 'postHis
 TASK_VIEWS = ['task_train', 'task_val', 'task_test_keys']
 FILES = [f'{t}.parquet' for t in TABLES] + [f'{v}.parquet' for v in TASK_VIEWS]
 TASK_ORDER = '"timestamp", OwnerUserId'
+FEATURE_ORDER = '"uid", "seed"'      # features_* and predictions_* files are keyed by user and seed
+PREDICTION_ORDER = '"entity_key", "prediction_cutoff", "model_id"'    # the shared output contract, CONTRACT section 12
 
 
-def digest(con, query, cols, order):
+def digest(con, query, cols, order, rowwise=False):
     """(rows, md5 of all rows in `order`). NULL is written as a marker, so (1, NULL) differs from (NULL, 1);
-    control characters separate fields and rows, so a value cannot spill into its neighbour."""
+    control characters separate fields and rows, so a value cannot spill into its neighbour.
+    rowwise=True hashes each row first and then the ordered row hashes (48 MB of text for 1.5M rows instead of one
+    string of the whole table): used for wide feature and prediction files. It is a different function, so a
+    rowwise digest is never comparable with a plain one. Staged files keep the plain form (their md5s are in git)."""
     row = " || chr(31) || ".join(f"coalesce(CAST(\"{c}\" AS VARCHAR), '∅')" for c in cols)
+    if rowwise:
+        return con.execute(f"SELECT count(*), md5(string_agg(md5({row}), '' ORDER BY {order})) FROM ({query})").fetchone()
     return con.execute(
         f"SELECT count(*), md5(string_agg({row}, chr(30) ORDER BY {order})) FROM ({query})").fetchone()
 
@@ -34,15 +41,23 @@ def describe_file(con, path):
     query = f"SELECT * FROM read_parquet('{path}')"
     column_types = types(con, query)
     cols = [c for c, _ in column_types]
-    order = TASK_ORDER if name.startswith('task_') else f'"{cols[0]}"'    # the primary key is the first column
-    rows, md5 = digest(con, query, cols, order)
+    if name.startswith('task_'):
+        order = TASK_ORDER
+    elif name.startswith('features_'):
+        order = FEATURE_ORDER
+    elif name.startswith('predictions_'):
+        order = PREDICTION_ORDER
+    else:
+        order = f'"{cols[0]}"'                                        # the primary key is the first column
+    rows, md5 = digest(con, query, cols, order, rowwise=name.startswith(('features_', 'predictions_')))
     return {'bytes': os.path.getsize(path), 'sha256': sha256(path), 'rows': rows, 'md5': md5,
             'columns': [list(x) for x in column_types]}
 
 
-def describe_dir(con, directory):
+def describe_dir(con, directory, names=None):
+    names = names or FILES
     return {name: describe_file(con, os.path.join(directory, name))
-            for name in FILES if os.path.exists(os.path.join(directory, name))}
+            for name in names if os.path.exists(os.path.join(directory, name))}
 
 
 def diff(expected, observed, with_bytes):
@@ -63,20 +78,21 @@ def _manifest(directory):
 
 def verify(con, directory):
     """Re-hash a published version against its own MANIFEST.json. Run at the start of every session."""
-    return diff(_manifest(directory)['files'], describe_dir(con, directory), with_bytes=True)
+    files = _manifest(directory)['files']
+    return diff(files, describe_dir(con, directory, list(files)), with_bytes=True)
 
 
-def publish(con, stage_dir, drive_root, version, meta):
+def publish(con, stage_dir, drive_root, version, meta, area='staging', names=None):
     """Copy the verified local snapshot to Drive as an immutable version.
 
     1. describe the local files; 2. copy to <version>__tmp; 3. describe the copy and require it identical;
     4. write MANIFEST.json; 5. rename to <version>. An existing version is never overwritten: if it holds the
     same content it is kept and re-verified, otherwise the call raises and the version number must be bumped.
     """
-    final = os.path.join(drive_root, 'staging', version)
+    final = os.path.join(drive_root, area, version)
     tmp = final + '__tmp'
     os.makedirs(os.path.dirname(final), exist_ok=True)
-    local = describe_dir(con, stage_dir)
+    local = describe_dir(con, stage_dir, names)
     if os.path.exists(final):
         existing = _manifest(final)
         changed = diff(existing['files'], local, with_bytes=False)
@@ -89,7 +105,7 @@ def publish(con, stage_dir, drive_root, version, meta):
     os.makedirs(tmp)
     for name in local:
         shutil.copy2(os.path.join(stage_dir, name), os.path.join(tmp, name))
-    problems = diff(local, describe_dir(con, tmp), with_bytes=True)
+    problems = diff(local, describe_dir(con, tmp, list(local)), with_bytes=True)
     if problems:
         shutil.rmtree(tmp, ignore_errors=True)
         raise RuntimeError('the Drive copy is not identical to the local snapshot: ' + '; '.join(problems))

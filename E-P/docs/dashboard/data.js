@@ -8,6 +8,13 @@
   var S13 = P1 + 'layer_2_staging_and_first_profile/step_1_3_stage_and_integrity/';
   var L2 = P1 + 'layer_2_staging_and_first_profile/';
   var L3 = '../phases/phase_2_integrity_and_quality/layer_3_schema_and_quality/';
+  var S21 = L3 + 'step_2_1_quality_profile/';
+  var P3 = '../phases/phase_3_analytics_and_features/';
+  var S31 = P3 + 'layer_5_time_safe_features/step_3_1_features_v1/';
+  var S32 = P3 + 'layer_4_eda_and_analytics/step_3_2_activity_eda/';
+  var P4 = '../phases/phase_4_models_and_errors/';
+  var S41 = P4 + 'layer_6_model_ladder/step_4_1_model_ladder/';
+  var S42 = P4 + 'layer_7_error_analysis/step_4_2_error_analysis/';
 
   window.EP_DATA = {
     meta: {
@@ -17,8 +24,8 @@
       task: "user-engagement · 91-day horizon",
       commit: "21d7284d",
       owner: "Pranjal (E-P)",
-      updated: "2026-12-11",
-      now: "Phase 1 passes on the E-P side (gate G0 proposed) · run 1.3a valid · PR-002, PR-003 and ADR-0002…0004 wait for you · layer 3 designed"
+      updated: "2026-12-12",
+      now: "Phase 1 passes on the E-P side · code for layers 3 to 7 written and checked on synthetic fixtures (nothing has run on real data yet) · next: run notebooks 2.1, 3.1, 3.2, 4.1, 4.2 on Colab or Kaggle"
     },
 
     brief: {
@@ -36,25 +43,27 @@
     },
 
     progress: {
-      percent: 25,
-      note: "About 25% by layer count: layers 1 and 2 are run and valid, approvals pending. Layers 5 to 8 hold most of the remaining effort, so the time left is well over 75%.",
+      percent: 30,
+      note: "About 30%: layers 1 and 2 are run and valid. Code for layers 3 to 7 exists and passes synthetic fixtures, but a layer counts as done only after a valid run on real data. Layer 8 (benchmarks, effort, EP-REF audit) is not written.",
       stages: [["1 Frame", "done"], ["2 Lock", "done"], ["3 Stage and validate", "now"], ["4 Analytics", ""], ["5 Features", ""], ["6 Models", ""], ["7 Evaluate", ""], ["8 Operate", ""]]
     },
 
     headlineNumbers: [
       { k: "Source rows", v: "5,399,818" }, { k: "Staged rows (cutoff 2021-01-01)", v: "4,247,264" },
       { k: "Labels reproduced", v: "1,446,688 · 0 differences" }, { k: "Run 1.3a", v: "199/199 HARD · 2 min 54 s" },
-      { k: "Positives train / val", v: "5.00% / 2.81%" }, { k: "Raw → GNN (gap to study)", v: "63.39 → 90.59" }
+      { k: "Positives train / val", v: "5.00% / 2.81%" }, { k: "Raw → GNN (gap to study)", v: "63.39 → 90.59" }, { k: "One feature: days since last event (probe, 1 train seed)", v: "AUROC 0.8673" }
     ],
 
     env: [
       "**Laptop:** author and review only. Nothing heavy runs here.",
-      "**Colab:** the compute environment (2 CPUs, 12.7 GB RAM, 107.6 GB disk). **Kaggle** is the fallback for heavy tuning.",
+      "**Colab:** the compute environment (2 CPUs, 12.7 GB RAM, 107.6 GB disk). **Kaggle** is the fallback for extra compute: the new notebooks detect the platform, take the store from an attached dataset `zfrdl-ep` and the HF token from Kaggle Secrets.",
       "**Drive:** `zfrdl-ep/staging/v1/` (34 MB, immutable, md5 recorded in git); feature tables and models go here later.",
       "**GitHub:** public, inside Aditya's repo `Pranjal-Workspace-Big-Data-`, folder `E-P/`. **Hugging Face:** read-only source at the pinned commit."
     ],
 
     open: [
+      { t: "Run the five new notebooks in order 2.1 → 3.1 → 3.2 → 4.1 → 4.2 (Colab, or Kaggle if Colab is short of compute) and bring back each run zip plus the printed CLAIM mismatches", who: "Pranjal" },
+      { t: "Give the E-A handoff brief and contract addendum v1.1 (Docs/E-A) to Aditya or any agent that works for E-A; ask for his GNN val AUROC and his answers to addendum section 4", who: "Pranjal" },
       { t: "Approve PR-002 (step 1.2) and PR-003 (step 1.3, which also closes 1.4)", who: "Pranjal" },
       { t: "Approve ADR-0002 (pins), ADR-0003 (time) and ADR-0004 (staged snapshot); approve WORKFLOW.md v1", who: "Pranjal" },
       { t: "Send Aditya the shared facts in GATE_G0.md: data runs to 2023 (apply the cutoff), 91 days is proven, Community account in the population, #402 rule", who: "Pranjal" },
@@ -64,6 +73,14 @@
     ],
 
     log: [
+      { when: "2026-12-12", title: "Probe results read · layers 3 to 7 written as five notebooks · E-A handoff written", items: [
+        "**Probes (your Colab, ad hoc, not a run yet):** Q7 is the headline. One feature, days since the user's last own event, gives AUROC **0.8673** on one train seed (2020-07-02). Against the published 63.39 → 90.59 that is about 86% of the gap from a single number, so the question for E-P becomes what the GNN adds beyond recency (residual about 4 points).",
+        "**Two predictions refuted:** posts dated before their owner's account are not a one-off migration (2,271 staged posts, present every year 2009 to 2020), and the NULL-owner share of posts falls over time (61% in 2009 to about 1% from 2012). Badge duplicates are 5.45%, below the 10% I predicted.",
+        "**Written, parsed, not run on real data:** `sql/features/events.sql` (every event gets `known_at`), `ep.features` (61 features in 6 families), `ep.models` (metrics, bootstrap, ladder, shared prediction schema), `ep.quality`, and notebooks 2.1, 3.1, 3.2, 4.1, 4.2.",
+        "**Checked on the laptop with synthetic data only (R18 respected: no dataset, no training):** the 14 instrument fixtures pass on DuckDB 1.3.2; the truncation test (time safety) gives 0 differences and, with a leak injected on purpose, 320, so it can fail; every quality query binds and runs; the model helpers pass unit checks.",
+        "**Hardened before handover:** wide feature files are digested row by row (one 1.5 GB string would not fit), probe-derived expectations are CLAIM not HARD, a truncation seed with no rows now raises, and the notebooks run on Colab or Kaggle.",
+        "**E-A:** `Docs/E-A/E-A_Handoff_Brief.md` and `E-A_Contract_Addendum_v1.1.md` are self-contained, so any agent can work for E-A. No E-A code was written."
+      ] },
       { when: "2026-12-11", title: "Run 1.3a filed and studied · Phase 1 passes on the E-P side", items: [
         "**Run valid:** 249 checks, 199 HARD pass, 48 of 50 CLAIM, 2 min 54 s on a free Colab. All 16 output files equal the SHA-256 in the run's own manifest. Filed under `step_1_3_stage_and_integrity/runs/run_1_3a/`.",
         "**The label is understood exactly:** the manifest SQL at 91 days reproduces all 1,446,688 train and val rows with 0 differences. The same SQL at 730 days differs on 9.1% of rows, all 0 to 1. The test population is rebuilt from keys alone, exactly.",
@@ -129,11 +146,11 @@
     layers: [
       { n: 1, name: "Contract & source lock", status: "done", note: "1.1 done · PR-001 approved" },
       { n: 2, name: "Staging & first profile", status: "now", note: "1.2 and 1.3 run and valid · PR-002 and PR-003 await approval · gate G0 proposed" },
-      { n: 3, name: "Schema & quality", status: "next", note: "designed: LAYER_STUDY.md + quality_rules.yaml (draft) · gate G1" },
-      { n: 4, name: "EDA & analytics", status: "todo", note: "designed around O2" },
-      { n: 5, name: "Time-safe SQL features", status: "todo", note: "gate G2" },
-      { n: 6, name: "Model ladder", status: "todo", note: "EP-RAW · EP-REF · EP-OWN" },
-      { n: 7, name: "Error analysis", status: "todo", note: "gate G3" },
+      { n: 3, name: "Schema & quality", status: "next", note: "notebook 2.1 written · run it · gate G1" },
+      { n: 4, name: "EDA & analytics", status: "next", note: "notebook 3.2 written, runs after 3.1" },
+      { n: 5, name: "Time-safe SQL features", status: "next", note: "notebook 3.1 written · 61 features · gate G2" },
+      { n: 6, name: "Model ladder", status: "next", note: "notebook 4.1 written · EP-RAW to EP-OWN + 3 controls (EP-REF pending the upstream SQL audit)" },
+      { n: 7, name: "Error analysis", status: "next", note: "notebook 4.2 written · gate G3" },
       { n: 8, name: "Benchmarks & effort", status: "todo", note: "gate G4" }
     ],
 
@@ -177,21 +194,37 @@
         q: "Is the dataset and task lock complete?",
         why: ["The seven exit items in the phase contract, checked together. All are met on the E-P side."],
         reads: [], never: [], checks: ["Every register row has a verdict (V01–V28)", "ADR-0001 awaits Aditya; ADR-0002…0004 await Pranjal"], outputs: ["GATE_G0.md closes Phase 1"], feeds: ["Layer 3"], links: [{ t: "GATE_G0.md", h: P1 + "GATE_G0.md" }, { t: "Phase 1 contract", h: P1 + "PHASE_CONTRACT.md" }] },
-      { id: "L3", layer: 3, title: "Quality rules from the constraints, and what is still unmeasured", status: "next",
-        q: "Which anomalies are real, what do they mean, and what rule does each one get?",
-        why: ["Each constraint becomes a rule with a class, a treatment and a SQL test (quality_rules.yaml); the data itself is never edited.", "Population, label or time rules are JOINT with E-A; representation rules stay route-local.", "Still unmeasured: who the pre-account authors are, display-name fallbacks, repeated timestamps, heavy users, NULL owners by year, AccountId."],
-        reads: ["Staged snapshot v1; raw only for source-level audits (text columns)"], never: ["DROP DUPLICATES to hide a join bug"], checks: ["A rule row per anomaly: evidence, before/after counts, test"], outputs: ["quality_rules.yaml · quality report · column profile"], feeds: ["Gate G1", "Layer 5 feature SQL"], links: [{ t: "Layer 3 study", h: L3 + "LAYER_STUDY.md" }, { t: "Rules (draft)", h: "../configs/quality_rules.yaml" }] },
-      { id: "L4", layer: 4, title: "EDA for the ablation families", status: "todo",
-        q: "What does activity look like, with the right denominators?",
-        why: ["The EDA is designed to inform the O2 ablation families, not to decorate.", "Retention by cohort, inter-event gaps, active → dormant → returning transitions, who-answers-whom in SQL."], reads: [], never: ["Charts without a denominator"], checks: ["Unit, window, denominator and censoring stated on every chart"], outputs: ["analytics_report.md"], feeds: ["Feature ideas for layer 5"], links: [] },
-      { id: "L5", layer: 5, title: "Time-safe SQL features", status: "todo",
-        q: "One row per (user, seed), built only from what was knowable before the seed.",
-        why: ["Filter before aggregating; aggregate each child separately; join only tables unique at the grain.", "An entity attribute is usable at seed t only if the entity existed at t (PR-002 §7)."], reads: [], never: ["Labels or future events inside features"], checks: ["Key set equals the task split · boundary fixtures (< seed) · deterministic hashes"], outputs: ["sql/03_features · feature register"], feeds: ["Gate G2"], links: [] },
-      { id: "L6", layer: 6, title: "Model ladder", status: "todo",
-        q: "How strong can a fair conventional model get?",
-        why: ["Dummy → Logistic → RF → EP-RAW → EP-REF → EP-OWN; train-only fitting, validation-only tuning, one test run.", "Calibrate on val: train prevalence 5.00% vs val 2.81%."], reads: [], never: ["Tuning on test"], checks: ["Seeds recorded · AUROC + AUPRC + calibration · paired bootstrap by user"], outputs: ["Experiment register · model cards · predictions in the shared schema"], feeds: ["Gap-closed ratio"], links: [] },
-      { id: "L7", layer: 7, title: "Error analysis", status: "todo",
-        q: "Where does the model fail, and why?", why: ["False positives/negatives by tenure, activity and cohort; ablation by family."], reads: [], never: ["Causal language for importances"], checks: ["Group sizes shown"], outputs: ["Error report"], feeds: ["Gate G3"], links: [] },
+      { id: "L3", layer: 3, title: "Step 2.1 · Quality profile: constraints become measured rules", status: "next",
+        q: "Which anomalies are real, how big, and what rule does each one get?",
+        why: ["Each constraint from layers 1 and 2 gets a number from the staged data and a rule (quality_rules.yaml). The data itself is never edited.", "Facts first seen in your probes are re-derived here as EXP-q checks, so they become run evidence instead of chat.", "Population, label and time rules are JOINT with E-A; representation rules stay route-local."],
+        reads: ["Staged snapshot v1 from the store", "Remote, projected to the needed columns and cut at the cutoff: AccountId NULLs, display-name fallbacks, Title and Tags by post type"], never: ["DROP DUPLICATES to hide a join bug", "Test labels"],
+        checks: ["EXP-q1b (2,271 staged pre-account posts) is HARD; the probe numbers (q1, q2, q4, q5, q6) are CLAIM", "Q-POP: the gap of 27 between event users and test keys equals the 27 orphan post owners (predicted)", "PRF-01: 33 columns profiled"],
+        outputs: ["pre_account_events · community_posts · heavy_users · natural_duplicates · null_owner_by_year · population_check · column_profile · three source audits"], feeds: ["Gate G1", "Feature SQL known_at rule", "quality_rules.yaml status updates"],
+        links: [{ t: "Notebook 2.1", h: S21 + "step_2_1_quality_profile.ipynb" }, { t: "Layer 3 study", h: L3 + "LAYER_STUDY.md" }, { t: "Rules (draft)", h: "../configs/quality_rules.yaml" }, { t: "Constraints", h: "constraints.md" }] },
+      { id: "L4", layer: 4, title: "Step 3.2 · Activity EDA built for the ablation", status: "next",
+        q: "What does activity look like, with the right denominators, and which signals deserve a feature family?",
+        why: ["Charts exist to choose and justify feature families, not to decorate.", "Reads the features table of step 3.1, so it runs after it."], reads: ["features v1 from the store", "staged snapshot v1"], never: ["Charts without a denominator", "Test labels"],
+        checks: ["Unit, window, denominator and censoring stated on every chart"], outputs: ["univariate signal per feature · retention and recency curves · figures drawn by the notebook"], feeds: ["Reading of the ladder in 4.1", "Feature ideas for v2"],
+        links: [{ t: "Notebook 3.2", h: S32 + "step_3_2_activity_eda.ipynb" }] },
+      { id: "L5", layer: 5, title: "Step 3.1 · Point-in-time features v1 (61 features, 6 families)", status: "next",
+        q: "One row per (user, seed), built only from what was knowable before the seed, and proven so.",
+        why: ["Every event carries known_at, the latest time of the rows it depends on. A post is known only once its author's account exists (2,271 staged posts are dated before it), so the account-after-seed flag cannot leak into a feature.", "Families are the rungs of the ablation ladder: user row, recency, shape, feedback, neighbours, context.", "Counts are 0 when nothing happened, days since is NULL when never. Zero and never are different facts."],
+        reads: ["Staged snapshot v1 only"], never: ["Labels inside features", "Anything dated at or after the seed", "meta flags as features"],
+        checks: ["FEAT-04 truncation: tables cut at the seed give identical features, at 4 seeds (proven able to fail: a deliberate leak gave 320 differences)", "FEAT-01 keys equal the shipped task keys · FEAT-05 recency reproduces the probe 0.8673 within 0.01"],
+        outputs: ["features_train/val/test + features_meta on the store (md5 manifest) · feature register · profile"], feeds: ["Gate G2", "Step 4.1"],
+        links: [{ t: "Notebook 3.1", h: S31 + "step_3_1_features_v1.ipynb" }, { t: "Event SQL", h: "../sql/features/events.sql" }] },
+      { id: "L6", layer: 6, title: "Step 4.1 · Model ladder on the validation seed", status: "next",
+        q: "How much of the gap does SQL recover, rung by rung?",
+        why: ["Rungs are cumulative: EP-RAW, + recency, + shape, + feedback, + neighbours, EP-OWN. Controls: Dummy, recency-only (one scalar, no model), Logistic.", "Because one feature already gives about 86% of the published gap, the honest headline is also reported beyond recency.", "Early stopping on an inner temporal hold-out, then a refit. Validation is evaluated once. Test is only scored."],
+        reads: ["features v1 from the store"], never: ["Test labels", "Tuning on validation more than the protocol allows"],
+        checks: ["SAN-01: shuffled labels score 0.50 ± 0.02", "MOD-01..03: two AUROC implementations agree", "LAD-01..04 are CLAIMs written before the run", "PRD-01..03: shared prediction schema, no test labels"],
+        outputs: ["ladder_metrics · paired_differences · gap_closed_provisional · calibration · importance · predictions on the store"], feeds: ["Step 4.2", "Gap-closed ratio (provisional until E-A supplies its GNN)"],
+        links: [{ t: "Notebook 4.1", h: S41 + "step_4_1_model_ladder.ipynb" }] },
+      { id: "L7", layer: 7, title: "Step 4.2 · Error analysis", status: "next",
+        q: "Where does the model fail, and for whom?",
+        why: ["Slices: tenure, activity, Community account, the 1,613 #402 rows, heavy users. Group sizes are shown on every slice."], reads: ["predictions and features from the store"], never: ["Causal language for importances"],
+        checks: ["Group sizes shown · slices defined before looking"], outputs: ["error tables and figures"], feeds: ["Gate G3"],
+        links: [{ t: "Notebook 4.2", h: S42 + "step_4_2_error_analysis.ipynb" }] },
       { id: "L8", layer: 8, title: "Benchmarks & effort", status: "todo",
         q: "What does the conventional route cost, end to end?", why: ["Stage timings, cold vs warm, EXPLAIN ANALYZE, peak RAM, effort log, user-badge reuse, snapshot refresh."], reads: [], never: ["Vendor numbers as our evidence"], checks: ["Growth curves measured, not extrapolated"], outputs: ["Benchmark report"], feeds: ["Gate G4"], links: [] }
     ],
@@ -247,14 +280,21 @@
       { id: "F31", text: "The cutoff leaves 96 dangling references (comments.PostId 5, posts.OwnerUserId 27, votes.PostId 64); RelBench's loader nulls them, staging keeps them", status: "done", tag: "K5" },
       { id: "F32", text: "Only bounty-start votes carry a voter (5,182 staged); vote type 5 does not exist", status: "done", tag: "L3" },
       { id: "F33", text: "The Community account (Id 0) is in the task population: 42 rows, 39 of 40 train rows positive; the manifest filter id != -1 matches nobody", status: "open", tag: "JOINT-1" },
-      { id: "F34", text: "Events precede accounts: 2,730 posts (up to 10.7 years), 5,159 postHistory rows, 219 comments. Origin of that content is a hypothesis", status: "open", tag: "layer 3" },
+      { id: "F34", text: "Events precede accounts: 2,730 source posts (2,271 staged), up to 10.7 years, 5,159 postHistory rows, 219 comments. Not a one-off migration: it happens every year 2009 to 2020 (F43). Likely posts made before registration and attached later [hypothesis]", status: "open", tag: "layer 3" },
       { id: "F35", text: "The 91-day horizon is proven by exact reproduction and a failing 730-day control", status: "done", tag: "L2" },
       { id: "F36", text: "The test population is reproduced exactly from keys, with no test label window computed", status: "done", tag: "L5" },
       { id: "F37", text: "Fan-out has heavy tails: one user holds 40,851 comments (6.7% of all attributable comments), one 69,917 postHistory rows", status: "done", tag: "K7" },
       { id: "F38", text: "The first postHistory revisions duplicate post creation (type 2 count = staged posts)", status: "done", tag: "G2" },
       { id: "F39", text: "'Votes dated before their post' (28.7%) is a midnight artefact: the largest gap is 0 days", status: "done", tag: "T2" },
       { id: "F40", text: "Footer statistics are exact: a full scan reproduces all 33 null counts", status: "done", tag: "1.3" },
-      { id: "F41", text: "The notebook's runtime guess (10–15 min) was 4× too high: 2 min 54 s", status: "done", tag: "P1" }
+      { id: "F41", text: "The notebook's runtime guess (10–15 min) was 4× too high: 2 min 54 s", status: "done", tag: "P1" },
+      { id: "F42", text: "One feature, days since the user's last own event, gives AUROC 0.8673 on one train seed (probe, ad hoc). About 86% of the published raw-to-GNN gap [63.39 → 90.59, different seeds and split]. Reframes the study: what the GNN adds beyond recency. Step 3.1 FEAT-05 re-measures it", status: "open", tag: "probe Q7 · provisional" },
+      { id: "F43", text: "2,271 staged posts are dated before their owner's account, in every year 2009 to 2020 (7 in 2009, 621 in 2012, 192 in 2020; mean gap 12 to 222 days, 970 in 2009). My prediction 'mostly pre-launch' was refuted", status: "done", tag: "probe Q1 · step 2.1 EXP-q1" },
+      { id: "F44", text: "The Community account has 396 posts: 358 tag wikis (type 5), 27 type 4, 6 type 3, 5 type 7, spread over 2011 to 2020. Prediction confirmed", status: "done", tag: "probe Q2 · step 2.1 EXP-q2" },
+      { id: "F45", text: "Heavy users: the NULL group is a deleted-accounts bucket (3,824 active days), user 0 has 3,323 active days and up to 11,465 events in a day (the 69,917 postHistory rows: a system account), user 668 averages 17 events a day over 3,502 days. Others are human (4.5 to 13 a day)", status: "done", tag: "probe Q3" },
+      { id: "F46", text: "Natural duplicates: 25,258 badges (5.45%) share (user, time), below the 10% I predicted; 579,573 postHistory rows (49.31%) share (post, user, time). Edits are counted once per (post, user, time)", status: "done", tag: "probe Q4 · EXP-q4" },
+      { id: "F47", text: "Event users number 88,164 against 88,137 test keys; the gap of 27 equals the 27 orphan post owners (inferred, step 2.1 Q-POP verifies it)", status: "open", tag: "probe Q5" },
+      { id: "F48", text: "The NULL-owner share of posts falls over time: 61.1% (2009), 11.1% (2010), 3.9% (2011), then 1.0 to 1.8% from 2012. My prediction 'rises' was refuted", status: "done", tag: "probe Q6 · EXP-q6" }
     ],
 
     anomalies: [
@@ -262,10 +302,10 @@
       { id: "A6", obs: "Title and Tags are NULL on the same 206,192 posts", hyp: "both exist only on questions (needs the text columns)", step: "layer 3 audit" },
       { id: "A9", obs: "12,782 commenter names vs 12,775 NULL UserId", hyp: "the name is the fallback for deleted users; why 7 more?", step: "layer 3 audit" },
       { id: "A10", obs: "92,119 postHistory rows with no user", hyp: "system or Community events; how many also have no name?", step: "layer 3 audit" },
-      { id: "A13", obs: "repeated exact timestamps in postHistory and badges", hyp: "multi-row revisions; batch awards (inflate event counts)", step: "layer 3" },
-      { id: "A20", obs: "the Community account is in the task population", hyp: "an always-active pseudo-user; what are its 396 posts?", step: "layer 3" },
-      { id: "A21", obs: "who are the 306 train users whose posts predate their account", hyp: "migrated pre-launch content, or merged accounts: split by date relative to 2010-07-19", step: "layer 3" },
-      { id: "A22", obs: "one user holds 40,851 comments, another 69,917 postHistory rows", hyp: "power users or a bot; check burst rates", step: "layer 3" },
+      { id: "A13", obs: "repeated exact timestamps in postHistory and badges", hyp: "MEASURED: 49.31% of postHistory rows and 5.45% of badges share a timestamp; edits are deduplicated per (post, user, time)", step: "done (probe Q4)" },
+      { id: "A20", obs: "the Community account is in the task population", hyp: "RESOLVED (what): its 396 posts are 358 tag wikis and 38 other system posts; flag it, report with and without", step: "done (probe Q2)" },
+      { id: "A21", obs: "who are the 306 train users whose posts predate their account", hyp: "REFUTED: not pre-launch only, it recurs every year to 2020; probably posts made before registration and attached later", step: "step 2.1" },
+      { id: "A22", obs: "one user holds 40,851 comments, another 69,917 postHistory rows", hyp: "RESOLVED: the 69,917 belong to user 0 (system account, up to 11,465 events a day)", step: "done (probe Q3)" },
       { id: "A3", obs: "votes.UserId 99.6% null", hyp: "RESOLVED: only bounty-start votes carry a voter", step: "done (1.3a)" },
       { id: "A4", obs: "votes.PostId 8.6% null", hyp: "RESOLVED: 0 orphans, so NULL = parent absent", step: "done (1.3a)" },
       { id: "A12", obs: "votes.CreationDate 0.034 bytes/row", hyp: "RESOLVED: every vote is at midnight", step: "done (1.3a)" },
@@ -306,6 +346,8 @@
       { t: "Verification register", h: "verification_register.md", g: "Knowledge" },
       { t: "Layer 2 study", h: L2 + "LAYER_STUDY.md", g: "Knowledge" },
       { t: "Layer 3 study", h: L3 + "LAYER_STUDY.md", g: "Knowledge" },
+      { t: "E-A handoff brief (any agent)", h: "../../Docs/E-A/E-A_Handoff_Brief.md", g: "Direction" },
+      { t: "E-A contract addendum v1.1", h: "../../Docs/E-A/E-A_Contract_Addendum_v1.1.md", g: "Direction" },
       { t: "PR-001 · step 1.1", h: S11 + "PR-001_step-1.1_source-lock-and-inventory.md", g: "Evidence" },
       { t: "PR-002 · step 1.2", h: S12 + "PR-002_step-1.2_task-facts.md", g: "Evidence" },
       { t: "PR-003 · step 1.3", h: S13 + "PR-003_step-1.3_stage-integrity-labels.md", g: "Evidence" },

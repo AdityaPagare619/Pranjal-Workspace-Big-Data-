@@ -2,7 +2,7 @@
 
 **What this file is:** the engineering map of E-P: what we build, in which order, why, and where we are now. `WORKFLOW.md` says how each step is documented; this file says what the steps build. It changes when a phase plan changes or a step closes.
 
-**You are here:** the live position, progress and log are in `STATUS.html`. In short: Phase 1 passes on the E-P side (gate G0 proposed), run 1.3a is valid, layer 3 is designed.
+**You are here:** the live position, progress and log are in `STATUS.html`. In short: Phase 1 passes on the E-P side (gate G0 proposed) and run 1.3a is valid. Code for layers 3 to 7 is written as five notebooks (2.1, 3.1, 3.2, 4.1, 4.2) and checked on synthetic fixtures only; none has run on real data yet. A layer counts as done after a valid run, so the position is "run 2.1 next".
 
 ```
  1 Frame ─ 2 Lock & land ─ 3 Stage & validate ─ 4 Analytics ─ 5 Features ─ 6 Model ladder ─ 7 Evaluate ─ 8 Operate & report
